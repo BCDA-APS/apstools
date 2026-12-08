@@ -10,6 +10,10 @@ and require installing *apstools* with the ``[async]`` extra.
 
 For complete API details see the :doc:`Full API Reference <autoapi/apstools/index>`.
 
+See the :doc:`Async Device Examples <../examples/async/index>` for runnable
+Area Detector examples. Traditional synchronous counterparts are linked from
+that page where available.
+
 Devices
 -------
 
