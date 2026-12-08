@@ -6,7 +6,6 @@ ACS Motors
 
 .. autosummary::
 
-    ~AcsMotion
     ~AcsMotorMixin
     ~EpicsMotorWithRes
     ~EpicsMotorWithResAndCNEN

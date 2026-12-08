@@ -80,8 +80,12 @@ def mesh_list_grid_scan(detectors, *args, number_of_collection_points, snake_axe
     except (AttributeError, KeyError):
         ...
 
-    return (
-        yield from mesh_scan_nd(detectors, full_cycler, number_of_collection_points, per_step=per_step, md=_md)
+    yield from mesh_scan_nd(
+        detectors,
+        full_cycler,
+        number_of_collection_points,
+        per_step=per_step,
+        md=_md,
     )
 
 
@@ -92,6 +96,7 @@ def mesh_scan_nd(detectors, cycler, number_of_collection_points, *, per_step=Non
     Parameters
     ----------
     detectors : list
+        Devices to read during the scan.
     cycler : Cycler
         cycler.Cycler object mapping movable interfaces to positions
     number_of_collection_points: int

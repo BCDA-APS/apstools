@@ -1,15 +1,14 @@
-"""
-12-bank Filters from A-V-S
+"""12-bank filters from A-V-S.
 
-Device uses PyDevice for attenuation calculation and filter configuration
+The device uses PyDevice for attenuation calculation and filter configuration.
 
-    Parameters
-    ==========
-    prefix:
-      EPICS prefix required to communicate with filter IOC, ex: "100idPyFilter:FL2:"
-    translation_motor:
-      The motor record PV controlling the lateral translation of the filter system
-
+Parameters
+----------
+prefix:
+    EPICS prefix required to communicate with the filter IOC, for example
+    ``"100idPyFilter:FL2:"``.
+translation_motor:
+    Motor record PV controlling lateral translation of the filter system.
 """
 
 from ophyd import Component as Cpt

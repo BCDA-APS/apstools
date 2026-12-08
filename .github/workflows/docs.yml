@@ -69,7 +69,7 @@ jobs:
         run: |
           TMP_DIR=$(mktemp -d)
           echo "TMP_DIR=${TMP_DIR}" >> ${GITHUB_ENV}
-          TZ=UTC sphinx-build -M html ./docs/source "${TMP_DIR}/build"
+          TZ=UTC sphinx-build -W --keep-going -T -M html ./docs/source "${TMP_DIR}/build"
 
       - name: Upload docs as artifact
         uses: actions/upload-artifact@v7
