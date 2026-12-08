@@ -11,6 +11,8 @@ from ophyd_async.core import StreamResourceInfo
 from ophyd_async.epics.adcore._data_logic import ADFileWriteMode
 
 from .. import area_detector_writers
+from ..area_detector_providers import ADFilenameProvider
+from ..area_detector_providers import ADPathProvider
 from ..area_detector_writers import BlockingHDF5IO
 from ..area_detector_writers import ConfigurableHDFDataLogic
 from ..area_detector_writers import SingleFileHDFDataLogic
@@ -259,3 +261,58 @@ def test_single_file_provider_emits_one_resource_per_frame():
 def test_single_file_logic_is_distinct_from_stream_logic():
     """Expose the local data-logic type used for per-frame files."""
     assert SingleFileHDFDataLogic.__name__ == "SingleFileHDFDataLogic"
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({"filename": "image"}, does_not_raise(), id="static filename"),
+        pytest.param({"filename": ""}, pytest.raises(ValueError), id="empty filename"),
+    ],
+)
+def test_filename_provider(parms, context):
+    with context:
+        provider = ADFilenameProvider(filename=parms["filename"])
+        assert provider() == parms["filename"]
+
+
+@pytest.mark.parametrize(
+    "operation, context",
+    [
+        pytest.param("update", pytest.raises(RuntimeError), id="update requires writer"),
+        pytest.param("call", pytest.raises(ValueError), id="call requires filename"),
+    ],
+)
+def test_filename_provider_without_writer(operation, context):
+    with context:
+        provider = ADFilenameProvider()
+        if operation == "update":
+            asyncio.run(provider.update())
+        else:
+            provider()
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"directory_path": PurePath("/tmp"), "directory_uri": "file://localhost/client/"},
+            does_not_raise(),
+            id="configured path provider",
+        ),
+        pytest.param(
+            {"directory_path": None, "directory_uri": "file://localhost/client/"},
+            does_not_raise(),
+            id="path provider with deferred path",
+        ),
+    ],
+)
+def test_path_provider(parms, context):
+    with context:
+        provider = ADPathProvider(
+            filename_provider=ADFilenameProvider(filename="image"),
+            directory_path=parms["directory_path"],
+            directory_uri=parms["directory_uri"],
+        )
+        if parms["directory_path"] is not None:
+            assert provider().filename == "image"
