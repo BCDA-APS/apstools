@@ -315,4 +315,5 @@ def test_path_provider(parms, context):
             directory_uri=parms["directory_uri"],
         )
         if parms["directory_path"] is not None:
+            provider.bind_writer(SimpleNamespace())
             assert provider().filename == "image"
