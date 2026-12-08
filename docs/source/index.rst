@@ -15,9 +15,8 @@ databases, and other structures not already supported in `ophyd
    :maxdepth: 1
    :hidden:
 
-   install
-   ci_pixi
-   api/index
+    install
+    api/index
    applications/index
    examples/index
    changes
