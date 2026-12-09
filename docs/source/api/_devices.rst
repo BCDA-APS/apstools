@@ -6,6 +6,9 @@ Devices
 
 Ophyd-style Devices (classic, synchronous) for the APS.
 
+For awaitable devices, see the :ref:`Async Devices <devices_async>` reference
+and the :ref:`Async Device Examples <async_examples>`.
+
 For complete API details see the :doc:`Full API Reference <autoapi/apstools/index>`.
 
 Also consult the :ref:`Index <genindex>` under the *Ophyd* heading for

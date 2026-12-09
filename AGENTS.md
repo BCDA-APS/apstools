@@ -105,6 +105,16 @@ Write tests using `@pytest.mark.parametrize` with `parms, context` parameters:
   future bug report should require only a new `pytest.param(...)` entry.
 - Test files do not need `@deprecated` / `@versionadded` / `@versionchanged` tags.
 - All new code changes must include tests providing complete coverage of the new or changed code paths.
+- Prefer named parameter cases with `pytest.param(..., id="short descriptive name")`.
+- Use concise, user-facing test IDs that describe the scenario or behavior.
+- Migrate existing tests to named cases only when already modifying those tests.
+
+## API Documentation Maintenance
+
+- AutoAPI provides the complete generated inventory of public symbols under `apstools`.
+- Curated API topic pages should provide navigation and conceptual grouping, not duplicate every generated symbol.
+- Add a curated bullet only when it provides useful navigation or context that AutoAPI does not provide.
+- Keep public module, class, and function docstrings complete so AutoAPI remains useful.
 
 ## Warning Filters and Global Ignores
 

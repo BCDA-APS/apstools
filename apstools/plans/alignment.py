@@ -456,7 +456,8 @@ def lineup2(
         ``success`` and ``reasons``) are written before the run closes.
         (default: ``"signal_stats"``)  (new in release 1.7.10)
 
-    ----
+    Analysis Results
+    ----------------
 
     In addition to the many keys provided in `signal_stats.analysis` by
     :class:`~apstools.callbacks.scan_signal_statistics.SignalStatsCallback`,

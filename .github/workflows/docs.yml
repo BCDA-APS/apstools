@@ -69,13 +69,13 @@ jobs:
         run: |
           TMP_DIR=$(mktemp -d)
           echo "TMP_DIR=${TMP_DIR}" >> ${GITHUB_ENV}
-          TZ=UTC sphinx-build -M html ./docs/source "${TMP_DIR}/build"
+          TZ=UTC sphinx-build -W --keep-going -T -b html -d "${TMP_DIR}/doctrees" ./docs/source "${TMP_DIR}/html"
 
       - name: Upload docs as artifact
         uses: actions/upload-artifact@v7
         with:
           name: apstools-docs-${{ env.VERSION }}
-          path: ${{ env.TMP_DIR }}/build/html
+          path: ${{ env.TMP_DIR }}/html
 
       - name: Deploy dev/ on every push to main
         uses: peaceiris/actions-gh-pages@v4
@@ -83,7 +83,7 @@ jobs:
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ${{ env.TMP_DIR }}/build/html
+          publish_dir: ${{ env.TMP_DIR }}/html
           destination_dir: dev
           keep_files: true
 
@@ -93,7 +93,7 @@ jobs:
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ${{ env.TMP_DIR }}/build/html
+          publish_dir: ${{ env.TMP_DIR }}/html
           destination_dir: ${{ env.VERSION }}
           keep_files: true
 

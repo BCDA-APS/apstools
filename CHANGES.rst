@@ -24,10 +24,12 @@ describe future plans.
    1.8.0
    ******
 
-   Release expected by 2026-12-10.
+   Release expected by 2026-12-23.
 
    Enhancements
    ------------
+
+   * Add ophyd-async Area Detector factory support. (:issue:`1205`)
 
    Fixes
    -----

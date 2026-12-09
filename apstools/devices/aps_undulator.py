@@ -96,7 +96,6 @@ class ID_Misc_Mixin(Device):
         ~magnet
         ~location
         ~version_plc
-        ~version_hpmu
     """
 
     # Miscellaneous control signals

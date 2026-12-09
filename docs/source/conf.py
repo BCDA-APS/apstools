@@ -13,7 +13,6 @@ import tomllib
 
 sys.path.insert(0, str(pathlib.Path().absolute().parent.parent))
 import apstools  # noqa
-import apstools.devices  # noqa
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
@@ -30,6 +29,9 @@ copyright = toml["tool"]["copyright"]["copyright"]
 author = metadata["authors"][0]["name"]
 description = metadata["description"]
 rst_prolog = f".. |author| replace:: {author}"
+extlinks = {
+    "issue": (f"https://github.com/{gh_org}/{project}/issues/%s", "issue %s"),
+}
 github_url = f"https://github.com/{gh_org}/{project}"
 
 # -- Special handling for version numbers ------------------------------------
@@ -62,6 +64,7 @@ extensions = """
     autoapi.extension
     sphinx.ext.autodoc
     sphinx.ext.coverage
+    sphinx.ext.extlinks
     sphinx.ext.githubpages
     sphinx.ext.inheritance_diagram
     sphinx.ext.mathjax
@@ -102,6 +105,10 @@ autoapi_options = [
 ]
 autoapi_member_order = "alphabetical"
 autoapi_template_dir = "_templates/autoapi"
+
+# AutoAPI cannot resolve intentional package re-export cycles. Keep all other
+# Sphinx warnings fatal in CI while avoiding noise from this resolver limit.
+suppress_warnings = ["autoapi.python_import_resolution"]
 
 
 def autoapi_skip_member(app, what, name, obj, skip, options):
