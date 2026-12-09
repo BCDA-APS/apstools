@@ -1,0 +1,356 @@
+area_detector_writers
+=====================
+
+.. py:module:: apstools.devices_async.area_detector_writers
+
+.. autoapi-nested-parse::
+
+   Import: ``apstools.devices_async.area_detector_writers``
+
+   Configurable AreaDetector file-writer factories.
+
+   The upstream ophyd-async data logic writes fixed FileTemplate PV values.
+   These local variants make the templates configurable while retaining the
+   upstream HDF5, JPEG, and TIFF behavior.
+
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:class:: BlockingHDF5IO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.BlockingHDF5IO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore._io.NDFileHDF5IO`
+
+
+   HDF5 writer interface including callback blocking control.
+
+
+   .. py:attribute:: blocking_callbacks
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('BlockingCallbacks')]
+
+
+.. py:class:: ConfigurableHDFDataLogic
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.ConfigurableHDFDataLogic``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore._data_logic.ADHDFDataLogic`
+
+
+   HDF5 data logic with a configurable FileTemplate PV value.
+
+
+   .. py:attribute:: file_template
+      :type:  str
+      :value: '%s%s.h5'
+
+
+
+   .. py:method:: prepare_unbounded(datakey_name: str) -> ophyd_async.core.StreamableDataProvider
+      :async:
+
+
+      Prepare the HDF5 writer and return its stream provider.
+
+
+
+.. py:class:: ConfigurableMultipartDataLogic
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.ConfigurableMultipartDataLogic``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore._data_logic.ADMultipartDataLogic`
+
+
+   JPEG/TIFF data logic with a configurable FileTemplate value.
+
+
+   .. py:attribute:: file_template
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:method:: prepare_unbounded(datakey_name: str) -> ophyd_async.core.StreamableDataProvider
+      :async:
+
+
+      Prepare the multipart writer and return its stream provider.
+
+
+
+.. py:class:: ConfigurableWriterFactory
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.ConfigurableWriterFactory``
+
+
+   Create a writer and data logic with a configurable file template.
+
+
+   .. py:attribute:: array_description
+      :type:  object
+      :value: None
+
+
+
+   .. py:attribute:: data_logic_factory
+      :type:  collections.abc.Callable | None
+      :value: None
+
+
+
+   .. py:attribute:: datakey_suffix
+      :type:  str
+
+
+   .. py:attribute:: extension
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: file_template
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: mimetype
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: path_provider
+      :type:  ophyd_async.core.PathProvider
+      :value: None
+
+
+
+   .. py:attribute:: single_file
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: writer_cls
+      :type:  type
+
+
+   .. py:attribute:: writer_name
+      :type:  str
+
+
+   .. py:attribute:: writer_suffix
+      :type:  str
+
+
+.. py:class:: SingleFileHDF5IO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.SingleFileHDF5IO``
+
+
+   Bases: :py:obj:`BlockingHDF5IO`
+
+
+   HDF5 IO with signals needed for reliable Single-mode writes.
+
+
+   .. py:attribute:: auto_save
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('AutoSave')]
+
+
+   .. py:attribute:: blocking_callbacks
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('BlockingCallbacks')]
+
+
+   .. py:attribute:: write_file
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('WriteFile')]
+
+
+.. py:class:: SingleFileHDFDataLogic
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.SingleFileHDFDataLogic``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore._data_logic.ADHDFDataLogic`
+
+
+   HDF5 data logic for Area Detector single-file-per-frame mode.
+
+
+   .. py:attribute:: file_template
+      :type:  str
+      :value: '%s%s.h5'
+
+
+
+   .. py:method:: prepare_unbounded(datakey_name: str)
+      :async:
+
+
+      Prepare Single mode and return one resource provider per frame.
+
+
+
+   .. py:method:: stop()
+      :async:
+
+
+      Leave the single-file writer ready for the next acquisition.
+
+
+
+.. py:class:: SingleFileHDFDataProvider(uri_factory, resources, writer, first_file_number, initial_file_name)
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider``
+
+
+   Bases: :py:obj:`ophyd_async.core.StreamableDataProvider`
+
+
+   Emit one HDF5 stream resource and datum for each captured frame.
+
+
+   .. py:attribute:: collections_written_signal
+
+
+   .. py:attribute:: first_file_number
+
+
+   .. py:attribute:: last_emitted
+      :value: 0
+
+
+
+   .. py:method:: make_datakeys(collections_per_event: int)
+      :async:
+
+
+      Describe one external HDF5 frame per event.
+
+
+
+   .. py:method:: make_stream_docs(collections_written, collections_per_event)
+      :async:
+
+
+      Emit one resource and datum for each newly written frame.
+
+
+
+   .. py:attribute:: resources
+
+
+   .. py:attribute:: uri_factory
+
+
+   .. py:attribute:: writer
+
+
+.. py:function:: hdf(path_provider: ophyd_async.core.PathProvider, writer_suffix: str = 'HDF1:', writer_name: str = 'hdf', datakey_suffix: str = '', array_description: ophyd_async.epics.adcore._data_logic.NDArrayDescription | collections.abc.Callable | None = None, file_template: str = '%s%s.h5', single_file: bool = False) -> ConfigurableWriterFactory
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.hdf``
+
+
+   Create a configurable HDF5 writer factory.
+
+   Parameters
+   ----------
+   path_provider:
+       Supplies the IOC directory and basename for each acquisition.
+   writer_suffix:
+       HDF plugin PV suffix.
+   writer_name:
+       Attribute name assigned to the writer on the detector.
+   datakey_suffix:
+       Suffix appended to the detector data key.
+   array_description:
+       Optional array description or callable producing one from the driver.
+   file_template:
+       AreaDetector ``FileTemplate`` value, defaulting to ``%s%s.h5``.
+
+   Example
+   -------
+   ``hdf(path_provider, file_template="%s%s_%3.3d.h5")``
+
+
+.. py:function:: jpeg(path_provider: ophyd_async.core.PathProvider, writer_suffix: str = 'JPEG1:', writer_name: str = 'jpeg', datakey_suffix: str = '', array_description: ophyd_async.epics.adcore._data_logic.NDArrayDescription | collections.abc.Callable | None = None, file_template: str | None = None) -> ConfigurableWriterFactory
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.jpeg``
+
+
+   Create a configurable JPEG writer factory.
+
+   ``file_template`` defaults to the upstream six-digit JPEG template.
+
+
+.. py:function:: prepare_file_paths(path_info, file_template: str, writer: ophyd_async.epics.adcore._io.NDPluginFileIO, file_write_mode: ophyd_async.epics.adcore._data_logic.ADFileWriteMode = ADFileWriteMode.STREAM, capture: bool = True) -> None
+   :async:
+
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.prepare_file_paths``
+
+
+   Configure writer paths without changing the user-controlled number.
+
+
+.. py:function:: reroot_path_uri(ioc_path: str, ioc_root: str, client_uri: str) -> str
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.reroot_path_uri``
+
+
+   Map an IOC path below its root into the client-visible URI root.
+
+
+.. py:function:: substitute_area_detector_date_tokens(path: str, now: datetime.datetime | None = None) -> str
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.substitute_area_detector_date_tokens``
+
+
+   Replace unresolved AreaDetector date tokens in a path.
+
+
+.. py:function:: tiff(path_provider: ophyd_async.core.PathProvider, writer_suffix: str = 'TIFF1:', writer_name: str = 'tiff', datakey_suffix: str = '', array_description: ophyd_async.epics.adcore._data_logic.NDArrayDescription | collections.abc.Callable | None = None, file_template: str | None = None) -> ConfigurableWriterFactory
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_writers.tiff``
+
+
+   Create a configurable TIFF writer factory.
+
+   ``file_template`` defaults to the upstream six-digit TIFF template.
+
+

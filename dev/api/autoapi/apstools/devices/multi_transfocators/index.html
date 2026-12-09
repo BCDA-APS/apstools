@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
@@ -36,19 +36,19 @@
     <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=fb1a6b5d" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../../_static/documentation_options.js?v=2b61517b"></script>
+    <script src="../../../../../_static/documentation_options.js?v=7b6164c3"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/autoapi/apstools/devices/multi_transfocators/index';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/BCDA-APS/apstools/main/docs/source/_static/switcher.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -171,13 +171,6 @@
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../../ci_pixi.html">
-    Maintain CI With Pixi
-  </a>
-</li>
-
-
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../../../../index.html">
     API
@@ -198,30 +191,20 @@
   </a>
 </li>
 
-            <li class="nav-item dropdown">
-                <button class="btn dropdown-toggle nav-item" type="button"
-                data-bs-toggle="dropdown" aria-expanded="false"
-                aria-controls="pst-nav-more-links">
-                    More
-                </button>
-                <ul id="pst-nav-more-links" class="dropdown-menu">
-                    
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../../changes.html">
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../changes.html">
     Change History
   </a>
 </li>
 
 
-<li class=" ">
-  <a class="nav-link dropdown-item nav-internal" href="../../../../../license.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../../license.html">
     License
   </a>
 </li>
 
-                </ul>
-            </li>
-            
   </ul>
 </nav></div>
       
@@ -320,13 +303,6 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../../install.html">
     Installation
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../../ci_pixi.html">
-    Maintain CI With Pixi
   </a>
 </li>
 
@@ -503,6 +479,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../devices_async/index.html">devices_async</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../devices_async/aps_machine/index.html">aps_machine</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../devices_async/area_detector_factory/index.html">area_detector_factory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../devices_async/area_detector_providers/index.html">area_detector_providers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../devices_async/area_detector_writers/index.html">area_detector_writers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../devices_async/perkin_elmer/index.html">perkin_elmer</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../migration/index.html">migration</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -638,65 +618,21 @@
   <section id="module-apstools.devices.multi_transfocators">
 <span id="multi-transfocators"></span><h1>multi_transfocators<a class="headerlink" href="#module-apstools.devices.multi_transfocators" title="Link to this heading">#</a></h1>
 <p>Import: <code class="docutils literal notranslate"><span class="pre">apstools.devices.multi_transfocators</span></code></p>
-<p>Multi-system Transfocators (a.k.a, CRLs, compact refracting lenses)</p>
-<p>Beamline optics involving 1 or more transfocators.</p>
-<p>EPICS support uses PyDevice for focal size calculation and lens configuration control</p>
-<dl>
-<dt>Available classes:</dt><dd><dl class="simple">
-<dt>TransfocatorSystem</dt><dd><p>Base class for all transfocator setups</p>
-</dd>
-<dt>Transfocator1x</dt><dd><p>Single CRL, no z-motion of system</p>
-</dd>
-<dt>Transfocator1xZ</dt><dd><p>Single CRL with z-motion of system</p>
-</dd>
-<dt>Transfocator2x</dt><dd><p>Base class for double CRL system, no z-motion on either system</p>
-</dd>
-<dt><a href="#id1"><span class="problematic" id="id2">Transfocator2xZ_</span></a></dt><dd><p>Double CRL, z-motion on upstream transfocator</p>
-</dd>
-<dt>Transfocator2x_Z</dt><dd><p>Double CRL, z-motion on downstream transfocator</p>
-</dd>
-<dt>Transfocator2xZZ</dt><dd><p>Double CRL, z-motion on on both transfocators</p>
-</dd>
-</dl>
+<p>Multi-system transfocators, also called compact refracting lenses.</p>
+<p>Beamline optics involving one or more transfocators. EPICS support uses
+PyDevice for focal-size calculation and lens configuration control.</p>
+<p>Available classes include <code class="docutils literal notranslate"><span class="pre">TransfocatorSystem</span></code>, <code class="docutils literal notranslate"><span class="pre">Transfocator1x</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Transfocator1xZ</span></code>, <code class="docutils literal notranslate"><span class="pre">Transfocator2x</span></code>, <code class="docutils literal notranslate"><span class="pre">Transfocator2xZ_</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Transfocator2x_Z</span></code>, and <code class="docutils literal notranslate"><span class="pre">Transfocator2xZZ</span></code>.</p>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
 <dl class="simple">
-<dt>prefix:</dt><dd><p>EPICS prefix required to communicate with transfocator IOC, ex: “100idPyCRL:CRL:”</p>
+<dt>prefix:</dt><dd><p>EPICS prefix required to communicate with the transfocator IOC.</p>
 </dd>
-<dt>crls:</dt><dd><p>list of crl labels (strings)</p>
-</dd>
-<dt>samples:</dt><dd><p>list of sample station labels (strings)</p>
-</dd>
-<dt>pitch1_motor:</dt><dd><p>The motor record PV controlling the real pitch motor on CRL1, ex “100id:m4”</p>
-</dd>
-<dt>yaw1_motor:</dt><dd><p>The motor record PV controlling the real yaw motor on CRL1, ex “100id:m5”</p>
-</dd>
-<dt>x1_motor:</dt><dd><p>The motor record PV controlling the real lateral motor on CRL1, ex: “100id:m1”</p>
-</dd>
-<dt>y1_motor:</dt><dd><p>The motor record PV controlling the real vertical motor on CRL1, ex: “100id:m2”</p>
+<dt>crls, samples:</dt><dd><p>Lists of CRL and sample-station labels.</p>
 </dd>
 </dl>
-<p>For CRL with translation (transfocator1xZ) there’s one more motor:</p>
-<dl class="simple">
-<dt>z1_motor:</dt><dd><p>The motor record PV controlling the real translation motor on CRL1, ex: “100id:m3”</p>
-</dd>
-</dl>
-<p>For two CRL system  (transfocator2x) there’s 4 more motors:</p>
-<dl class="simple">
-<dt>pitch2_motor:</dt><dd><p>The motor record PV controlling the real pitch motor on CRL1, ex “100id:m29”</p>
-</dd>
-<dt>yaw2_motor:</dt><dd><p>The motor record PV controlling the real yaw motor on CRL1, ex “100id:m30”</p>
-</dd>
-<dt>x2_motor:</dt><dd><p>The motor record PV controlling the real lateral motor on CRL1, ex: “100id:m26”</p>
-</dd>
-<dt>y2_motor:</dt><dd><p>The motor record PV controlling the real vertical motor on CRL1, ex: “100id:m27”</p>
-</dd>
-</dl>
-<p>For two CRL system with Translation (transfocator2xZZ), there’s yet another motor:</p>
-<dl class="simple">
-<dt>z2_motor:</dt><dd><p>The motor record PV controlling the real translation motor on CRL2, ex: “100id:m28”</p>
-</dd>
-</dl>
-</dd>
-</dl>
+</section>
 <section id="module-contents">
 <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">#</a></h2>
 <dl class="py class">
@@ -1074,6 +1010,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters">Parameters</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module Contents</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices.multi_transfocators.FPowerIndex"><code class="docutils literal notranslate"><span class="pre">FPowerIndex</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices.multi_transfocators.FPowerIndex.done"><code class="docutils literal notranslate"><span class="pre">FPowerIndex.done</span></code></a></li>
@@ -1176,8 +1113,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1210,7 +1147,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

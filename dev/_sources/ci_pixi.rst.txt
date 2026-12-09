@@ -1,3 +1,5 @@
+:orphan:
+
 .. _ci_pixi:
 
 Maintain CI With Pixi

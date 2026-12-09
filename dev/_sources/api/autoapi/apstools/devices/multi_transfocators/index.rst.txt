@@ -7,68 +7,21 @@ multi_transfocators
 
    Import: ``apstools.devices.multi_transfocators``
 
-   Multi-system Transfocators (a.k.a, CRLs, compact refracting lenses)
+   Multi-system transfocators, also called compact refracting lenses.
 
-   Beamline optics involving 1 or more transfocators.
+   Beamline optics involving one or more transfocators. EPICS support uses
+   PyDevice for focal-size calculation and lens configuration control.
 
-   EPICS support uses PyDevice for focal size calculation and lens configuration control
+   Available classes include ``TransfocatorSystem``, ``Transfocator1x``,
+   ``Transfocator1xZ``, ``Transfocator2x``, ``Transfocator2xZ_``,
+   ``Transfocator2x_Z``, and ``Transfocator2xZZ``.
 
-   Available classes:
-       TransfocatorSystem
-           Base class for all transfocator setups
-       Transfocator1x
-           Single CRL, no z-motion of system
-       Transfocator1xZ
-           Single CRL with z-motion of system
-       Transfocator2x
-           Base class for double CRL system, no z-motion on either system
-       Transfocator2xZ_
-           Double CRL, z-motion on upstream transfocator
-       Transfocator2x_Z
-           Double CRL, z-motion on downstream transfocator
-       Transfocator2xZZ
-           Double CRL, z-motion on on both transfocators
-
-       Parameters
-       ==========
-       prefix:
-         EPICS prefix required to communicate with transfocator IOC, ex: "100idPyCRL:CRL:"
-       crls:
-           list of crl labels (strings)
-       samples:
-           list of sample station labels (strings)
-       pitch1_motor:
-         The motor record PV controlling the real pitch motor on CRL1, ex "100id:m4"
-       yaw1_motor:
-         The motor record PV controlling the real yaw motor on CRL1, ex "100id:m5"
-       x1_motor:
-         The motor record PV controlling the real lateral motor on CRL1, ex: "100id:m1"
-       y1_motor:
-         The motor record PV controlling the real vertical motor on CRL1, ex: "100id:m2"
-
-
-       Optional
-       ========
-       For CRL with translation (transfocator1xZ) there's one more motor:
-
-       z1_motor:
-         The motor record PV controlling the real translation motor on CRL1, ex: "100id:m3"
-
-       For two CRL system  (transfocator2x) there's 4 more motors:
-
-       pitch2_motor:
-         The motor record PV controlling the real pitch motor on CRL1, ex "100id:m29"
-       yaw2_motor:
-         The motor record PV controlling the real yaw motor on CRL1, ex "100id:m30"
-       x2_motor:
-         The motor record PV controlling the real lateral motor on CRL1, ex: "100id:m26"
-       y2_motor:
-         The motor record PV controlling the real vertical motor on CRL1, ex: "100id:m27"
-
-       For two CRL system with Translation (transfocator2xZZ), there's yet another motor:
-
-       z2_motor:
-         The motor record PV controlling the real translation motor on CRL2, ex: "100id:m28"
+   Parameters
+   ----------
+   prefix:
+       EPICS prefix required to communicate with the transfocator IOC.
+   crls, samples:
+       Lists of CRL and sample-station labels.
 
 
 

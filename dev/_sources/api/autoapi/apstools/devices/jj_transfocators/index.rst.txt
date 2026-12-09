@@ -7,46 +7,26 @@ jj_transfocators
 
    Import: ``apstools.devices.jj_transfocators``
 
-   JJ-Xray Transfocators
+   JJ X-ray transfocators.
 
-   Device uses PyDevice for focal size calculation and lens configuration control
+   The device uses PyDevice for focal size calculation and lens configuration
+   control.
 
-       Parameters
-       ==========
-       prefix:
-         EPICS prefix required to communicate with transfocator IOC, ex: "100idPyCRL:CRL:"
-       pitch1_motor:
-         The motor record PV controlling the real pitch motor on CRL1, ex "100id:m4"
-       yaw1_motor:
-         The motor record PV controlling the real yaw motor on CRL1, ex "100id:m5"
-       x1_motor:
-         The motor record PV controlling the real lateral motor on CRL1, ex: "100id:m1"
-       y1_motor:
-         The motor record PV controlling the real vertical motor on CRL1, ex: "100id:m2"
+   Parameters
+   ----------
+   prefix:
+       EPICS prefix required to communicate with the transfocator IOC.
+   pitch1_motor, yaw1_motor, x1_motor, y1_motor:
+       Motor record PVs controlling the first CRL.
 
-
-           Optional
-           ========
-           For CRL with translation (JJtransfocator1xZ) there's one more motor:
-
-           z1_motor:
-         The motor record PV controlling the real translation motor on CRL1, ex: "100id:m3"
-
-           For two CRL system  (JJtransfocator2x) there's 4 more motors:
-
-       pitch2_motor:
-         The motor record PV controlling the real pitch motor on CRL1, ex "100id:m29"
-       yaw2_motor:
-         The motor record PV controlling the real yaw motor on CRL1, ex "100id:m30"
-       x2_motor:
-         The motor record PV controlling the real lateral motor on CRL1, ex: "100id:m26"
-       y2_motor:
-         The motor record PV controlling the real vertical motor on CRL1, ex: "100id:m27"
-
-           For two CRL system with Translation (JJtransfocator2xZ), there's yet another motor:
-
-           z2_motor:
-         The motor record PV controlling the real translation motor on CRL2, ex: "100id:m28"
+   Optional
+   --------
+   z1_motor:
+       Translation motor for a single CRL system.
+   pitch2_motor, yaw2_motor, x2_motor, y2_motor:
+       Motor record PVs controlling the second CRL.
+   z2_motor:
+       Translation motor for the second CRL.
 
 
 

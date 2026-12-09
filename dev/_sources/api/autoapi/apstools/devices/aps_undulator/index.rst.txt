@@ -96,7 +96,6 @@ Module Contents
        ~magnet
        ~location
        ~version_plc
-       ~version_hpmu
 
 
    .. py:attribute:: access_mode

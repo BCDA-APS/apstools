@@ -14,7 +14,6 @@ acs_motors
 
    .. autosummary::
 
-       ~AcsMotion
        ~AcsMotorMixin
        ~EpicsMotorWithRes
        ~EpicsMotorWithResAndCNEN

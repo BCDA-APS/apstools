@@ -72,6 +72,7 @@ Module Contents
    Parameters
    ----------
    detectors : list
+       Devices to read during the scan.
    cycler : Cycler
        cycler.Cycler object mapping movable interfaces to positions
    number_of_collection_points: int

@@ -49,7 +49,6 @@
     },
     {
      "data": {
-      "application/yaml": "class_2021_03:\n  args:\n    asset_registry_db: mongodb://localhost:27017/class_2021_03-bluesky\n    metadatastore_db: mongodb://localhost:27017/class_2021_03-bluesky\n    name: class_2021_03\n  description: ''\n  driver: databroker._drivers.mongo_normalized.BlueskyMongoCatalog\n  metadata:\n    catalog_dir: /home/prjemian/.local/share/intake/\n",
       "text/plain": [
        "class_2021_03:\n",
        "  args:\n",
