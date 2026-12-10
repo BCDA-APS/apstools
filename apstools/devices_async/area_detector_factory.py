@@ -1,7 +1,7 @@
 """Local support for area detectors in ophyd-async."""
 
-import inspect
 from collections.abc import Sequence
+from deprecated.sphinx import versionadded
 from functools import reduce
 from importlib import import_module
 from pathlib import PurePath
@@ -388,6 +388,7 @@ def writers_factory(
     return writers
 
 
+@versionadded(version="1.8.0")
 def ad_creator_async(
     prefix: str = "",
     name: str = "",  # MUST not be empty string
