@@ -471,8 +471,7 @@ def ad_creator_async(
         # The no-driver form is the ADSimDetector convenience path.
         driver = adcore.ADBaseIO(prefix + driver_suffix)
         acquire_logic = acquire_logic or adcore.ADAcquireLogic(driver)
-        trigger_logic = trigger_logic or adsimdetector.SimDetectorTriggerLogic(
-            driver, plugins.get("proc1"))
+        trigger_logic = trigger_logic or adsimdetector.SimDetectorTriggerLogic(driver, plugins.get("proc1"))
     else:
         if isinstance(driver, str):
             driver = import_object(driver)(prefix + driver_suffix)
