@@ -1,0 +1,218 @@
+perkin_elmer
+============
+
+.. py:module:: apstools.devices_async.perkin_elmer
+
+.. autoapi-nested-parse::
+
+   Import: ``apstools.devices_async.perkin_elmer``
+
+   ophyd-async support for the areaDetector Perkin-Elmer driver.
+
+   The PV names and trigger modes mirror areaDetector/ADPerkinElmer. Live
+   verification requires the Windows/XISL-backed Perkin-Elmer IOC.
+
+
+
+
+Module Contents
+---------------
+
+.. py:class:: PerkinElmerDetector(prefix: str, *writer_factories: ophyd_async.epics.adcore.ADWriterFactory, driver_suffix: str = 'cam1:', plugins=None, config_sigs=(), name: str = '')
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.perkin_elmer.PerkinElmerDetector``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.AreaDetector`\ [\ :py:obj:`PerkinElmerDriverIO`\ ]
+
+
+   AreaDetector using the ADPerkinElmer driver and trigger logic.
+
+
+.. py:class:: PerkinElmerDriverIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.perkin_elmer.PerkinElmerDriverIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.ADBaseIO`
+
+
+   Standard and Perkin-Elmer-specific driver PVs.
+
+
+   .. py:attribute:: frame_buffer_index
+      :type:  Annotated[ophyd_async.core.SignalR[int], PvSuffix('PEFrameBuffIndex')]
+
+
+   .. py:attribute:: image_number
+      :type:  Annotated[ophyd_async.core.SignalR[int], PvSuffix('PEImageNumber')]
+
+
+   .. py:attribute:: initialize
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix('PEInitialize')]
+
+
+   .. py:attribute:: num_frames_to_skip
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('PENumFramesToSkip')]
+
+
+   .. py:attribute:: skip_frames
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('PESkipFrames')]
+
+
+   .. py:attribute:: sync_mode
+      :type:  Annotated[ophyd_async.core.SignalRW[PerkinElmerSyncMode], PvSuffix.rbv('PESyncMode')]
+
+
+   .. py:attribute:: trigger_
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix('PETrigger')]
+
+
+   .. py:attribute:: trigger_mode
+      :type:  Annotated[ophyd_async.core.SignalRW[PerkinElmerTriggerMode], PvSuffix.rbv('TriggerMode')]
+
+
+.. py:class:: PerkinElmerSyncMode
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.perkin_elmer.PerkinElmerSyncMode``
+
+
+   Bases: :py:obj:`ophyd_async.core.StrictEnum`
+
+
+   PESyncMode values from the ADPerkinElmer IOC.
+
+
+   .. py:attribute:: AUTO_TRIGGER
+      :value: 'AutoTrigger'
+
+
+
+   .. py:attribute:: DDD_CLEAR
+      :value: 'DDD Clear'
+
+
+
+   .. py:attribute:: DDD_NO_CLEAR
+      :value: 'DDD No Clear'
+
+
+
+   .. py:attribute:: FRAMEWISE
+      :value: 'Framewise'
+
+
+
+   .. py:attribute:: LINEWISE
+      :value: 'Linewise'
+
+
+
+.. py:class:: PerkinElmerTriggerLogic
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.perkin_elmer.PerkinElmerTriggerLogic``
+
+
+   Bases: :py:obj:`ophyd_async.core.DetectorTriggerLogic`
+
+
+   Trigger behavior for the ADPerkinElmer driver.
+
+
+   .. py:method:: config_sigs() -> set[ophyd_async.core.SignalR]
+
+      Return Perkin-Elmer trigger configuration signals.
+
+
+
+   .. py:method:: default_trigger_info()
+      :async:
+
+
+      Infer trigger information from the driver image count.
+
+
+
+   .. py:attribute:: driver
+      :type:  PerkinElmerDriverIO
+
+
+   .. py:method:: get_deadtime(config_values: ophyd_async.core.SignalDict) -> float
+
+      Return the driver deadtime estimate.
+
+
+
+   .. py:method:: prepare_edge(num: int, livetime: float)
+      :async:
+
+
+      Prepare external edge triggering with DDD-no-clear synchronization.
+
+
+
+   .. py:method:: prepare_exposures_per_collection(exposures_per_collection: int)
+      :async:
+
+
+      Select Single or Multiple image mode for each collection.
+
+
+
+   .. py:method:: prepare_internal(num: int, livetime: float, deadtime: float)
+      :async:
+
+
+      Prepare internal triggering with DDD-no-clear synchronization.
+
+
+
+   .. py:method:: prepare_level(num: int)
+      :async:
+
+
+      Prepare external level triggering in framewise mode.
+
+
+
+.. py:class:: PerkinElmerTriggerMode
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.perkin_elmer.PerkinElmerTriggerMode``
+
+
+   Bases: :py:obj:`ophyd_async.core.StrictEnum`
+
+
+   TriggerMode values from the ADPerkinElmer IOC.
+
+
+   .. py:attribute:: EXTERNAL
+      :value: 'External'
+
+
+
+   .. py:attribute:: FREE_RUNNING
+      :value: 'Free Running'
+
+
+
+   .. py:attribute:: INTERNAL
+      :value: 'Internal'
+
+
+
+   .. py:attribute:: SOFT_TRIGGER
+      :value: 'Soft Trigger'
+
+
+

@@ -1,0 +1,125 @@
+area_detector_providers
+=======================
+
+.. py:module:: apstools.devices_async.area_detector_providers
+
+.. autoapi-nested-parse::
+
+   Import: ``apstools.devices_async.area_detector_providers``
+
+   AreaDetector-backed filename and path providers.
+
+   These providers adapt EPICS file-path signals to the synchronous
+   ophyd-async FilenameProvider and PathProvider protocols. They can be
+   constructed declaratively and bound to their writer when the detector is
+   assembled. Call ``update`` while connected before passing a provider to
+   detector data logic.
+
+
+
+
+Module Contents
+---------------
+
+.. py:class:: ADFilenameProvider
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_providers.ADFilenameProvider``
+
+
+   Bases: :py:obj:`ophyd_async.core.FilenameProvider`
+
+
+   Provide the basename from an AreaDetector writer's FileName PV.
+
+
+   .. py:method:: bind_writer(writer: ophyd_async.epics.adcore.NDPluginFileIO) -> None
+
+      Bind the writer after declarative construction.
+
+
+
+   .. py:attribute:: filename
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:method:: update() -> str
+      :async:
+
+
+      Read and cache the current filename from the writer.
+
+
+
+   .. py:attribute:: writer
+      :type:  ophyd_async.epics.adcore.NDPluginFileIO | None
+      :value: None
+
+
+
+.. py:class:: ADPathProvider
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_providers.ADPathProvider``
+
+
+   Bases: :py:obj:`ophyd_async.core.PathProvider`
+
+
+   Provide a PathInfo from an AreaDetector writer's FilePath PV.
+
+
+   .. py:method:: bind_writer(writer: ophyd_async.epics.adcore.NDPluginFileIO) -> None
+
+      Bind the writer and its filename provider after construction.
+
+
+
+   .. py:attribute:: configured_directory_path
+      :type:  pathlib.PurePath | None
+      :value: None
+
+
+
+   .. py:attribute:: create_dir_depth
+      :type:  int
+      :value: 0
+
+
+
+   .. py:attribute:: directory_path
+      :type:  pathlib.PurePath | None
+      :value: None
+
+
+
+   .. py:attribute:: directory_uri
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: filename_provider
+      :type:  ADFilenameProvider | None
+      :value: None
+
+
+
+   .. py:method:: update() -> ophyd_async.core.PathInfo
+      :async:
+
+
+      Read and cache the current writer path and filename.
+
+
+
+   .. py:attribute:: writer
+      :type:  ophyd_async.epics.adcore.NDPluginFileIO | None
+      :value: None
+
+
+
