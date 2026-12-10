@@ -1,0 +1,303 @@
+{
+  "repo_notes": [
+    {
+      "content": ""
+    }
+  ],
+  "pages": [
+    {
+      "title": "Introduction to apstools",
+      "purpose": "Provide a high-level overview of the apstools library, its purpose within the APS ecosystem, and its relationship to Bluesky, ophyd, and EPICS",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Installation and Setup",
+      "purpose": "Guide users through installing apstools via pip or conda, setting up development environments, and understanding package dependencies",
+      "parent": "Introduction to apstools",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Architecture Overview",
+      "purpose": "Explain the major subsystems (devices, plans, callbacks, utilities, synApps) and how they interact with Bluesky and EPICS",
+      "parent": "Introduction to apstools",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Device Abstractions",
+      "purpose": "Introduce the device abstraction layer that provides ophyd wrappers for EPICS hardware, including the factory pattern and core base classes",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Core Device Classes",
+      "purpose": "Document PVPositionerSoftDone, PVPositionerSoftDoneWithStop, and their role as base classes for positioners with software-based completion detection",
+      "parent": "Device Abstractions",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Device Factory Patterns",
+      "purpose": "Explain dict_device_factory, ad_creator, and mb_creator for dynamic device creation from configuration",
+      "parent": "Device Abstractions",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Motors and Positioners",
+      "purpose": "Document AcsMotor, EpicsMotor mixins, and motor-related functionality",
+      "parent": "Device Abstractions",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Area Detectors",
+      "purpose": "Explain area detector support including AD_EpicsFileNameMixin, plugin management, and the ad_creator factory",
+      "parent": "Device Abstractions",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Temperature Controllers",
+      "purpose": "Document Lakeshore and Linkam controller implementations using PVPositionerSoftDoneWithStop",
+      "parent": "Device Abstractions",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "APS Infrastructure Devices",
+      "purpose": "Document ApsCycleDM, ApsMachineParametersDevice, area detector device factories, undulators, and other APS-specific devices",
+      "parent": "Device Abstractions",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Simulated Devices for Testing",
+      "purpose": "Explain SimulatedSwaitControllerPositioner, SimulatedTransformControllerPositioner, and their use in testing",
+      "parent": "Device Abstractions",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Bluesky Plans",
+      "purpose": "Overview of experimental plans provided by apstools for alignment, scanning, and data acquisition",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Alignment Plans",
+      "purpose": "Document lineup2, edge_align, TuneAxis, tune_axes, and multi-pass tuning strategies for automated alignment",
+      "parent": "Bluesky Plans",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Scan Support Plans",
+      "purpose": "Document sscan_1D for EPICS sscan record execution and nscan for multi-dimensional scans",
+      "parent": "Bluesky Plans",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Command List Execution",
+      "purpose": "Explain run_command_file, parse_Excel_command_file, and executing predefined action sequences",
+      "parent": "Bluesky Plans",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Label Stream Management",
+      "purpose": "Document label_stream_decorator and automatic recording of device states to Bluesky streams",
+      "parent": "Bluesky Plans",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Data Callbacks and Persistence",
+      "purpose": "Overview of callbacks that process Bluesky document streams to write data files and compute statistics",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "NeXus HDF5 Writer",
+      "purpose": "Document NXWriter, NXWriterAPS, and template-based NeXus file generation with application definitions",
+      "parent": "Data Callbacks and Persistence",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "SPEC File Writer",
+      "purpose": "Document SpecWriterCallback and SpecWriterCallback2 for writing SPEC-format data files with backward compatibility",
+      "parent": "Data Callbacks and Persistence",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Statistics and Analysis Callbacks",
+      "purpose": "Document SignalStatsCallback for real-time peak analysis and scan signal statistics",
+      "parent": "Data Callbacks and Persistence",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Callback Base Classes",
+      "purpose": "Explain FileWriterCallbackBase and the common structure for implementing file writer callbacks",
+      "parent": "Data Callbacks and Persistence",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "synApps Support",
+      "purpose": "Overview of ophyd support for EPICS synApps modules (swait, calcout, sscan, transform, epid, etc.)",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Common Record Fields",
+      "purpose": "Document EpicsRecordDeviceCommonAll, EpicsRecordFloatFields, and other base classes for EPICS records",
+      "parent": "synApps Support",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Calculation Records (swait, calcout)",
+      "purpose": "Document SwaitRecord, CalcoutRecord, and utility functions for setting up Gaussian/Lorentzian curves",
+      "parent": "synApps Support",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Scan Records (sscan)",
+      "purpose": "Document SscanRecord, SscanDevice, and their positioner/detector/trigger components",
+      "parent": "synApps Support",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Transform Records",
+      "purpose": "Document TransformRecord, UserTransformsDevice, and multi-channel transformations",
+      "parent": "synApps Support",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "PID Control (epid)",
+      "purpose": "Document EpidRecord, Fb_EpidDatabase, and PID feedback control implementation",
+      "parent": "synApps Support",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Other synApps Records",
+      "purpose": "Document asyn, busy, sseq, scalcout, sub, and other synApps record support",
+      "parent": "synApps Support",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Utilities",
+      "purpose": "Overview of helper functions for data catalog access, device introspection, and general operations",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    },
+    {
+      "title": "Data Catalog and Query Utilities",
+      "purpose": "Document getCatalog, getDatabase, db_query, ListRuns, and catalog discovery functions",
+      "parent": "Utilities",
+      "page_notes": [
+        {
+          "content": ""
+        }
+      ]
+    }
+  ]
+}
