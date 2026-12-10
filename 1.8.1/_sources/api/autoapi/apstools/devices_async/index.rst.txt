@@ -1,0 +1,25 @@
+devices_async
+=============
+
+.. py:module:: apstools.devices_async
+
+.. autoapi-nested-parse::
+
+   Import: ``apstools.devices_async``
+
+   Awaitable devices and support based on the optional ophyd-async library.
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/autoapi/apstools/devices_async/aps_machine/index
+   /api/autoapi/apstools/devices_async/area_detector_factory/index
+   /api/autoapi/apstools/devices_async/area_detector_providers/index
+   /api/autoapi/apstools/devices_async/area_detector_writers/index
+   /api/autoapi/apstools/devices_async/perkin_elmer/index
+
+
