@@ -21,21 +21,35 @@ Project `milestones <https://github.com/BCDA-APS/apstools/milestones>`_
 describe future plans.
 
 ..
-   1.8.0
-   ******
+   1.8.1
+   *****
 
-   Release expected by 2026-12-23.
+   Release expected by 2027-01-09.
 
    Enhancements
    ------------
-
-   * Add ophyd-async Area Detector factory support. (:issue:`1205`)
 
    Fixes
    -----
 
    Maintenance
    -----------
+
+1.8.0
+******
+
+Release expected by 2026-12-23.
+
+Enhancements
+------------
+
+* Add ophyd-async Area Detector factory support. (:issue:`1205`)
+
+Fixes
+-----
+
+Maintenance
+-----------
 
 1.7.15
 ******
