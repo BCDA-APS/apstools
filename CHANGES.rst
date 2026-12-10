@@ -32,6 +32,8 @@ describe future plans.
    Fixes
    -----
 
+   * Remove hidden ``proc1`` from ad_creator_async default handler. (:issue:`1228`)
+
    Maintenance
    -----------
 
