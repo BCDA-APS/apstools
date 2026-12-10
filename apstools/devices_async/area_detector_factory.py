@@ -463,15 +463,16 @@ def ad_creator_async(
     if len(prefix) == 0:
         raise ValueError("MUST provide a `prefix` kwarg.")
 
+    if plugin_list is None:
+        plugin_list = {"image", "pva"}
+    plugins = plugins_factory(prefix, plugin_list)
+
     if driver is None:
         # The no-driver form is the ADSimDetector convenience path.
         driver = adcore.ADBaseIO(prefix + driver_suffix)
         acquire_logic = acquire_logic or adcore.ADAcquireLogic(driver)
-        if trigger_logic is None:
-            trigger_args = [driver]
-            if len(inspect.signature(adsimdetector.SimDetectorTriggerLogic).parameters) > 1:
-                trigger_args.append(plugins_factory(prefix, ["proc1"])["proc1"])
-            trigger_logic = adsimdetector.SimDetectorTriggerLogic(*trigger_args)
+        trigger_logic = trigger_logic or adsimdetector.SimDetectorTriggerLogic(
+            driver, plugins.get("proc1"))
     else:
         if isinstance(driver, str):
             driver = import_object(driver)(prefix + driver_suffix)
@@ -479,10 +480,6 @@ def ad_creator_async(
             raise ValueError(
                 "When supplying a custom `driver`, both `acquire_logic` and `trigger_logic` must be supplied."
             )
-
-    if plugin_list is None:
-        plugin_list = {"image", "pva"}
-    plugins = plugins_factory(prefix, plugin_list)
 
     if writer_specs is None:
         writer_specs = {}
