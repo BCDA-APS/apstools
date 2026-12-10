@@ -21,10 +21,10 @@ Project `milestones <https://github.com/BCDA-APS/apstools/milestones>`_
 describe future plans.
 
 ..
-   1.8.1
+   1.8.2
    *****
 
-   Released 2026-12-10.
+   Release expected by 2027-01-09.
 
    Enhancements
    ------------
@@ -32,10 +32,24 @@ describe future plans.
    Fixes
    -----
 
-   * Remove hidden ``proc1`` from ad_creator_async default handler. (:issue:`1228`)
-
    Maintenance
    -----------
+
+1.8.1
+*****
+
+Released 2026-12-10.
+
+Enhancements
+------------
+
+Fixes
+-----
+
+* Remove hidden ``proc1`` from ad_creator_async default handler. (:issue:`1228`)
+
+Maintenance
+-----------
 
 1.8.0
 ******
