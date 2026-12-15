@@ -233,7 +233,7 @@ def test_single_file_provider_emits_one_resource_per_frame():
     writer = SimpleNamespace(
         name="writer",
         full_file_name=FakeSignal("/tmp/old.h5", name="full_file_name"),
-        parent=SimpleNamespace(driver=SimpleNamespace(array_counter=FakeSignal(0))),
+        parent=SimpleNamespace(driver=SimpleNamespace(array_counter=FakeSignal(10))),
     )
     resource = StreamResourceInfo(
         data_key="det-hdf",
@@ -246,12 +246,15 @@ def test_single_file_provider_emits_one_resource_per_frame():
         uri_factory=lambda number: f"file:///tmp/single_{number:03d}.h5",
         resources=[resource],
         writer=writer,
-        first_file_number=8,
         initial_file_name="/tmp/old.h5",
     )
 
+    writer.parent.driver.array_counter.value = 10
+    writer.file_number = FakeSignal(8, name="file_number")
+
     async def collect_docs():
-        return [doc async for doc in provider.make_stream_docs(2, 1)]
+        await provider.initialize()
+        return [doc async for doc in provider.make_stream_docs(12, 1)]
 
     docs = asyncio.run(collect_docs())
     resources = [doc for name, doc in docs if name == "stream_resource"]

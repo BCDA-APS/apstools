@@ -24,8 +24,11 @@ See the `Bluesky home page <https://blueskyproject.io/>`__ for more details.
 .. grid:: 2
 
     .. grid-item-card:: :material-regular:`precision_manufacturing;3em` Devices
-      :link: device_examples
-      :link-type: doc
+
+      Devices for the APS.
+
+      * :ref:`classic <examples.devices>` — synchronous Ophyd devices
+      * :ref:`async (experimental) <async_examples>` — awaitable devices
 
       .. toctree::
          :maxdepth: 1
@@ -33,10 +36,14 @@ See the `Bluesky home page <https://blueskyproject.io/>`__ for more details.
          :hidden:
 
          device_examples
+         async/index
 
     .. grid-item-card:: :material-regular:`save;3em` File Writers
-      :link: filewriter_examples
-      :link-type: doc
+
+      Write data files during data acquisition.
+
+      * :ref:`NeXus <nb.fw_nxwriter>` — NeXus/HDF5 file
+      * :ref:`SPEC <nb.fw_specfile_example>` — SPEC (text) file
 
       .. toctree::
          :maxdepth: 1
@@ -49,6 +56,8 @@ See the `Bluesky home page <https://blueskyproject.io/>`__ for more details.
       :link: howto_examples
       :link-type: doc
 
+      Practical examples.
+
       .. toctree::
          :maxdepth: 1
          :glob:
@@ -59,6 +68,8 @@ See the `Bluesky home page <https://blueskyproject.io/>`__ for more details.
     .. grid-item-card:: :material-regular:`task;3em` Plans
       :link: plan_examples
       :link-type: doc
+
+      Customize your measurement procedures.
 
       .. toctree::
          :maxdepth: 1
@@ -71,18 +82,11 @@ See the `Bluesky home page <https://blueskyproject.io/>`__ for more details.
       :link: download_examples
       :link-type: doc
 
+      Jupyter notebooks and example files available for download.
+
       .. toctree::
          :maxdepth: 1
          :glob:
          :hidden:
 
          download_examples
-
-
-Async Device Examples
----------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   async/index
