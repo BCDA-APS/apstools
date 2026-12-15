@@ -73,9 +73,11 @@ dependencies = [
 [project.optional-dependencies]
 async = [
   "bluesky-tiled-plugins>=2.0.16",
+  "cython",
   "ophyd-async[ca]>=0.23.0",
-  "tiled[server]",
+  "tiled[all]",
 ]
+
 dev = [
   "build",
   "coverage",
