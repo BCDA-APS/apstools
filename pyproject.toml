@@ -71,11 +71,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+async = [
+  "bluesky-tiled-plugins>=2.0.16",
+  "ophyd-async[ca]>=0.23.0",
+  "tiled[server]",
+]
 dev = [
   "build",
   "coverage",
   "coveralls",
   "ipykernel",
+  "jupyterlab",
   "mypy",
   "ophyd-registry",
   "pre-commit",
@@ -87,8 +93,6 @@ dev = [
   "humanize",
   "mongomock",
   "pymongo",
-  # tiled 0.1.0b19 needs
-  # "suitcase-mongo",
 ]
 doc = [
   "ipython",
@@ -104,9 +108,6 @@ doc = [
   "sphinx",
   "sphinx-autoapi",
   "sphinx-design",
-]
-async = [
-  "ophyd-async[ca]>=0.22.0",
 ]
 all = ["apstools[dev,doc,async]"]
 
