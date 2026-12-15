@@ -119,16 +119,28 @@ class SingleFileHDF5IO(BlockingHDF5IO):
 class SingleFileHDFDataProvider(StreamableDataProvider):
     """Emit one HDF5 stream resource and datum for each captured frame."""
 
-    def __init__(self, uri_factory, resources, writer, first_file_number, initial_file_name):
+    def __init__(
+        self,
+        uri_factory,
+        resources,
+        writer,
+        initial_file_name,
+    ):
         """Initialize the per-frame resource provider."""
         self.uri_factory = uri_factory
         self.resources = resources
         self.writer = writer
-        self.first_file_number = first_file_number
+        self.first_file_number = None
+        self.initial_array_counter = None
         self._collections_written_value = 0
         self._last_file = initial_file_name
         self.collections_written_signal = writer.parent.driver.array_counter
         self.last_emitted = 0
+
+    async def initialize(self):
+        """Record IOC file and array counter baselines for this acquisition."""
+        self.first_file_number = await self.writer.file_number.get_value(cached=False)
+        self.initial_array_counter = await self.collections_written_signal.get_value(cached=False)
 
     async def make_datakeys(self, collections_per_event: int):
         """Describe one external HDF5 frame per event."""
@@ -147,6 +159,9 @@ class SingleFileHDFDataProvider(StreamableDataProvider):
         """Emit one resource and datum for each newly written frame."""
         if collections_per_event != 1:
             raise ValueError("Single-file HDF5 mode requires one frame per event")
+        if self.initial_array_counter is None:
+            raise RuntimeError("Call initialize() before making stream documents")
+        collections_written -= self.initial_array_counter
         for file_number in range(
             self.first_file_number + self.last_emitted,
             self.first_file_number + collections_written,
@@ -208,8 +223,8 @@ class SingleFileHDFDataLogic(ADHDFDataLogic):
             parameters={"dataset": "/entry/data/data"},
             frames_per_chunk=1,
         )
-        file_number = await self.writer.file_number.get_value(cached=False)
         file_path = substitute_area_detector_date_tokens(str(path_info.directory_path))
+
         configured_directory = substitute_area_detector_date_tokens(
             str(getattr(self.path_provider, "configured_directory_path", None) or path_info.directory_path)
         )
@@ -222,13 +237,14 @@ class SingleFileHDFDataLogic(ADHDFDataLogic):
                 return file_template % (file_path_uri, path_info.filename)
 
         initial_file_name = await self.writer.full_file_name.get_value(cached=False)
-        return SingleFileHDFDataProvider(
+        provider = SingleFileHDFDataProvider(
             uri_factory=uri_factory,
             resources=[main_dataset],
             writer=self.writer,
-            first_file_number=file_number,
             initial_file_name=initial_file_name,
         )
+        await provider.initialize()
+        return provider
 
     async def stop(self):
         """Leave the single-file writer ready for the next acquisition."""
