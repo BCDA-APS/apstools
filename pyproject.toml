@@ -75,7 +75,7 @@ async = [
   "bluesky-tiled-plugins>=2.0.16",
   "cython",
   "ophyd-async[ca]>=0.23.0",
-  "tiled[all]",
+  "tiled[all]>=0.2.23,!=0.2.24",
 ]
 
 dev = [
