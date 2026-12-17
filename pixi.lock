@@ -3854,6 +3854,9 @@ packages:
   - spec2nexus>=2021.1.7
   - toolz>=0.12.1
   - xlrd
+  - bluesky-tiled-plugins ; extra == 'async'
+  - ophyd-async[ca]>=0.22.0 ; extra == 'async'
+  - tiled[all]>=0.2.24 ; extra == 'async'
   - build ; extra == 'dev'
   - coverage ; extra == 'dev'
   - coveralls ; extra == 'dev'
@@ -3881,9 +3884,6 @@ packages:
   - sphinx ; extra == 'doc'
   - sphinx-autoapi ; extra == 'doc'
   - sphinx-design ; extra == 'doc'
-  - bluesky-tiled-plugins ; extra == 'async'
-  - ophyd-async[ca]>=0.22.0 ; extra == 'async'
-  - tiled[all]>=0.2.24 ; extra == 'async'
   - apstools[async,dev,doc] ; extra == 'all'
   requires_python: '>=3.10'
 - pypi: https://files.pythonhosted.org/packages/00/a9/bd823b345fb06c83ade6ef1c1933521d4357cd04490e684d4fa30126926c/ndindex-1.10.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
