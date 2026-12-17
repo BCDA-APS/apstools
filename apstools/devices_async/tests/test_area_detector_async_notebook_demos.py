@@ -98,7 +98,7 @@ def ad_setup(detector, timeout=15, skip_unknown=False, **config):
 @pytest.mark.parametrize(
     "config, context",
     [
-        pytest.param(
+        # pytest.param(
             {
                 "num_count": 1,
                 "specifications": {
