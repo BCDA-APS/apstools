@@ -93,7 +93,7 @@ dev = [
 doc = [
   "ipython",
   "jinja2 >=3.0",
-  "markupsafe ==2.0.1",
+  "markupsafe",
   "myst-nb",
   "myst-parser",
   "nbsphinx",
@@ -106,7 +106,9 @@ doc = [
   "sphinx-design",
 ]
 async = [
+  "bluesky-tiled-plugins",
   "ophyd-async[ca]>=0.22.0",
+  "tiled[all]>=0.2.20,<0.2.23",
 ]
 all = ["apstools[dev,doc,async]"]
 
