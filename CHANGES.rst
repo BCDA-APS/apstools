@@ -35,6 +35,8 @@ describe future plans.
    Maintenance
    -----------
 
+   * Improve documentation of ad_creator_async(). (:issue:`1238`)
+
 1.8.0
 ******
 
