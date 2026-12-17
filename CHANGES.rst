@@ -35,6 +35,7 @@ describe future plans.
    Maintenance
    -----------
 
+   * Add unit tests for ad_creator_async(). (:issue:`1240`)
    * Improve documentation of ad_creator_async(). (:issue:`1238`)
 
 1.8.1
