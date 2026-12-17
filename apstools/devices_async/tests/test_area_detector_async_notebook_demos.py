@@ -99,16 +99,16 @@ def ad_setup(detector, timeout=15, skip_unknown=False, **config):
     "config, context",
     [
         # pytest.param(
-            {
-                "num_count": 1,
-                "specifications": {
-                    "plugin_list": ["image"],
-                },
-                "settings": [{}],
-            },
-            pytest.raises(KeyError, match="no HDF data key"),
-            id="image-only---no-files",
-        ),
+        #     {
+        #         "num_count": 1,
+        #         "specifications": {
+        #             "plugin_list": ["image"],
+        #         },
+        #         "settings": [{}],
+        #     },
+        #     pytest.raises(KeyError, match="no HDF data key"),
+        #     id="image-only---no-files",
+        # ),
         pytest.param(
             {
                 "num_count": 1,
