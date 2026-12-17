@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Basic ADSim HDF5 Example &#8212; apstools 1.8</title>
+    <title>Basic ADSim HDF5 Example (awaitable) &#8212; apstools 1.8</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=569ae1ee"></script>
+    <script src="../../_static/documentation_options.js?v=cb0fc92c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
@@ -57,7 +57,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Area Detector with custom HDF5 file names" href="de_1_adsim_hdf5_custom_names.html" />
+    <link rel="next" title="Area Detector with custom HDF5 file names (awaitable)" href="de_1_adsim_hdf5_custom_names.html" />
     <link rel="prev" title="Async Device Examples" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -398,7 +398,7 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../device_examples.html">Device Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../de_0_adsim_hdf5_basic.html">Area Detector with default HDF5 File Name</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 File Name</a></li>
@@ -408,6 +408,12 @@
 <li class="toctree-l2"><a class="reference internal" href="../de_aps_data_management.html">Integration with APS Data Management (DM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../de_quadem_continuous.html">quadEM electrometers (TetrAMM, FX4, …) in continuous mode</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../de_sscan.html">The synApps <code class="docutils literal notranslate"><span class="pre">sscan</span></code> and <code class="docutils literal notranslate"><span class="pre">SscanRecord</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Async Device Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Basic ADSim HDF5 Example (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition (awaitable)</a></li>
 </ul>
 </details></li>
 </ul>
@@ -444,14 +450,6 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../download_examples.html">File Downloads for the Examples</a></li>
-</ul>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Async Device Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Basic ADSim HDF5 Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition</a></li>
-</ul>
-</details></li>
 </ul>
 </div>
 </nav></div>
@@ -498,7 +496,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Async Device Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Basic ADSim HDF5 Example</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Basic ADSim HDF5 Example (awaitable)</span></li>
   </ul>
 </nav>
 </div>
@@ -515,29 +513,25 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="basic-adsim-hdf5-example">
-<h1>Basic ADSim HDF5 Example<a class="headerlink" href="#basic-adsim-hdf5-example" title="Link to this heading">#</a></h1>
+  <section id="example-adsim-basic-async">
+<span id="basic-adsim-hdf5-example-awaitable"></span><h1>Basic ADSim HDF5 Example (awaitable)<a class="headerlink" href="#example-adsim-basic-async" title="Link to this heading">#</a></h1>
 <p>Configure an ADSimDetector with the shared area-detector factory, acquire
-multiple frames, and inspect the HDF5 stream resource. This follows the
-apstools <code class="docutils literal notranslate"><span class="pre">de_0_adsim_hdf5_basic</span></code> example.</p>
-<p>The ADSimDetector IOC must already be running with prefix <code class="docutils literal notranslate"><span class="pre">ad:</span></code>. The IOC
-writes below <code class="docutils literal notranslate"><span class="pre">/tmp</span></code>, while Python reads the same files below
-<code class="docutils literal notranslate"><span class="pre">/tmp/docker_ioc/iocad/tmp</span></code>. These are different roots for the same
-files. Adjust both paths for another IOC mount.</p>
+multiple frames, and inspect the HDF5 stream resource.</p>
+<p><strong>NOTE</strong>:
+This example demonstrates an awaitable (<code class="docutils literal notranslate"><span class="pre">ophyd-async</span></code>) area detector device. See
+<a class="reference internal" href="../de_0_adsim_hdf5_basic.html#example-adsim-basic"><span class="std std-ref">Area Detector with default HDF5 File Name</span></a> for a comparable example demonstrating the classic (<code class="docutils literal notranslate"><span class="pre">ophyd</span></code>) device.</p>
+<section id="epics-ioc">
+<h2>EPICS IOC<a class="headerlink" href="#epics-ioc" title="Link to this heading">#</a></h2>
+<p>The ADSimDetector IOC must already be running with prefix <code class="docutils literal notranslate"><span class="pre">ad:</span></code>. The IOC writes
+below <code class="docutils literal notranslate"><span class="pre">/tmp</span></code>, while Python reads the same files below a different mount point
+<code class="docutils literal notranslate"><span class="pre">BLUESKY_MOUNT_PATH</span></code>. These are different roots for the same files. Adjust both
+paths for another IOC mount.</p>
+<p>The EPICS area detector server for this demo needs this configuration:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">ophyd_async.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">UUIDFilenameProvider</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">apstools.devices_async</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_creator_async</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">IOC_PREFIX</span> <span class="o">=</span> <span class="s2">"ad:"</span>
+<span class="n">IOC_PREFIX</span> <span class="o">=</span> <span class="s2">"ad:"</span>
 <span class="n">IOC_MOUNT_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/tmp"</span><span class="p">)</span>
 <span class="n">BLUESKY_MOUNT_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/local/ioc/iocad/tmp"</span><span class="p">)</span>
 <span class="n">IOC_FILE_ROOT</span> <span class="o">=</span> <span class="n">IOC_MOUNT_PATH</span> <span class="o">/</span> <span class="s2">"example"</span>
@@ -546,11 +540,18 @@ files. Adjust both paths for another IOC mount.</p>
 </div>
 </div>
 </div>
+</section>
+<section id="detector">
+<h2>detector<a class="headerlink" href="#detector" title="Link to this heading">#</a></h2>
 <p>The detector is configured with the <code class="docutils literal notranslate"><span class="pre">image1:</span></code> plugin and the HDF5 writer.
 The factory supplies the ADSim driver and acquisition logic.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adsimdet</span> <span class="o">=</span> <span class="n">ad_creator_async</span><span class="p">(</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">ophyd_async.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">UUIDFilenameProvider</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">apstools.devices_async</span><span class="w"> </span><span class="kn">import</span> <span class="n">ad_creator_async</span>
+
+<span class="n">adsimdet</span> <span class="o">=</span> <span class="n">ad_creator_async</span><span class="p">(</span>
     <span class="n">prefix</span><span class="o">=</span><span class="n">IOC_PREFIX</span><span class="p">,</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"adsimdet"</span><span class="p">,</span>
     <span class="n">plugin_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"image"</span><span class="p">],</span>
@@ -560,14 +561,14 @@ The factory supplies the ADSim driver and acquisition logic.</p>
     <span class="n">create_dir_depth</span><span class="o">=-</span><span class="mi">3</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">adsimdet</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">adsimdet</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">adsimdet</span><span class="o">.</span><span class="n">name</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">adsimdet</span><span class="o">.</span><span class="n">driver</span><span class="o">.</span><span class="n">name</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>adsimdet
-adsimdet-driver
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>adsimdet.name='adsimdet'
+adsimdet.driver.name='adsimdet-driver'
 </pre></div>
 </div>
 </div>
@@ -576,18 +577,21 @@ adsimdet-driver
 Top-level <code class="docutils literal notranslate"><span class="pre">await</span></code> is supported by Jupyter.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">adsimdet</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">adsimdet</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="k">await</span> <span class="n">adsimdet</span><span class="o">.</span><span class="n">hdf</span><span class="o">.</span><span class="n">compression</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"LZ4"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"connected; HDF5 compression=LZ4"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"connected; HDF5 compression=</span><span class="si">{</span><span class="k">await</span><span class="w"> </span><span class="n">adsimdet</span><span class="o">.</span><span class="n">hdf</span><span class="o">.</span><span class="n">compression</span><span class="o">.</span><span class="n">get_value</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>connected
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>connected; HDF5 compression=LZ4
 </pre></div>
 </div>
 </div>
 </div>
+</section>
+<section id="bluesky">
+<h2>bluesky<a class="headerlink" href="#bluesky" title="Link to this heading">#</a></h2>
 <p>Create a temporary Tiled server for the life of this notebook. The server
 uses temporary local storage and remains available while the <code class="docutils literal notranslate"><span class="pre">server</span></code>
 variable is retained. Grant it read access to the client-visible Area
@@ -617,111 +621,867 @@ Detector root so it can resolve the external HDF5 resource.
 </div>
 <p>Acquire five frames in one run. The HDF5 writer uses Area Detector stream
 mode, so the frames are stored in one HDF5 resource.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">RE</span></code> returns a set list of UIDs, we only expect one so capture the one and ignore anything else.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uids</span> <span class="o">=</span> <span class="n">RE</span><span class="p">(</span><span class="n">bp</span><span class="o">.</span><span class="n">count</span><span class="p">([</span><span class="n">adsimdet</span><span class="p">],</span> <span class="n">num</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
-<span class="n">uids</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">uid</span><span class="p">,)</span> <span class="o">=</span> <span class="n">RE</span><span class="p">(</span><span class="n">bp</span><span class="o">.</span><span class="n">count</span><span class="p">([</span><span class="n">adsimdet</span><span class="p">],</span> <span class="n">num</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">uid</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>('7b9c2269-c643-4ff2-b7d9-79b16fbbc006',)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'9f50017a-d01f-4457-865d-6067d631beaf'
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">uids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
-<span class="n">uids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'7b9c2269-c643-4ff2-b7d9-79b16fbbc006'
-</pre></div>
-</div>
-</div>
-</div>
+</section>
+<section id="tiled">
+<h2>Tiled<a class="headerlink" href="#tiled" title="Link to this heading">#</a></h2>
 <p>Read the Bluesky run through Tiled. The temporary server and its data
 remain available while the <code class="docutils literal notranslate"><span class="pre">server</span></code> object is retained by the notebook.
 Use the public run and stream metadata. The HDF5 resource is external, so
 inspect its client-visible URI directly rather than asking Tiled to fetch it.</p>
+<section id="get-the-run-from-the-catalog">
+<h3>Get the run from the catalog<a class="headerlink" href="#get-the-run-from-the-catalog" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">uids</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">uid</span><span class="p">]</span>
 <span class="n">run</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;BlueskyRun v3.0 streams: {'primary'} scan_id=1 uid='7b9c2269' 2026-10-26 14:47&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;BlueskyRun v3.0 streams: {'primary'} scan_id=1 uid='9f50017a' 2026-12-14 20:35&gt;
 </pre></div>
 </div>
 </div>
 </div>
+</section>
+<section id="get-the-data-from-the-run">
+<h3>Get the data from the run<a class="headerlink" href="#get-the-data-from-the-run" title="Link to this heading">#</a></h3>
+<p>From the run, we know the image data is in the primary stream.</p>
+<p>This command will request the Tiled server to locate the HDF5 file.  The server will return an exception if the file is not found at its pre-recorded location.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="s2">"run_metadata"</span><span class="p">:</span> <span class="n">run</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span>
-    <span class="s2">"primary_stream_metadata"</span><span class="p">:</span> <span class="n">run</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">metadata</span><span class="p">,</span>
-<span class="p">}</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="n">dataset</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'run_metadata': {'start': {'detectors': ['adsimdet'],
-           'hints': {'dimensions': [[['time'], 'primary']]},
-           'num_intervals': 4,
-           'num_points': 5,
-           'plan_args': {'delay': 0.0,
-                         'detectors': ['AreaDetector(name="adsimdet")'],
-                         'num': 5},
-           'plan_name': 'count',
-           'plan_type': 'generator',
-           'scan_id': 1,
-           'time': 1793044071.8215015,
-           'uid': '7b9c2269-c643-4ff2-b7d9-79b16fbbc006',
-           'versions': {'bluesky': '1.15.1',
-                        'event_model': '1.24.0',
-                        'ophyd': '1.11.2',
-                        'ophyd_async': '0.21.3'}},
- 'stop': {'exit_status': 'success',
-          'num_events': {'primary': 5},
-          'reason': '',
-          'run_start': '7b9c2269-c643-4ff2-b7d9-79b16fbbc006',
-          'time': 1793044075.509844,
-          'uid': '7a38c39b-2ac6-445a-a7d2-c26f2937ae00'}},
- 'primary_stream_metadata': {'configuration': {'adsimdet': {'data': {'adsimdet-driver-acquire_period': 0.0,
-                                         'adsimdet-driver-acquire_time': 0.01565879939662716},
-                                'data_keys': {'adsimdet-driver-acquire_period': {'dtype': 'number',
-                                                                                 'dtype_numpy': '&lt;f8',
-                                                                                 'precision': 3,
-                                                                                 'shape': [],
-                                                                                 'source': 'ca://ad:cam1:AcquirePeriod_RBV',
-                                                                                 'units': ''},
-                                              'adsimdet-driver-acquire_time': {'dtype': 'number',
-                                                                               'dtype_numpy': '&lt;f8',
-                                                                               'precision': 3,
-                                                                               'shape': [],
-                                                                               'source': 'ca://ad:cam1:AcquireTime_RBV',
-                                                                               'units': ''}},
-                                'timestamps': {'adsimdet-driver-acquire_period': 1792763191.213543,
-                                               'adsimdet-driver-acquire_time': 1792763191.18844}}},
- 'data_keys': {'adsimdet-hdf': {'dtype': 'array',
-                                'dtype_numpy': '|u1',
-                                'external': 'STREAM:',
-                                'object_name': 'adsimdet',
-                                'shape': [1, 1024, 1024],
-                                'source': 'file://localhost/local/ioc/iocad/tmp/example/c22be7e2-cecd-48ad-9a65-fad4a08d8e13_008.h5'}},
- 'hints': {'adsimdet': {'fields': ['adsimdet-hdf']}},
- 'object_classes': {},
- 'time': 1793044072.9125135,
- 'uid': '2b41929f-53b0-47eb-bc5f-16fb8cc73bdf'}}
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "7a099f5ad2114b6c8e33974b39c2bc36", "version_major": 2, "version_minor": 0}</script><div class="output text_html"><div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<symbol id="icon-database" viewBox="0 0 32 32">
+<path d="M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z"></path>
+<path d="M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+<path d="M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+</symbol>
+<symbol id="icon-file-text2" viewBox="0 0 32 32">
+<path d="M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z"></path>
+<path d="M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in notebooks */
+
+:root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
+  );
+}
+
+html[theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 4px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.xr-header {
+  border-bottom: solid 1px var(--xr-border-color);
+  margin-bottom: 4px;
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-obj-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type,
+.xr-group-box-contents > label {
+  color: var(--xr-font-color2);
+  display: block;
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item > input,
+.xr-group-box-contents > input,
+.xr-array-wrap > input {
+  display: block;
+  opacity: 0;
+  height: 0;
+  margin: 0;
+}
+
+.xr-section-item > input + label,
+.xr-var-item > input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item > input:enabled + label,
+.xr-var-item > input:enabled + label,
+.xr-array-wrap > input:enabled + label,
+.xr-group-box-contents > input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item > input:focus-visible + label,
+.xr-var-item > input:focus-visible + label,
+.xr-array-wrap > input:focus-visible + label,
+.xr-group-box-contents > input:focus-visible + label {
+  outline: auto;
+}
+
+.xr-section-item > input:enabled + label:hover,
+.xr-var-item > input:enabled + label:hover,
+.xr-array-wrap > input:enabled + label:hover,
+.xr-group-box-contents > input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.xr-section-summary > em {
+  font-weight: normal;
+}
+
+.xr-span-grid {
+  grid-column-end: -1;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label > span {
+  display: inline-block;
+  padding-left: 0.6em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: "►";
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: "▼";
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details,
+.xr-group-box-contents > label {
+  padding-top: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
+.xr-section-details {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in ~ .xr-section-details {
+  display: none;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-children {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+
+.xr-group-box {
+  display: inline-grid;
+  grid-template-columns: 0px 30px auto;
+}
+
+.xr-group-box-vline {
+  grid-column-start: 1;
+  border-right: 0.2em solid;
+  border-color: var(--xr-border-color);
+  width: 0px;
+}
+
+.xr-group-box-hline {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  height: 1em;
+  width: 26px;
+  border-bottom: 0.2em solid;
+  border-color: var(--xr-border-color);
+}
+
+.xr-group-box-contents {
+  grid-column-start: 3;
+  padding-bottom: 4px;
+}
+
+.xr-group-box-contents > label::before {
+  content: "📂";
+  padding-right: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label::before {
+  content: "📁";
+}
+
+.xr-group-box-contents > input:checked + label {
+  padding-bottom: 0px;
+}
+
+.xr-group-box-contents > input:checked ~ .xr-sections {
+  display: none;
+}
+
+.xr-group-box-contents > input + label > span {
+  display: none;
+}
+
+.xr-group-box-ellipsis {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--xr-font-color2);
+  letter-spacing: 0.15em;
+  cursor: default;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: "(";
+}
+
+.xr-dim-list:after {
+  content: ")";
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: ",";
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+  color: var(--xr-font-color2);
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-row-color, var(--xr-background-color));
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
+}
+</style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 5MB
+Dimensions:       (time: 5, adsimdet-hdf_dim1: 1024, adsimdet-hdf_dim2: 1024)
+Coordinates:
+  * time          (time) float64 40B 1.797e+09 1.797e+09 ... 1.797e+09 1.797e+09
+Dimensions without coordinates: adsimdet-hdf_dim1, adsimdet-hdf_dim2
+Data variables:
+    adsimdet-hdf  (time, adsimdet-hdf_dim1, adsimdet-hdf_dim2) uint8 5MB 0 ... 1</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-56adb857-096f-4329-aa8a-39d4f00237be' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-56adb857-096f-4329-aa8a-39d4f00237be' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 5</li><li><span>adsimdet-hdf_dim1</span>: 1024</li><li><span>adsimdet-hdf_dim2</span>: 1024</li></ul></div></li><li class='xr-section-item'><input id='section-d1fd032f-dd44-4e7b-b9ac-16804452e21e' class='xr-section-summary-in' type='checkbox' checked /><label for='section-d1fd032f-dd44-4e7b-b9ac-16804452e21e' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-4a25a8e6-ac0f-4d84-af34-2aecba919ef5' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-4a25a8e6-ac0f-4d84-af34-2aecba919ef5' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-a20e00af-8118-45cc-a73e-7734267bd7dd' class='xr-all-data-in' type='checkbox'><label for='data-all-a20e00af-8118-45cc-a73e-7734267bd7dd' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>1.797e+09 1.797e+09 ... 1.797e+09</div><input id='attrs-9b09c532-ae98-473e-b699-b33962cb8508' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-9b09c532-ae98-473e-b699-b33962cb8508' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-64024c9b-f06a-4a2c-b86f-ee679bb66faf' class='xr-var-data-in' type='checkbox'><label for='data-64024c9b-f06a-4a2c-b86f-ee679bb66faf' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([1.797302e+09, 1.797302e+09, 1.797302e+09, 1.797302e+09, 1.797302e+09])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-1dd1e23f-4679-4729-b1f6-03c8e777c870' class='xr-section-summary-in' type='checkbox' checked /><label for='section-1dd1e23f-4679-4729-b1f6-03c8e777c870' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-2692bb9b-7184-406f-b667-8bb8e810ace7' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-2692bb9b-7184-406f-b667-8bb8e810ace7' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-3216bb62-8ef5-4d28-8e9c-11445c415a95' class='xr-all-data-in' type='checkbox'><label for='data-all-3216bb62-8ef5-4d28-8e9c-11445c415a95' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>adsimdet-hdf</span></div><div class='xr-var-dims'>(time, adsimdet-hdf_dim1, adsimdet-hdf_dim2)</div><div class='xr-var-dtype'>uint8</div><div class='xr-var-preview xr-preview'>0 1 2 3 4 5 ... 252 253 254 255 0 1</div><input id='attrs-ec04f402-e298-45f3-b825-898c9081bbbc' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-ec04f402-e298-45f3-b825-898c9081bbbc' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b6f39532-8974-4f40-9a08-e640119ed224' class='xr-var-data-in' type='checkbox'><label for='data-b6f39532-8974-4f40-9a08-e640119ed224' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[[  0,   1,   2, ..., 253, 254, 255],
+        [  1,   2,   3, ..., 254, 255,   0],
+        [  2,   3,   4, ..., 255,   0,   1],
+        ...,
+        [253, 254, 255, ..., 250, 251, 252],
+        [254, 255,   0, ..., 251, 252, 253],
+        [255,   0,   1, ..., 252, 253, 254]],
+
+       [[  0,   1,   2, ..., 253, 254, 255],
+        [  1,   2,   3, ..., 254, 255,   0],
+        [  2,   3,   4, ..., 255,   0,   1],
+        ...,
+        [253, 254, 255, ..., 250, 251, 252],
+        [254, 255,   0, ..., 251, 252, 253],
+        [255,   0,   1, ..., 252, 253, 254]],
+
+       [[  1,   2,   3, ..., 254, 255,   0],
+        [  2,   3,   4, ..., 255,   0,   1],
+        [  3,   4,   5, ...,   0,   1,   2],
+        ...,
+        [254, 255,   0, ..., 251, 252, 253],
+        [255,   0,   1, ..., 252, 253, 254],
+        [  0,   1,   2, ..., 253, 254, 255]],
+
+       [[  2,   3,   4, ..., 255,   0,   1],
+        [  3,   4,   5, ...,   0,   1,   2],
+        [  4,   5,   6, ...,   1,   2,   3],
+        ...,
+        [255,   0,   1, ..., 252, 253, 254],
+        [  0,   1,   2, ..., 253, 254, 255],
+        [  1,   2,   3, ..., 254, 255,   0]],
+
+       [[  3,   4,   5, ...,   0,   1,   2],
+        [  4,   5,   6, ...,   1,   2,   3],
+        [  5,   6,   7, ...,   2,   3,   4],
+        ...,
+        [  0,   1,   2, ..., 253, 254, 255],
+        [  1,   2,   3, ..., 254, 255,   0],
+        [  2,   3,   4, ..., 255,   0,   1]]],
+      shape=(5, 1024, 1024), dtype=uint8)</pre></div></li></ul></div></li></ul></div></div></div></div>
+</div>
+</section>
+<section id="get-the-image-frame-from-the-run">
+<h3>Get the image frame from the run<a class="headerlink" href="#get-the-image-frame-from-the-run" title="Link to this heading">#</a></h3>
+<p>The image frames are in the <code class="docutils literal notranslate"><span class="pre">adsimdet-hdf</span></code> key.  There are 5 frames, pick the
+first one.  This command will read the image metadata from the HDF5 file.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">images</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"adsimdet-hdf"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">images</span><span class="p">)</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">frame</span><span class="o">.</span><span class="n">dims</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>type(images)=&lt;class 'xarray.core.dataarray.DataArray'&gt;
+len(images)=5
+frame.dims=('adsimdet-hdf_dim1', 'adsimdet-hdf_dim2')
+type(frame)=&lt;class 'xarray.core.dataarray.DataArray'&gt;
 </pre></div>
 </div>
 </div>
 </div>
+</section>
+<section id="visualize-the-image">
+<h3>Visualize the image<a class="headerlink" href="#visualize-the-image" title="Link to this heading">#</a></h3>
+<p>The set of <code class="docutils literal notranslate"><span class="pre">images</span></code> is an <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html">xarray Dataset</a>.  These <code class="docutils literal notranslate"><span class="pre">xarray</span></code> objects have a method to visualize the data as shown here:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">frame</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.QuadMesh at 0x7fd9999581a0&gt;
+</pre></div>
+</div>
+<img alt="../../_images/ccd9ad8d9243cb29300fbb8170b2bb9d5429e65d17e50ea984f260c356e154bf.png" src="../../_images/ccd9ad8d9243cb29300fbb8170b2bb9d5429e65d17e50ea984f260c356e154bf.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="describe-the-image-data-and-the-hdf5-file">
+<h2>Describe the image data and the HDF5 file.<a class="headerlink" href="#describe-the-image-data-and-the-hdf5-file" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -745,13 +1505,14 @@ inspect its client-visible URI directly rather than asking Tiled to fetch it.</p
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>hdf_key='adsimdet-hdf'
 IOC_FILE_ROOT=PosixPath('/tmp/example')
 CLIENT_FILE_ROOT=PosixPath('/local/ioc/iocad/tmp/example')
-source_uri='file://localhost/local/ioc/iocad/tmp/example/c22be7e2-cecd-48ad-9a65-fad4a08d8e13_008.h5'
-relative_file=PosixPath('c22be7e2-cecd-48ad-9a65-fad4a08d8e13_008.h5')
-client_file.exists()=True client_file=PosixPath('/local/ioc/iocad/tmp/example/c22be7e2-cecd-48ad-9a65-fad4a08d8e13_008.h5')
+source_uri='file://localhost/local/ioc/iocad/tmp/example/a35855ac-03dd-4499-ad50-88ead4bedf8c_004.h5'
+relative_file=PosixPath('a35855ac-03dd-4499-ad50-88ead4bedf8c_004.h5')
+client_file.exists()=True client_file=PosixPath('/local/ioc/iocad/tmp/example/a35855ac-03dd-4499-ad50-88ead4bedf8c_004.h5')
 </pre></div>
 </div>
 </div>
 </div>
+</section>
 </section>
 
 
@@ -778,7 +1539,7 @@ client_file.exists()=True client_file=PosixPath('/local/ioc/iocad/tmp/example/c2
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Area Detector with custom HDF5 file names</p>
+        <p class="prev-next-title">Area Detector with custom HDF5 file names (awaitable)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -792,6 +1553,28 @@ client_file.exists()=True client_file=PosixPath('/local/ioc/iocad/tmp/example/c2
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#epics-ioc">EPICS IOC</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detector">detector</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bluesky">bluesky</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tiled">Tiled</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-run-from-the-catalog">Get the run from the catalog</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-data-from-the-run">Get the data from the run</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-image-frame-from-the-run">Get the image frame from the run</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-the-image">Visualize the image</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describe-the-image-data-and-the-hdf5-file">Describe the image data and the HDF5 file.</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

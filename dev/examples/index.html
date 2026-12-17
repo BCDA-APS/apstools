@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=569ae1ee"></script>
+    <script src="../_static/documentation_options.js?v=cb0fc92c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -410,6 +410,12 @@
 <li class="toctree-l2"><a class="reference internal" href="de_sscan.html">The synApps <code class="docutils literal notranslate"><span class="pre">sscan</span></code> and <code class="docutils literal notranslate"><span class="pre">SscanRecord</span></code></a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="async/index.html">Async Device Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="async/de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async/de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async/de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition (awaitable)</a></li>
+</ul>
+</details></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="filewriter_examples.html">File Writer Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -444,14 +450,6 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="download_examples.html">File Downloads for the Examples</a></li>
-</ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="async/index.html">Async Device Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="async/de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="async/de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="async/de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition</a></li>
-</ul>
-</details></li>
 </ul>
 </div>
 </nav></div>
@@ -522,30 +520,41 @@ See the <a class="reference external" href="https://blueskyproject.io/">Bluesky 
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils">
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="4.0.0.63c5cb3" width="3.0em" height="3.0em" class="sd-material-icon sd-material-icon-precision_manufacturing" viewBox="0 0 24 24" aria-hidden="true"><g><rect fill="none" height="24" width="24"></rect></g><g><g><g><path d="M19.93,8.21l-3.6,1.68L14,7.7V6.3l2.33-2.19l3.6,1.68c0.38,0.18,0.82,0.01,1-0.36c0.18-0.38,0.01-0.82-0.36-1L16.65,2.6 c-0.38-0.18-0.83-0.1-1.13,0.2l-1.74,1.6C13.6,4.16,13.32,4,13,4c-0.55,0-1,0.45-1,1v1H8.82C8.34,4.65,6.98,3.73,5.4,4.07 C4.24,4.32,3.25,5.32,3.04,6.5C2.82,7.82,3.5,8.97,4.52,9.58L7.08,18H4v3h13v-3h-3.62L8.41,8.77C8.58,8.53,8.72,8.28,8.82,8H12v1 c0,0.55,0.45,1,1,1c0.32,0,0.6-0.16,0.78-0.4l1.74,1.6c0.3,0.3,0.75,0.38,1.13,0.2l3.92-1.83c0.38-0.18,0.54-0.62,0.36-1 C20.75,8.2,20.31,8.03,19.93,8.21z M6,8C5.45,8,5,7.55,5,7s0.45-1,1-1s1,0.45,1,1S6.55,8,6,8z"></path></g></g></g></svg> Devices</div>
+<p class="sd-card-text">Devices for the APS.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="device_examples.html#examples-devices"><span class="std std-ref">classic</span></a> — synchronous Ophyd devices</p></li>
+<li><p><a class="reference internal" href="async/index.html#async-examples"><span class="std std-ref">async (experimental)</span></a> — awaitable devices</p></li>
+</ul>
 <div class="toctree-wrapper compound">
 </div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="device_examples.html"><span class="doc">Device Examples</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="4.0.0.63c5cb3" width="3.0em" height="3.0em" class="sd-material-icon sd-material-icon-save" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0z" fill="none"></path><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"></path></svg> File Writers</div>
+<p class="sd-card-text">Write data files during data acquisition.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="fw_nxwriter.html#nb-fw-nxwriter"><span class="std std-ref">NeXus</span></a> — NeXus/HDF5 file</p></li>
+<li><p><a class="reference internal" href="fw_specfile_example.html#nb-fw-specfile-example"><span class="std std-ref">SPEC</span></a> — SPEC (text) file</p></li>
+</ul>
 <div class="toctree-wrapper compound">
 </div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="filewriter_examples.html"><span class="doc">File Writer Examples</span></a></div>
+</div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="4.0.0.63c5cb3" width="3.0em" height="3.0em" class="sd-material-icon sd-material-icon-how_to_reg" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0z" fill="none" fill-rule="evenodd"></path><g fill-rule="evenodd"><path d="M9 17l3-2.94c-.39-.04-.68-.06-1-.06-2.67 0-8 1.34-8 4v2h9l-3-3zm2-5c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4"></path><path d="M15.47 20.5L12 17l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"></path></g></svg> How-To</div>
+<p class="sd-card-text">Practical examples.</p>
 <div class="toctree-wrapper compound">
 </div>
 </div>
@@ -556,6 +565,7 @@ See the <a class="reference external" href="https://blueskyproject.io/">Bluesky 
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="4.0.0.63c5cb3" width="3.0em" height="3.0em" class="sd-material-icon sd-material-icon-task" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M0,0h24v24H0V0z" fill="none"></path></g><g><path d="M14,2H6C4.9,2,4.01,2.9,4.01,4L4,20c0,1.1,0.89,2,1.99,2H18c1.1,0,2-0.9,2-2V8L14,2z M10.94,18L7.4,14.46l1.41-1.41 l2.12,2.12l4.24-4.24l1.41,1.41L10.94,18z M13,9V3.5L18.5,9H13z"></path></g></svg> Plans</div>
+<p class="sd-card-text">Customize your measurement procedures.</p>
 <div class="toctree-wrapper compound">
 </div>
 </div>
@@ -566,6 +576,7 @@ See the <a class="reference external" href="https://blueskyproject.io/">Bluesky 
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="4.0.0.63c5cb3" width="3.0em" height="3.0em" class="sd-material-icon sd-material-icon-download" viewBox="0 0 24 24" aria-hidden="true"><g><rect fill="none" height="24" width="24"></rect></g><g><path d="M5,20h14v-2H5V20z M19,9h-4V3H9v6H5l7,7L19,9z"></path></g></svg> Downloads</div>
+<p class="sd-card-text">Jupyter notebooks and example files available for download.</p>
 <div class="toctree-wrapper compound">
 </div>
 </div>
@@ -573,14 +584,6 @@ See the <a class="reference external" href="https://blueskyproject.io/">Bluesky 
 </div>
 </div>
 </div>
-<section id="async-device-examples">
-<h2>Async Device Examples<a class="headerlink" href="#async-device-examples" title="Link to this heading">#</a></h2>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="async/index.html">Async Device Examples</a></li>
-</ul>
-</div>
-</section>
 </section>
 
 
@@ -621,18 +624,6 @@ See the <a class="reference external" href="https://blueskyproject.io/">Bluesky 
                 <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-
-  <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#async-device-examples">Async Device Examples</a></li>
-</ul>
-  </nav></div>
 
   <div class="sidebar-secondary-item">
 

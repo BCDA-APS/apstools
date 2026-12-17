@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=569ae1ee"></script>
+    <script src="../_static/documentation_options.js?v=cb0fc92c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -410,6 +410,12 @@
 <li class="toctree-l2"><a class="reference internal" href="de_sscan.html">The synApps <code class="docutils literal notranslate"><span class="pre">sscan</span></code> and <code class="docutils literal notranslate"><span class="pre">SscanRecord</span></code></a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="async/index.html">Async Device Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="async/de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async/de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="async/de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition (awaitable)</a></li>
+</ul>
+</details></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="filewriter_examples.html">File Writer Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -444,14 +450,6 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="download_examples.html">File Downloads for the Examples</a></li>
-</ul>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="async/index.html">Async Device Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="async/de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="async/de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="async/de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition</a></li>
-</ul>
-</details></li>
 </ul>
 </div>
 </nav></div>
@@ -515,11 +513,15 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="area-detector-single-mode-hdf5-file">
-<h1>Area Detector, Single mode, HDF5 file<a class="headerlink" href="#area-detector-single-mode-hdf5-file" title="Link to this heading">#</a></h1>
+  <section id="example-adsim-single-mode">
+<span id="area-detector-single-mode-hdf5-file"></span><h1>Area Detector, Single mode, HDF5 file<a class="headerlink" href="#example-adsim-single-mode" title="Link to this heading">#</a></h1>
 <p><strong>Objective</strong></p>
 <p>The <a class="reference external" href="https://areadetector.github.io/master/index.html">EPICS area detector</a> software has a <code class="docutils literal notranslate"><span class="pre">Single</span></code> mode that reduces the configuration steps needed to acquire image frame(s) and output file(s).  (EPICS Area Detector will write each frame to a separate file.)</p>
 <p>Here, we show how to configure the EPICS controls, then acquire an image with <a class="reference external" href="https://blueskyproject.io/">bluesky</a> and write it to an <a class="reference external" href="https://www.hdfgroup.org/solutions/hdf5">HDF5</a> file.</p>
+<p><strong>NOTE</strong>:
+This example demonstrates a classic (<code class="docutils literal notranslate"><span class="pre">ophyd</span></code>) area detector device. See
+<a class="reference internal" href="async/de_2_adsim_hdf5_single_mode.html#example-adsim-single-mode-async"><span class="std std-ref">ADSim HDF5 Single-Mode Acquisition (awaitable)</span></a> for a comparable example demonstrating the awaitable
+(<code class="docutils literal notranslate"><span class="pre">ophyd-async</span></code>) device.</p>
 <p><strong>Contents</strong></p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#epics-area-detector-ioc"><span class="std std-ref">EPICS Area Detector IOC</span></a> is pre-built</p></li>

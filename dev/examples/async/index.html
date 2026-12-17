@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=569ae1ee"></script>
+    <script src="../../_static/documentation_options.js?v=cb0fc92c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
@@ -57,8 +57,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Basic ADSim HDF5 Example" href="de_0_adsim_hdf5_basic.html" />
-    <link rel="prev" title="File Downloads for the Examples" href="../download_examples.html" />
+    <link rel="next" title="Basic ADSim HDF5 Example (awaitable)" href="de_0_adsim_hdf5_basic.html" />
+    <link rel="prev" title="The synApps sscan and SscanRecord" href="../de_sscan.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -398,7 +398,7 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../device_examples.html">Device Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../de_0_adsim_hdf5_basic.html">Area Detector with default HDF5 File Name</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 File Name</a></li>
@@ -408,6 +408,12 @@
 <li class="toctree-l2"><a class="reference internal" href="../de_aps_data_management.html">Integration with APS Data Management (DM)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../de_quadem_continuous.html">quadEM electrometers (TetrAMM, FX4, …) in continuous mode</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../de_sscan.html">The synApps <code class="docutils literal notranslate"><span class="pre">sscan</span></code> and <code class="docutils literal notranslate"><span class="pre">SscanRecord</span></code></a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Async Device Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names (awaitable)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition (awaitable)</a></li>
 </ul>
 </details></li>
 </ul>
@@ -444,14 +450,6 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../download_examples.html">File Downloads for the Examples</a></li>
-</ul>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Async Device Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names</a></li>
-<li class="toctree-l2"><a class="reference internal" href="de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition</a></li>
-</ul>
-</details></li>
 </ul>
 </div>
 </nav></div>
@@ -519,9 +517,9 @@ optional <code class="docutils literal notranslate"><span class="pre">apstools[a
 synchronous examples in the <a class="reference internal" href="../index.html#examples"><span class="std std-ref">parent examples section</span></a>.</p>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example</a></li>
-<li class="toctree-l1"><a class="reference internal" href="de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names</a></li>
-<li class="toctree-l1"><a class="reference internal" href="de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="de_0_adsim_hdf5_basic.html">Basic ADSim HDF5 Example (awaitable)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="de_1_adsim_hdf5_custom_names.html">Area Detector with custom HDF5 file names (awaitable)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="de_2_adsim_hdf5_single_mode.html">ADSim HDF5 Single-Mode Acquisition (awaitable)</a></li>
 </ul>
 </div>
 <section id="related-examples">
@@ -547,12 +545,12 @@ synchronous examples in the <a class="reference internal" href="../index.html#ex
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../download_examples.html"
+       href="../de_sscan.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">File Downloads for the Examples</p>
+        <p class="prev-next-title">The synApps <code class="docutils literal notranslate"><span class="pre">sscan</span></code> and <code class="docutils literal notranslate"><span class="pre">SscanRecord</span></code></p>
       </div>
     </a>
     <a class="right-next"
@@ -560,7 +558,7 @@ synchronous examples in the <a class="reference internal" href="../index.html#ex
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Basic ADSim HDF5 Example</p>
+        <p class="prev-next-title">Basic ADSim HDF5 Example (awaitable)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
