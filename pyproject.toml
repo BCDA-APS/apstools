@@ -106,7 +106,7 @@ doc = [
   "sphinx-design",
 ]
 async = [
-  "ophyd-async[ca]>=0.21.3",
+  "ophyd-async[ca]>=0.22.0",
 ]
 all = ["apstools[dev,doc,async]"]
 
