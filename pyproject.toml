@@ -106,7 +106,9 @@ doc = [
   "sphinx-design",
 ]
 async = [
+  "bluesky-tiled-plugins",
   "ophyd-async[ca]>=0.22.0",
+  "tiled[all]>=0.2.24",
 ]
 all = ["apstools[dev,doc,async]"]
 

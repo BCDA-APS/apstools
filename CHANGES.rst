@@ -36,6 +36,7 @@ describe future plans.
    -----------
 
    * Improve documentation of ad_creator_async(). (:issue:`1238`)
+   * Update pixi.lock for Tiled (& related changes due to CVE)
 
 1.8.1
 *****
