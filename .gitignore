@@ -11,6 +11,7 @@ _notes*.md
 
 # local working notes (working style preference per AGENTS.md)
 .nogit_*.md
+.nogit_*/
 
 # unit test coverage reports
 .coverage*

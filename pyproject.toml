@@ -86,6 +86,7 @@ dev = [
   "pre-commit",
   "pytest",
   "pytest-asyncio",
+  "pytest-timeout",
   "ruff",
   # databroker 2.0.0b57 needs
   "doct",
@@ -96,7 +97,7 @@ dev = [
 doc = [
   "ipython",
   "jinja2 >=3.0",
-  "markupsafe ==2.0.1",
+  "markupsafe",
   "myst-nb",
   "myst-parser",
   "nbsphinx",
@@ -215,6 +216,8 @@ filterwarnings = [
     "ignore:.*bulk_events.*event_page.*:UserWarning",  # Issue #646, Bluesky API transition
     "ignore:.*Trio.*custom handler.*:Warning",  # Trio/Bluesky interaction
     "ignore:.*ssl.*PROTOCOL_TLSv1_2.*:DeprecationWarning",  # OpenSSL deprecation
+    "ignore:.*deprecated in NumPy 2.5*:DeprecationWarning",  # epicscorelibs deprecation
+    "ignore:.*Consolidator for application/x-hdf5*:DeprecationWarning",  # bluesky-tiled-plugins deprecation
 ]
 
 [tool.ruff]

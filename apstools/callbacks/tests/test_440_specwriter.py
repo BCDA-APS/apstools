@@ -82,11 +82,15 @@ def test_confirm_run_exists(catalog):
 
 
 @pytest.mark.parametrize("callback", [SpecWriterCallback, SpecWriterCallback2])
-def test_specwriter_replay(callback, tempdir, catalog):
-    # https://github.com/BCDA-APS/apstools/issues/440
-    # The #440 problem does not appear when using data from the databroker.
-    # This test will verify that is still the case now.
-    os.chdir(tempdir)
+def test_specwriter_replay(callback, tempdir, monkeypatch, catalog):
+    """
+    Test for issue 440.
+
+    https://github.com/BCDA-APS/apstools/issues/440
+    The #440 problem does not appear when using data from the databroker.
+    This test will verify that is still the case now.
+    """
+    monkeypatch.chdir(tempdir)
     specfile = pathlib.Path("issue240.spec")
     if specfile.exists():
         specfile.unlink()  # remove existing file
