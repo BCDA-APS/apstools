@@ -86,6 +86,7 @@ dev = [
   "pre-commit",
   "pytest",
   "pytest-asyncio",
+  "pytest-timeout",
   "ruff",
   # databroker 2.0.0b57 needs
   "doct",
