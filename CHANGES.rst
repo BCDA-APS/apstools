@@ -37,6 +37,8 @@ describe future plans.
 
    * Add unit tests for ad_creator_async(). (:issue:`1240`)
    * Improve documentation of ad_creator_async(). (:issue:`1238`)
+   * Suspend support for Py3.15 until tiled supports it. (:issue:`1239`)
+   * Update pixi.lock for Tiled 0.2.24 (& related changes due to CVE). (:issue:`1239`)
 
 1.8.1
 *****
