@@ -15,9 +15,9 @@ Normal CI installs a named Pixi environment with ``--locked``. A manifest
 change without a matching lockfile update fails installation rather than
 silently resolving a new environment.
 
-The supported environments are ``py311``, ``py312``, ``py313``, ``py314``, and
-``py315``.
-The default environment is currently an alias for ``py313``.
+The supported environments are ``py311``, ``py312``, ``py313``, and ``py314``.
+Python 3.15 is temporarily excluded until the Tiled dependency stack supports
+it. The default environment is currently an alias for ``py313``.
 
 Updating the Baseline
 ---------------------

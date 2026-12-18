@@ -24,8 +24,8 @@ jobs:
             pixi-environment: py313
           - python-version: "3.14"
             pixi-environment: py314
-          - python-version: "3.15"
-            pixi-environment: py315
+          # - python-version: "3.15"
+          #   pixi-environment: py315
 
     steps:
       - uses: actions/checkout@v7
