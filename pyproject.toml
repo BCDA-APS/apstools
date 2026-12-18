@@ -71,6 +71,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+async = [
+  "bluesky-tiled-plugins",
+  "ophyd-async[ca]>=0.22.0",
+  "tiled[all]>=0.2.24",
+]
 dev = [
   "build",
   "coverage",
@@ -87,8 +92,6 @@ dev = [
   "humanize",
   "mongomock",
   "pymongo",
-  # tiled 0.1.0b19 needs
-  # "suitcase-mongo",
 ]
 doc = [
   "ipython",
@@ -104,9 +107,6 @@ doc = [
   "sphinx",
   "sphinx-autoapi",
   "sphinx-design",
-]
-async = [
-  "ophyd-async[ca]>=0.22.0",
 ]
 all = ["apstools[dev,doc,async]"]
 
@@ -140,7 +140,7 @@ py311 = { features = ["base", "py311"], solve-group = "py311" }
 py312 = { features = ["base", "py312"], solve-group = "py312" }
 py313 = { features = ["base", "py313"], solve-group = "py313" }
 py314 = { features = ["base", "py314"], solve-group = "py314" }
-py315 = { features = ["base", "py315"], solve-group = "py315" }
+# py315 = { features = ["base", "py315"], solve-group = "py315" }
 
 [tool.pixi.feature.base.dependencies]
 aps-dm-api = ">=10.1.0,<11"
@@ -163,9 +163,9 @@ python = "3.13.*"
 [tool.pixi.feature.py314.dependencies]
 python = "3.14.*"
 
-[tool.pixi.feature.py315.dependencies]
-python = "3.15.*"
-h5py = "*"
+# [tool.pixi.feature.py315.dependencies]
+# python = "3.15.*"
+# h5py = "*"
 
 [tool.pixi.feature.py311.pypi-dependencies]
 coveralls = "*"
@@ -179,8 +179,8 @@ coveralls = "*"
 [tool.pixi.feature.py314.pypi-dependencies]
 coveralls = "*"
 
-[tool.pixi.feature.py315.pypi-dependencies]
-coveralls = "*"
+# [tool.pixi.feature.py315.pypi-dependencies]
+# coveralls = "*"
 
 [tool.pixi.pypi-dependencies]
 apstools = { path = ".", editable = true, extras = ["all"] }
