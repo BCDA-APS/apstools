@@ -325,7 +325,9 @@ def test_prepare_file_paths_path_variants(parms, context):
 
         asyncio.run(prepare_file_paths(path_info, "%s%s.h5", writer))
 
-        expected_path = "C:\\images\\" if isinstance(path_info.directory_path, PureWindowsPath) else "/tmp/example/"
+        expected_path = (
+            "C:\\images\\" if isinstance(path_info.directory_path, PureWindowsPath) else "/tmp/example/"
+        )
         assert writer.file_path.set_values == [expected_path]
 
 

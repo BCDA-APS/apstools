@@ -580,7 +580,6 @@ def test_AD_setup_FrameType(monkeypatch, parms, context):
             assert calls[0][0] == "ad:cam1:FrameType.ZRST"
 
 
-
 class _FilenamePlugin:
     """Small plugin fake for local filename conversion tests."""
 
@@ -604,22 +603,19 @@ class _FilenamePlugin:
             id="identical path templates",
         ),
         pytest.param(
-                {
-                    "filename": "/root/ioc/2026/image.h5",
-                    "read_path": "/root/client/2026/",
-                    "write_path": "/root/ioc/2026/",
-                },
-
+            {
+                "filename": "/root/ioc/2026/image.h5",
+                "read_path": "/root/client/2026/",
+                "write_path": "/root/ioc/2026/",
+            },
             does_not_raise(),
             id="map writer path to client path",
         ),
-            pytest.param(
-                    {"filename": "other/image.h5", "read_path": "client/", "write_path": "other/"},
-
-                pytest.raises(ValueError, match="No common part"),
-                id="reject unrelated path templates",
-            ),
-
+        pytest.param(
+            {"filename": "other/image.h5", "read_path": "client/", "write_path": "other/"},
+            pytest.raises(ValueError, match="No common part"),
+            id="reject unrelated path templates",
+        ),
     ],
 )
 def test_AD_full_file_name_local(parms, context):
@@ -726,7 +722,9 @@ def test_HDF5FileWriterPlugin_stage_orders_capture(monkeypatch, parms, context):
         plugin = object.__new__(HDF5FileWriterPlugin)
         plugin.stage_sigs = OrderedDict((("capture", 1), ("other", 2)))
         calls = []
-        monkeypatch.setattr(area_detector_support.FileStoreHDF5IterativeWrite, "stage", lambda value: calls.append(value))
+        monkeypatch.setattr(
+            area_detector_support.FileStoreHDF5IterativeWrite, "stage", lambda value: calls.append(value)
+        )
         plugin.stage()
         assert list(plugin.stage_sigs) == ["other", "capture"]
         assert calls == [plugin]
