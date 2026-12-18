@@ -3,16 +3,21 @@ Test code where users control the names of the image files using EPICS.
 """
 
 import datetime
+from collections import OrderedDict
 import pathlib
 import random
 import tempfile
 import time
 from contextlib import nullcontext as does_not_raise
+from types import SimpleNamespace
 
 import bluesky
 import pytest
 from bluesky import plan_stubs as bps
 from bluesky import plans as bp
+from ophyd import ADComponent
+from ophyd import DetectorBase
+from ophyd import SimDetectorCam
 
 from ...tests import IOC_AD
 from ...tests import READ_PATH_TEMPLATE
@@ -29,8 +34,14 @@ from .. import AD_plugin_primed
 from .. import AD_prime_plugin2
 from .. import BadPixelPlugin
 from .. import ad_creator
+from .. import area_detector_support
 from ..area_detector_support import _plugin_disabled_on_stage
 from ..area_detector_support import ensure_AD_plugin_primed
+from ..area_detector_support import AD_prime_plugin
+from ..area_detector_support import AD_setup_FrameType
+from ..area_detector_support import CamMixin_V3_1_1
+from ..area_detector_support import HDF5FileWriterPlugin
+from ..area_detector_support import SingleTrigger_V34
 
 
 def caput_AD(signal, value):
@@ -532,6 +543,193 @@ def test_HDF5plugin_i1062(setup, attrs, context, expected):
 
     if expected is not None:
         assert expected in str(exinfo)
+
+
+# ---------------------------------------------------------------------------
+# Tests for pure-Python support branches — no EPICS IOC required.
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"scheme": "NeXus", "calls": 6},
+            does_not_raise(),
+            id="NeXus frame-type scheme",
+        ),
+        pytest.param(
+            {"scheme": "DataExchange", "calls": 6},
+            does_not_raise(),
+            id="Data Exchange frame-type scheme",
+        ),
+        pytest.param(
+            {"scheme": "missing"},
+            pytest.raises(ValueError, match="unknown AD_FrameType_schemes scheme"),
+            id="unknown frame-type scheme",
+        ),
+    ],
+)
+def test_AD_setup_FrameType(monkeypatch, parms, context):
+    with context:
+        calls = []
+        monkeypatch.setattr(area_detector_support.epics, "caput", lambda pv, value: calls.append((pv, value)))
+        AD_setup_FrameType("ad:", scheme=parms["scheme"])
+        if "calls" in parms:
+            assert len(calls) == parms["calls"]
+            assert calls[0][0] == "ad:cam1:FrameType.ZRST"
+
+
+
+class _FilenamePlugin:
+    """Small plugin fake for local filename conversion tests."""
+
+    def __init__(self, filename, read_path, write_path):
+        self.full_file_name = SimpleNamespace(get=lambda: filename)
+        self.read_path_template = read_path
+        self.write_path_template = write_path
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"filename": "", "read_path": "/client/", "write_path": "/ioc/"},
+            does_not_raise(),
+            id="empty full filename",
+        ),
+        pytest.param(
+            {"filename": "/same/image.h5", "read_path": "/same/", "write_path": "/same/"},
+            does_not_raise(),
+            id="identical path templates",
+        ),
+        pytest.param(
+                {
+                    "filename": "/root/ioc/2026/image.h5",
+                    "read_path": "/root/client/2026/",
+                    "write_path": "/root/ioc/2026/",
+                },
+
+            does_not_raise(),
+            id="map writer path to client path",
+        ),
+            pytest.param(
+                    {"filename": "other/image.h5", "read_path": "client/", "write_path": "other/"},
+
+                pytest.raises(ValueError, match="No common part"),
+                id="reject unrelated path templates",
+            ),
+
+    ],
+)
+def test_AD_full_file_name_local(parms, context):
+    with context:
+        result = AD_full_file_name_local(
+            _FilenamePlugin(parms["filename"], parms["read_path"], parms["write_path"])
+        )
+        if parms["filename"] == "":
+            assert result is None
+        elif parms["read_path"] == parms["write_path"]:
+            assert result == pathlib.Path(parms["filename"])
+        elif "No common part" not in str(context):
+            assert result == pathlib.Path("/root/client/2026/image.h5")
+
+
+class _Signal:
+    """Minimal synchronous signal fake."""
+
+    def __init__(self, value=0, enum_strs=None):
+        self.value = value
+        self.enum_strs = enum_strs or ["Done", "Acquire"]
+
+    def get(self):
+        return self.value
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({"value": 0, "expected": False}, does_not_raise(), id="not busy at zero"),
+        pytest.param({"value": 1, "expected": True}, does_not_raise(), id="busy at one"),
+        pytest.param({"value": "Acquire", "expected": True}, does_not_raise(), id="busy by enum string"),
+    ],
+)
+def test_cam_mixin_busy_state(parms, context):
+    with context:
+        camera = SimpleNamespace(acquire_busy=_Signal(parms["value"]))
+        assert CamMixin_V3_1_1.is_busy.fget(camera) is parms["expected"]
+
+
+class _LegacyCam(SimDetectorCam):
+    """Camera without Area Detector 3.4 features."""
+
+
+class _BaseTrigger(SingleTrigger_V34, DetectorBase):
+    """Minimal legacy camera container for fallback testing."""
+
+    cam = ADComponent(_LegacyCam, "cam1:")
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({}, does_not_raise(), id="legacy acquisition signal fallback"),
+    ],
+)
+def test_single_trigger_legacy_signal(parms, context):
+    with context:
+        detector = _BaseTrigger("ad:", name="legacy")
+        assert detector._acquisition_busy_signal is detector._acquisition_signal
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({"primed": True}, does_not_raise(), id="already primed plugin"),
+        pytest.param({"primed": False}, does_not_raise(), id="prime unprimed plugin"),
+    ],
+)
+def test_priming_delegation(monkeypatch, parms, context):
+    with context:
+        plugin = _MockPlugin(stage_sigs={}, name="writer")
+        calls = []
+        monkeypatch.setattr(area_detector_support, "AD_plugin_primed", lambda value: parms["primed"])
+        monkeypatch.setattr(area_detector_support, "AD_prime_plugin2", lambda value: calls.append(value))
+        ensure_AD_plugin_primed(plugin, allow=True)
+        assert calls == ([] if parms["primed"] else [plugin])
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({}, does_not_raise(), id="delegate deprecated priming helper"),
+    ],
+)
+def test_AD_prime_plugin_delegates(monkeypatch, parms, context):
+    with context:
+        plugin = SimpleNamespace(parent=SimpleNamespace(name="det"), attr_name="hdf1")
+        calls = []
+        monkeypatch.setattr(area_detector_support, "AD_prime_plugin2", lambda value: calls.append(value))
+        with pytest.warns(UserWarning, match="AD_prime_plugin2"):
+            AD_prime_plugin(None, plugin)
+        assert calls == [plugin]
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({}, does_not_raise(), id="move capture stage signal last"),
+    ],
+)
+def test_HDF5FileWriterPlugin_stage_orders_capture(monkeypatch, parms, context):
+    with context:
+        plugin = object.__new__(HDF5FileWriterPlugin)
+        plugin.stage_sigs = OrderedDict((("capture", 1), ("other", 2)))
+        calls = []
+        monkeypatch.setattr(area_detector_support.FileStoreHDF5IterativeWrite, "stage", lambda value: calls.append(value))
+        plugin.stage()
+        assert list(plugin.stage_sigs) == ["other", "capture"]
+        assert calls == [plugin]
 
 
 # ---------------------------------------------------------------------------
