@@ -2,7 +2,9 @@
 
 import asyncio
 from contextlib import nullcontext as does_not_raise
+from datetime import datetime
 from pathlib import PurePath
+from pathlib import PureWindowsPath
 from types import SimpleNamespace
 
 import pytest
@@ -15,11 +17,15 @@ from ..area_detector_providers import ADFilenameProvider
 from ..area_detector_providers import ADPathProvider
 from ..area_detector_writers import BlockingHDF5IO
 from ..area_detector_writers import ConfigurableHDFDataLogic
+from ..area_detector_writers import SingleFileHDF5IO
 from ..area_detector_writers import SingleFileHDFDataLogic
 from ..area_detector_writers import SingleFileHDFDataProvider
 from ..area_detector_writers import hdf
+from ..area_detector_writers import jpeg
 from ..area_detector_writers import prepare_file_paths
 from ..area_detector_writers import reroot_path_uri
+from ..area_detector_writers import substitute_area_detector_date_tokens
+from ..area_detector_writers import tiff
 
 CLIENT_URI_ROOT = "file://localhost/client/"
 
@@ -103,6 +109,47 @@ def test_custom_template_formats_mapped_resource_uri():
     assert resource_uri == f"{CLIENT_URI_ROOT}tmp/example/2026/10/26/adsimoa_008.h5"
 
 
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"path": "images/%Y/%m/%D", "expected": "images/2026/02/03"},
+            does_not_raise(),
+            id="replace date tokens",
+        ),
+        pytest.param(
+            {"path": "images/current", "expected": "images/current"},
+            does_not_raise(),
+            id="leave paths without tokens unchanged",
+        ),
+    ],
+)
+def test_substitute_area_detector_date_tokens(parms, context):
+    with context:
+        result = substitute_area_detector_date_tokens(parms["path"], datetime(2026, 2, 3))
+        assert result == parms["expected"]
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"client_uri": "client/data/"},
+            pytest.raises(ValueError, match="scheme and host"),
+            id="relative URI",
+        ),
+        pytest.param(
+            {"client_uri": "file:///client/data/"},
+            pytest.raises(ValueError, match="scheme and host"),
+            id="missing host",
+        ),
+    ],
+)
+def test_reroot_path_uri_requires_absolute_client_uri(parms, context):
+    with context:
+        reroot_path_uri("/tmp/example/image", "/tmp/example", parms["client_uri"])
+
+
 def test_prepare_unbounded_configures_custom_writer(monkeypatch):
     """Configure the writer and resource URI for an unbounded HDF stream."""
     template = "%s%s_%3.3d.h5"
@@ -182,25 +229,39 @@ def test_prepare_unbounded_configures_custom_writer(monkeypatch):
     assert provider.uri == f"{CLIENT_URI_ROOT}tmp/example/2026/10/26/adsimoa_008.h5"
 
 
-def test_hdf_factory_selects_hdf_data_logic():
-    """Use HDF5 data logic for the blocking HDF5 writer subclass."""
-    factory = hdf(FakePathProvider())
-    driver = SimpleNamespace(
-        array_size_y=object(),
-        array_size_x=object(),
-        data_type=object(),
-        color_mode=object(),
-    )
-    writer, logic = factory("ad:", driver, [])
-    assert isinstance(writer, BlockingHDF5IO)
-    assert isinstance(logic, ConfigurableHDFDataLogic)
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"single_file": False, "expected_logic": ConfigurableHDFDataLogic},
+            does_not_raise(),
+            id="stream HDF5 logic",
+        ),
+        pytest.param(
+            {"single_file": True, "expected_logic": SingleFileHDFDataLogic},
+            does_not_raise(),
+            id="single-file HDF5 logic",
+        ),
+    ],
+)
+def test_hdf_factory_selects_data_logic(parms, context):
+    with context:
+        factory = hdf(
+            FakePathProvider(),
+            file_template="%s%s_%3.3d.h5",
+            single_file=parms["single_file"],
+        )
+        driver = SimpleNamespace(
+            array_size_y=object(),
+            array_size_x=object(),
+            data_type=object(),
+            color_mode=object(),
+        )
 
+        writer, logic = factory("ad:", driver, [])
 
-def test_single_file_factory_selects_single_file_logic():
-    """Select local single-file logic when requested."""
-    factory = hdf(FakePathProvider(), file_template="%s%s_%3.3d.h5", single_file=True)
-    assert factory.single_file is True
-    assert factory.file_template == "%s%s_%3.3d.h5"
+        assert isinstance(writer, BlockingHDF5IO if not parms["single_file"] else SingleFileHDF5IO)
+        assert isinstance(logic, parms["expected_logic"])
 
 
 def test_prepare_file_paths_supports_single_mode_without_capture():
@@ -226,6 +287,48 @@ def test_prepare_file_paths_supports_single_mode_without_capture():
     )
     assert writer.file_write_mode.set_values == [ADFileWriteMode.SINGLE]
     assert writer.num_capture.set_values == []
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"directory_path": PureWindowsPath("C:/images"), "exists": True},
+            does_not_raise(),
+            id="Windows path",
+        ),
+        pytest.param(
+            {"directory_path": PurePath("/tmp/example"), "exists": False},
+            pytest.raises(FileNotFoundError, match="doesn't exist"),
+            id="missing output path",
+        ),
+    ],
+)
+def test_prepare_file_paths_path_variants(parms, context):
+    with context:
+        writer = SimpleNamespace(
+            create_directory=FakeSignal(),
+            file_path=FakeSignal(),
+            file_name=FakeSignal(),
+            file_template=FakeSignal(),
+            auto_increment=FakeSignal(),
+            file_write_mode=FakeSignal(),
+            file_path_exists=FakeSignal(parms["exists"]),
+            num_capture=FakeSignal(),
+        )
+        path_info = PathInfo(
+            directory_path=parms["directory_path"],
+            filename="image",
+            directory_uri="file://localhost/images/",
+            create_dir_depth=-5,
+        )
+
+        asyncio.run(prepare_file_paths(path_info, "%s%s.h5", writer))
+
+        expected_path = (
+            "C:\\images\\" if isinstance(path_info.directory_path, PureWindowsPath) else "/tmp/example/"
+        )
+        assert writer.file_path.set_values == [expected_path]
 
 
 def test_single_file_provider_emits_one_resource_per_frame():
@@ -258,22 +361,147 @@ def test_single_file_provider_emits_one_resource_per_frame():
     assert [doc["uri"] for doc in resources] == [f"file:///tmp/single_{number:03d}.h5" for number in range(8, 10)]
 
 
-def test_single_file_logic_is_distinct_from_stream_logic():
-    """Expose the local data-logic type used for per-frame files."""
-    assert SingleFileHDFDataLogic.__name__ == "SingleFileHDFDataLogic"
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({"collections_per_event": 1}, does_not_raise(), id="one frame per event"),
+        pytest.param(
+            {"collections_per_event": 2},
+            pytest.raises(ValueError, match="one frame"),
+            id="reject multiple frames per event",
+        ),
+    ],
+)
+def test_single_file_provider_datakeys_and_frame_validation(parms, context):
+    with context:
+        collections_per_event = parms["collections_per_event"]
+        writer = SimpleNamespace(
+            parent=SimpleNamespace(driver=SimpleNamespace(array_counter=FakeSignal(0))),
+        )
+        resource = StreamResourceInfo(
+            data_key="det-hdf",
+            shape=(2, 3),
+            chunk_shape=(1, 2, 3),
+            dtype_numpy="|u1",
+            parameters={},
+        )
+        provider = SingleFileHDFDataProvider(
+            uri_factory=lambda number: f"file:///tmp/single_{number}.h5",
+            resources=[resource],
+            writer=writer,
+            first_file_number=4,
+            initial_file_name="old.h5",
+        )
+
+        async def make_datakeys():
+            return await provider.make_datakeys(collections_per_event)
+
+        assert asyncio.run(make_datakeys())["det-hdf"]["shape"] == [collections_per_event, 2, 3]
+
+        async def collect_docs():
+            return [doc async for doc in provider.make_stream_docs(1, collections_per_event)]
+
+        if collections_per_event != 1:
+            asyncio.run(collect_docs())
 
 
 @pytest.mark.parametrize(
     "parms, context",
     [
-        pytest.param({"filename": "image"}, does_not_raise(), id="static filename"),
-        pytest.param({"filename": ""}, pytest.raises(ValueError), id="empty filename"),
+        pytest.param(
+            {"factory": jpeg, "extension": ".jpg", "mimetype": "image/jpeg"},
+            does_not_raise(),
+            id="JPEG defaults",
+        ),
+        pytest.param(
+            {"factory": tiff, "extension": ".tiff", "mimetype": "image/tiff"},
+            does_not_raise(),
+            id="TIFF defaults",
+        ),
     ],
 )
-def test_filename_provider(parms, context):
+def test_multipart_factory_defaults(parms, context):
     with context:
-        provider = ADFilenameProvider(filename=parms["filename"])
-        assert provider() == parms["filename"]
+        factory = parms["factory"](FakePathProvider())
+
+        assert factory.extension == parms["extension"]
+        assert factory.mimetype.endswith(parms["mimetype"])
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"description": object(), "logic_factory": True},
+            does_not_raise(),
+            id="callable description and custom logic",
+        ),
+        pytest.param(
+            {"description": object(), "logic_factory": False},
+            does_not_raise(),
+            id="fixed description and default HDF logic",
+        ),
+    ],
+)
+def test_writer_factory_description_and_logic_selection(parms, context):
+    with context:
+        calls = []
+
+        def make_description(driver):
+            calls.append(driver)
+            return parms["description"]
+
+        factory = hdf(
+            FakePathProvider(),
+            array_description=make_description if parms["logic_factory"] else parms["description"],
+        )
+        if parms["logic_factory"]:
+            factory.data_logic_factory = lambda writer, array_description, driver, plugins, file_template: (
+                SimpleNamespace(writer=writer, array_description=array_description, driver=driver)
+            )
+        driver = SimpleNamespace(
+            array_size_y=object(),
+            array_size_x=object(),
+            data_type=object(),
+            color_mode=object(),
+        )
+
+        writer, logic = factory("ad:", driver, [])
+
+        if parms["logic_factory"]:
+            assert calls == [driver]
+            assert logic.array_description is parms["description"]
+            assert logic.writer is writer
+        else:
+            assert calls == []
+            assert isinstance(logic, ConfigurableHDFDataLogic)
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"pv_value": "new_image", "fallback": "old_image", "expected": "new_image"},
+            does_not_raise(),
+            id="update filename from PV",
+        ),
+        pytest.param(
+            {"pv_value": "", "fallback": "old_image", "expected": "old_image"},
+            does_not_raise(),
+            id="retain cached filename when PV is empty",
+        ),
+        pytest.param(
+            {"pv_value": "", "fallback": None},
+            pytest.raises(ValueError, match="FileName PV is empty"),
+            id="reject empty filename without fallback",
+        ),
+    ],
+)
+def test_filename_provider_update(parms, context):
+    with context:
+        writer = SimpleNamespace(file_name=FakeSignal(parms["pv_value"]))
+        provider = ADFilenameProvider(writer=writer, filename=parms["fallback"])
+        assert asyncio.run(provider.update()) == parms["expected"]
 
 
 @pytest.mark.parametrize(
@@ -290,6 +518,22 @@ def test_filename_provider_without_writer(operation, context):
             asyncio.run(provider.update())
         else:
             provider()
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param({"filename": "image", "pv_value": "updated"}, does_not_raise(), id="bind writer"),
+    ],
+)
+def test_filename_provider_binds_writer(parms, context):
+    with context:
+        provider = ADFilenameProvider(filename=parms["filename"])
+        writer = SimpleNamespace(file_name=FakeSignal(parms["pv_value"]))
+
+        provider.bind_writer(writer)
+
+        assert asyncio.run(provider.update()) == parms["pv_value"]
 
 
 @pytest.mark.parametrize(
@@ -317,3 +561,53 @@ def test_path_provider(parms, context):
         if parms["directory_path"] is not None:
             provider.bind_writer(SimpleNamespace())
             assert provider().filename == "image"
+
+
+@pytest.mark.parametrize(
+    "operation, context",
+    [
+        pytest.param("update", pytest.raises(RuntimeError), id="update requires writer"),
+        pytest.param("call", pytest.raises(RuntimeError), id="call requires writer"),
+    ],
+)
+def test_path_provider_without_writer(operation, context):
+    with context:
+        provider = ADPathProvider(filename_provider=ADFilenameProvider(filename="image"))
+        if operation == "update":
+            asyncio.run(provider.update())
+        else:
+            provider()
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
+            {"file_path": "/tmp/new", "file_name": "new_image"},
+            does_not_raise(),
+            id="update path and filename",
+        ),
+        pytest.param(
+            {"file_path": "", "file_name": "image"},
+            pytest.raises(ValueError, match="FilePath PV is empty"),
+            id="reject empty path without cached value",
+        ),
+    ],
+)
+def test_path_provider_update(parms, context):
+    with context:
+        writer = SimpleNamespace(
+            file_path=FakeSignal(parms["file_path"]),
+            file_name=FakeSignal(parms["file_name"]),
+        )
+        provider = ADPathProvider(
+            writer=writer,
+            filename_provider=ADFilenameProvider(filename="image"),
+            directory_uri="file://localhost/client/",
+        )
+
+        path_info = asyncio.run(provider.update())
+
+        assert path_info.directory_path == PurePath(parms["file_path"])
+        assert path_info.filename == parms["file_name"]
+        assert path_info.directory_uri == "file://localhost/client/"
