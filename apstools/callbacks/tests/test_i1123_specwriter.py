@@ -30,9 +30,9 @@ signal2 = Signal(name="signal2", value=2.222)
         [[signal1, signal2], does_not_raise(), None],
     ],
 )
-def test_issue1123(baseline, context, expected, tempdir):
+def test_issue1123(baseline, context, expected, tempdir, monkeypatch):
     with context as reason:
-        os.chdir(tempdir)
+        monkeypatch.chdir(tempdir)
 
         RE = bluesky.RunEngine()
         sd = SupplementalData()
