@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=a5adc88b"></script>
+    <script src="../../_static/documentation_options.js?v=d80dbda8"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
@@ -515,6 +515,10 @@
                   
   <section id="example-adsim-single-mode-async">
 <span id="adsim-hdf5-single-mode-acquisition-awaitable"></span><h1>ADSim HDF5 Single-Mode Acquisition (awaitable)<a class="headerlink" href="#example-adsim-single-mode-async" title="Link to this heading">#</a></h1>
+<p><strong>Advisory:</strong> <em>This example is currently under review and may require
+revision before it runs successfully in all environments. The single-mode
+trigger and single-file HDF5 support are still being developed. Treat the
+notebook as an experimental demonstration rather than a validated procedure.</em></p>
 <p>This example adapts the apstools <code class="docutils literal notranslate"><span class="pre">de_2_adsim_hdf5_single_mode</span></code> example to
 ophyd-async. It configures the camera in <code class="docutils literal notranslate"><span class="pre">Single</span></code> image mode and uses the
 local single-file HDF5 data logic to write one HDF5 file per acquired frame.</p>

@@ -8,6 +8,11 @@
     "(example.adsim.single_mode.async)=\n",
     "# ADSim HDF5 Single-Mode Acquisition (awaitable)\n",
     "\n",
+    "**Advisory:** *This example is currently under review and may require\n",
+    "revision before it runs successfully in all environments. The single-mode\n",
+    "trigger and single-file HDF5 support are still being developed. Treat the\n",
+    "notebook as an experimental demonstration rather than a validated procedure.*\n",
+    "\n",
     "This example adapts the apstools `de_2_adsim_hdf5_single_mode` example to\n",
     "ophyd-async. It configures the camera in `Single` image mode and uses the\n",
     "local single-file HDF5 data logic to write one HDF5 file per acquired frame.\n",
@@ -1182,7 +1187,7 @@
  ],
  "metadata": {
   "kernelspec": {
-   "display_name": "Python 3 (ipykernel)",
+   "display_name": "py314",
    "language": "python",
    "name": "python3"
   },
