@@ -331,8 +331,21 @@ def test_prepare_file_paths_path_variants(parms, context):
         assert writer.file_path.set_values == [expected_path]
 
 
-def test_single_file_provider_emits_one_resource_per_frame():
-    """Emit separate resources and datums for separate frame numbers."""
+@pytest.mark.parametrize(
+    "parms",
+    [
+        pytest.param(
+            {"initial_collections_written": 0, "collections_written": 2},
+            id="counter starts at zero",
+        ),
+        pytest.param(
+            {"initial_collections_written": 3, "collections_written": 5},
+            id="counter starts above zero",
+        ),
+    ],
+)
+def test_single_file_provider_emits_one_resource_per_frame(parms):
+    """Emit resources only for frames written during this acquisition."""
     writer = SimpleNamespace(
         name="writer",
         full_file_name=FakeSignal("/tmp/old.h5", name="full_file_name"),
@@ -351,10 +364,11 @@ def test_single_file_provider_emits_one_resource_per_frame():
         writer=writer,
         first_file_number=8,
         initial_file_name="/tmp/old.h5",
+        initial_collections_written=parms["initial_collections_written"],
     )
 
     async def collect_docs():
-        return [doc async for doc in provider.make_stream_docs(2, 1)]
+        return [doc async for doc in provider.make_stream_docs(parms["collections_written"], 1)]
 
     docs = asyncio.run(collect_docs())
     resources = [doc for name, doc in docs if name == "stream_resource"]
