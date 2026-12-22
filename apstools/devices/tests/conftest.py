@@ -173,6 +173,7 @@ def adsingle():
     det.unstage()
     cache.restore()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

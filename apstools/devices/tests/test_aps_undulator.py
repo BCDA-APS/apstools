@@ -36,6 +36,7 @@ def test_stop_energy(klass, prefix):
     undulator.stop()
     assert undulator.stop_button.get() == 1
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

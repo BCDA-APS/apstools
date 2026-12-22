@@ -244,6 +244,7 @@ class SignalStatsCallback:
         if self.reporting:
             self.report()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

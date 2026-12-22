@@ -90,6 +90,7 @@ def test_bluesky(target, expected, random_start):
     assert T_MIN <= dt <= T_MAX, f"{T_MIN=:.3f} {dt=:.3f} {T_MAX=:.3f}"
     assert signal.get() == expected
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

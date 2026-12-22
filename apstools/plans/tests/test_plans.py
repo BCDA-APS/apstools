@@ -149,6 +149,7 @@ def test_run_command_file_Excel(capsys):
         assert r.find("\n") == -1
         assert r == e
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

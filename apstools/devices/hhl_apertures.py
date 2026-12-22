@@ -145,6 +145,7 @@ class HHLApertureWBA(HHLApertureACS):
     diag_zeroed = Cpt(EpicsSignalRO, "VERT:zeroed", kind="config", string=True)
     diag_indexed = Cpt(EpicsSignalRO, "VERT:indexed", kind="config", string=True)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

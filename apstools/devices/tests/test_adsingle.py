@@ -35,6 +35,7 @@ def test_count_not_in_catalog(adsingle):
     f = BLUESKY_MOUNT_PATH.parent / ioc_file.lstrip("/")
     assert f.exists()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

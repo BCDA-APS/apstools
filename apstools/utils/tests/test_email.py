@@ -134,6 +134,7 @@ def test_send(sender, addresses, subject, message, assertions, context):
 
         mock_smtp_instance.quit.assert_called_once()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

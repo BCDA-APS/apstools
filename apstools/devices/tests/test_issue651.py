@@ -198,6 +198,7 @@ def test_no_unexpected_key_in_datum_kwarg():
     assert ds is not None
     assert camera.image.name in ds
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

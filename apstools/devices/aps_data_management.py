@@ -346,6 +346,7 @@ class DM_WorkflowConnector(Device):
             f"\n{table}"
         )
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -386,6 +386,7 @@ def test_issue_1022():
         )
     assert d is not None
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

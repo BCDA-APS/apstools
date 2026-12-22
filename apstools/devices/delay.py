@@ -112,6 +112,7 @@ class DG645Delay(Device):
     burst_delay = Cpt(EpicsSignalWithIO, "BurstDelayA", kind=Kind.config)
     burst_period = Cpt(EpicsSignalWithIO, "BurstPeriodA", kind=Kind.config)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

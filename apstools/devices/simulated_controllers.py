@@ -173,6 +173,7 @@ class SimulatedTransformControllerPositioner(PVPositionerSoftDoneWithStop):
 
         transform.scanning_rate.put(period)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

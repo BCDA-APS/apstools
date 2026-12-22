@@ -75,6 +75,7 @@ class AcsMotorMixin(DeviceMixinBase):
 class AcsMotor(AcsMotorMixin, EpicsMotorWithResAndCNENAndDial):
     """AcsMotionControl motor support."""
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -48,6 +48,7 @@ def test_component_names_exist(name):
     device = XiaSlit2D(PV_PREFIX, name="device")
     assert name in device.component_names
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

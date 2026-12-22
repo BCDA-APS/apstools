@@ -5,6 +5,7 @@ def test_Version():
     assert isinstance(__version__, str)
     assert len(__version__) >= len("#.#.#")
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

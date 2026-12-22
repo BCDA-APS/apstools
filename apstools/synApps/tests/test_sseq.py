@@ -58,6 +58,7 @@ def test_sseq_reset():
     assert step.input_pv.get() == ""
     assert step.string_value.get() == f"{0:.5f}"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

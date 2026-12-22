@@ -358,6 +358,7 @@ def test_issue_1113(rename: bool, labels: list[str], context, expected: str, m1,
     if expected is not None:
         assert expected in str(reason)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -715,6 +715,7 @@ def test_path_provider_update(parms, context):
         assert path_info.filename == parms["file_name"]
         assert path_info.directory_uri == "file://localhost/client/"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -176,6 +176,7 @@ def test_sensitivity_put_complete():
     for sig in put_complete_signals:
         assert sig._put_complete is True, sig
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -286,6 +286,7 @@ def test_cam_mixin_v34_operation():
     assert len(image.shape) == 4
     assert image.shape == (1, NUM_FRAMES, 1024, 1024)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

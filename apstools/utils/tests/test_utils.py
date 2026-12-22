@@ -651,6 +651,7 @@ def test_call_signature_decorator(args, kwargs, expect):
     result = func1(*args, **kwargs)
     assert result == expect, f"{result=}  {expect=}"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -18,6 +18,7 @@ def test_my_fake_area_detector():
     fake_ad.stage()
     assert fake_ad.cam.acquire_time.get() == 2.0
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

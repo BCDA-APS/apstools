@@ -111,6 +111,7 @@ def test_xy_statistics_errors(parms, context):
     with context:
         xy_statistics(parms["x"], parms["y"])
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

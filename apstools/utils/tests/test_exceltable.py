@@ -36,6 +36,7 @@ def test_ignore_extra_false(xl_file):
     assert len(xl.db) == 16  # rows
     assert len(xl.db["0"]) == 9  # columns
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

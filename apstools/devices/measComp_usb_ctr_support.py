@@ -180,6 +180,7 @@ class MeasCompCtr(Device):
     counter_7 = Component(MeasCompCtrDeviceCounterChannel, "Counter7")
     counter_8 = Component(MeasCompCtrDeviceCounterChannel, "Counter8")
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

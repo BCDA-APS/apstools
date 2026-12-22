@@ -842,6 +842,7 @@ def test_ensure_AD_plugin_primed_skips_when_disabled(parms, context):
         # No IOC: without the guard this would raise AttributeError.
         ensure_AD_plugin_primed(plugin, allow=parms["allow"])
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

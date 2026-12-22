@@ -101,6 +101,7 @@ class Optics2Slit2D_soft(Device):
         self.h.center.move(x)
         self.v.center.move(y)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

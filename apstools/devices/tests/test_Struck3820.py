@@ -42,6 +42,7 @@ def test_component_names_exist(name):
     device = Struck3820("phony:epics:name:", name="device")
     assert name in device.component_names
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

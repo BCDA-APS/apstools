@@ -90,6 +90,7 @@ def test_results_stream(capsys):
     for k in "center tune_ok initial_position final_position".split():
         assert ds[f"{prefix}{k}"].data[0] == 0
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

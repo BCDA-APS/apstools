@@ -65,6 +65,7 @@ def test_issue1123(baseline, context, expected, tempdir, monkeypatch):
     if expected is not None:
         assert str(expected) in str(reason)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

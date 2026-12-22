@@ -20,6 +20,7 @@ def test_subnet_check():
     with pytest.warns(UserWarning) if warns else does_not_raise():
         warn_if_not_aps_controls_subnet()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

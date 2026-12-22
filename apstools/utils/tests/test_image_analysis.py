@@ -146,6 +146,7 @@ def test_analyze_2D(data, expected, ndigits):
         else:
             assert round(results[k], ndigits) == round(expected[k], ndigits), results
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

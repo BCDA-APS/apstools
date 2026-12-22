@@ -31,6 +31,7 @@ def test_pilatus_detector_uses_upstream_driver_and_trigger_logic():
     assert detector.name == "pilatus"
     assert detector.driver.trigger_mode.name.endswith("trigger_mode")
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

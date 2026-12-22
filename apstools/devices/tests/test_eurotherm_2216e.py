@@ -30,6 +30,7 @@ def test_device():
     """.split()
     assert sorted(euro.component_names) == sorted(cns)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

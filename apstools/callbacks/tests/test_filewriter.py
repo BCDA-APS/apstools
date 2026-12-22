@@ -506,6 +506,7 @@ def test_hklpy_diffractometer_configuration(filename, dnames, ndocs, doc_num):
     for nm in dnames:
         assert nm in callback.diffractometers
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

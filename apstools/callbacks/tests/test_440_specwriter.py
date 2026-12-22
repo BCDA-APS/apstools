@@ -145,6 +145,7 @@ def test_specwriter_numpy_array(tempdir, catalog):
     cmd = _rebuild_scan_command(doc)  # FIXME: <-----
     assert len(cmd.strip().splitlines()) == 1, f"{cmd=}"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -107,6 +107,7 @@ def test_pl_nscan(m1, m2, noisy):
         assert k.name in ds, f"{k=} {list(ds.keys())=}"
         assert len(ds[k.name]) == npoints, f"{k=}"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

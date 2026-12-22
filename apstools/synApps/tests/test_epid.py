@@ -35,6 +35,7 @@ def test_sim_heater(method, scan, Kp, Ki):
     assert epid.proportional_gain.get() == Kp
     assert epid.integral_gain.get() == Ki
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -47,6 +47,7 @@ def usaxs_cat():
     """Catalog loaded from usaxs.json.gz (10 runs)."""
     return _load_catalog(TEST_DATA / "usaxs.json.gz")
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

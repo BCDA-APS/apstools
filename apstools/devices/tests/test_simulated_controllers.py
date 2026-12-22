@@ -95,6 +95,7 @@ def test_live_controller_setup(parms, context):
         assert math.isclose(sim.position, parms["sp"], abs_tol=parms["tol"])
         assert sim.inposition
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

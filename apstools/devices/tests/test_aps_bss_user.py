@@ -20,6 +20,7 @@ def test_ApsBssUserInfoDevice_deprecated(parms):
         device = ApsBssUserInfoDevice(**parms)
     assert device.name == parms["name"]
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

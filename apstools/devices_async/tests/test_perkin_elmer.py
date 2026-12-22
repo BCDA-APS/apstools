@@ -145,6 +145,7 @@ def test_trigger_logic_properties(trigger_logic, monkeypatch, parms, context):
         trigger_logic.driver.num_images.value = parms["num_images"]
         assert asyncio.run(trigger_logic.default_trigger_info()) == parms["num_images"]
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

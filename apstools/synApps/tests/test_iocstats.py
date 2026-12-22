@@ -59,6 +59,7 @@ def test_running(attr, expected, comparison):
     else:
         assert value == expected
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

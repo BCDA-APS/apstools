@@ -240,6 +240,7 @@ def test_cmd_final_dry_run_generates_next_section_when_missing(parms, context, m
         # When no next section exists, the dry-run should indicate it will auto-generate the next version
         assert parms["expected_message"] in output
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -73,6 +73,7 @@ class AVSfilters(Device):
     inMask_config = Cpt(EpicsSignalRO, "inMask_RBV", kind="config")
     outMask_config = Cpt(EpicsSignalRO, "outMask_RBV", kind="config")
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

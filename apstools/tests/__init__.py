@@ -201,6 +201,7 @@ class SignalSaveRestoreCache:
     def review(self):
         return {signal.name: v for signal, v in self.cache.items()}
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

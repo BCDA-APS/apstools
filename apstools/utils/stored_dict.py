@@ -243,6 +243,7 @@ class StoredDict(collections.abc.MutableMapping):
             md = yaml.load(open(file).read(), yaml.Loader)
         return md or {}  # In case file is empty.
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

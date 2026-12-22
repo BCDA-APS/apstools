@@ -39,6 +39,7 @@ def ts2iso(ts: float, sep: str = " ") -> str:
     """Convert Python timestamp (float) to IS8601 time in current time zone."""
     return datetime.datetime.fromtimestamp(ts).isoformat(sep=sep)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

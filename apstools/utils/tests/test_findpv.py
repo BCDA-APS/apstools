@@ -94,6 +94,7 @@ def test_main(finder, reference, expected, devices):
     answer = finder(reference, ns=dict(m1=gpm1, simdet=simdet))
     assert answer == expected
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

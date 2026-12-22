@@ -133,6 +133,7 @@ def test_ad_creator(parms, context):
         if parms.get("ad_setup"):
             assert setup_calls == [detector]
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

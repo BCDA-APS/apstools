@@ -51,6 +51,7 @@ COPYRIGHT_LINE_PATTERN = re.compile(
     r"(?P<suffix>\s*,\s*UChicago Argonne, LLC)",
 )
 
+
 def update_file(path: pathlib.Path) -> bool:
     """Synchronize a canonical copyright file with the current year."""
     original = path.read_text(encoding="utf-8")
@@ -108,9 +109,7 @@ def update_header(path: pathlib.Path, header: list[str], author: str) -> tuple[b
     year_match = re.search(r"\d{4}-\d{4}", current_year)
     assert year_match is not None
     expected_year = year_match.group(0)
-    author_re = re.compile(
-        rf"^\s*#\s*:author:\s*{re.escape(author)}\s*$", re.MULTILINE
-    )
+    author_re = re.compile(rf"^\s*#\s*:author:\s*{re.escape(author)}\s*$", re.MULTILINE)
     if not author_re.search(text) and re.search(r"^\s*#.*:copyright:", text, re.MULTILINE):
         return False, "unchanged"
 

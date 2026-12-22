@@ -80,6 +80,7 @@ def test_write_stream(objects, name, expected, capsys):
     captured = capsys.readouterr()
     assert captured.out == expected
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

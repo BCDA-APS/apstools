@@ -74,6 +74,7 @@ def test_i108():
     data = _get_sscan_data_objects(scans.scan1)
     assert len(data) == num_det + num_pos
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

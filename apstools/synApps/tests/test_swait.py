@@ -56,6 +56,7 @@ def test_userCalcs_reset():
     timed_pause(0.2)
     assert v1 == swait.calculated_value.get()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

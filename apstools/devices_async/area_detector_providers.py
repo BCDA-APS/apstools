@@ -105,6 +105,7 @@ class ADPathProvider(PathProvider):
             kwargs["directory_uri"] = self.directory_uri
         return PathInfo(**kwargs)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

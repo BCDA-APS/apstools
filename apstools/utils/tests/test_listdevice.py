@@ -270,6 +270,7 @@ def test_listdevice_show_pv(sig, has_cname, has_dname, has_PV, devices):
     else:
         assert "PV" not in line, f"{line=}"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

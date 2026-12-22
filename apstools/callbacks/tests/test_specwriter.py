@@ -150,6 +150,7 @@ def test_issue_1084_from_json(json_run: pathlib.Path, tempdir: pytest.fixture):
         for key, doc in docs:
             specwriter.receiver(key, doc)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

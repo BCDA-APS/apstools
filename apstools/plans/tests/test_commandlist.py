@@ -143,6 +143,7 @@ def test_known_exceptions(error, expected, item):
         get_command_list(item)
     assert str(exc.value).startswith(expected)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

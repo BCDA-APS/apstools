@@ -259,6 +259,7 @@ def xy_statistics(x: list, y: list = None) -> MMap:
 
     return results
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

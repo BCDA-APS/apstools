@@ -887,6 +887,7 @@ def test_lineup2_signal_permutations(parms, RE: RunEngine, m1, swait, noisy):
     except ZeroDivisionError:
         assert math.isclose(m1.position, starting_position, abs_tol=parms["tol"])
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -64,6 +64,7 @@ def test_scalcout_reset():
     timed_pause(0.2)
     assert v1 == calc.calculated_value.get()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

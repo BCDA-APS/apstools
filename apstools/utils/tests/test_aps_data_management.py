@@ -198,6 +198,7 @@ def test_share_bluesky_metadata_with_dm(metadata, assertions, context):
         for key, expected in assertions.items():
             assert captured[key] == expected
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

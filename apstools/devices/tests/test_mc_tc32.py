@@ -31,6 +31,7 @@ def test_structure():
             for sig in v[2]:
                 assert sig in ch_obj.component_names, f"{k=} {chan=} {sig=}"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

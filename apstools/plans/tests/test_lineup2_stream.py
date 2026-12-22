@@ -470,6 +470,7 @@ def test_lineup2_position_reported_after_pass(parms, context, RE, motor, capsys)
             assert motor.name in captured.out
             assert "original position" in captured.out
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

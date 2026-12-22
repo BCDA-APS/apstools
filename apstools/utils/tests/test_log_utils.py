@@ -86,6 +86,7 @@ def test_setup_IPython_console_logging(logger, filename, log_path, tempdir, monk
     logfile = log_path / "ipython_console.log"
     assert not logfile.exists()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -240,6 +240,7 @@ def test_NXWriter_templates(camera, motor):
         assert "x" in nxnote
         assert nxnote["x"].attrs["target"] == nxdata[signal].attrs["target"]
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

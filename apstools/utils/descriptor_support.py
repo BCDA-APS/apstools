@@ -79,6 +79,7 @@ def get_stream_data_map(
 
     return assignments
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

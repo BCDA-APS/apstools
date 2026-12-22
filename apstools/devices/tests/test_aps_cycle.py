@@ -78,6 +78,7 @@ def test_cycles(iso8601, cycle_name):
     ts = datetime.datetime.timestamp(dt)
     assert aps_cycle.cycle_db.get_cycle_name(ts) == cycle_name
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

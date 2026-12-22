@@ -16,6 +16,7 @@ def test_connect_pvlist(pvlist, success):
     pvdict = connect_pvlist(pvlist)
     assert isinstance(pvdict, dict)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

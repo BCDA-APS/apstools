@@ -168,6 +168,7 @@ def test_dg645_device():
     ]
     assert sorted(dg645.component_names) == sorted(cpt_names)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

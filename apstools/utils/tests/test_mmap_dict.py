@@ -52,6 +52,7 @@ def test_MMap():
         mmap.some_new_attribute = "new key"
     assert "Unknown: attribute='some_new_attribute'" in str(reason)
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -97,6 +97,7 @@ class MMap(MutableMapping):
             raise KeyError(f"{key=!r} is a reserved name.")
         self._db[key] = value
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -45,6 +45,7 @@ def test_object(wf_name):
     assert wf.report_status() is None
     assert wf.report_processing_stages() is None
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

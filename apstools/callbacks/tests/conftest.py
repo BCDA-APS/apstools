@@ -17,6 +17,7 @@ def tempdir() -> pathlib.Path:
             f.unlink()
     path.rmdir()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

@@ -447,6 +447,7 @@ class LabJackT8(LabJackBase):
     digital_ios = DCpt(make_digital_ios(20), kind=KIND_CONFIG_OR_NORMAL)
     waveform_digitizer = Cpt(WaveformDigitizer, "")
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

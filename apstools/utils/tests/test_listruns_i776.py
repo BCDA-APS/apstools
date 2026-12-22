@@ -83,6 +83,7 @@ def test_custom_hints(override, result):
     assert len(dets[0]) == len(result)  # number of detectors
     assert dets[0][0] == result[0], f"{dets=}"
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

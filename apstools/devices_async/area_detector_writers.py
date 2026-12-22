@@ -536,6 +536,7 @@ def tiff(
         mimetype="multipart/related;type=image/tiff",
     )
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

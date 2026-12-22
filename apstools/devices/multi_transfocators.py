@@ -275,6 +275,7 @@ class Transfocator2xZZ(Transfocator2xZ_):
 
     z2 = FCpt(EpicsMotor, "{_z2_motor}", labels={"motors"})
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

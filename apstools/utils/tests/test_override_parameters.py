@@ -96,6 +96,7 @@ def test_summary(overrides):
     expected = np.array([[parm, "--undefined--"]])
     assert (expected == summary.values).all()
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

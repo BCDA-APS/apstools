@@ -121,6 +121,7 @@ class PerkinElmerDetector(AreaDetector[PerkinElmerDriverIO]):
             name=name,
         )
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

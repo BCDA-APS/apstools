@@ -39,6 +39,7 @@ def test(msg, default, agree, bypass):
             RE(my_plan(msg, default, agree, bypass))
         assert str(exinfo.value).startswith("Invalid file object")
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

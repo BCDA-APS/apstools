@@ -41,6 +41,7 @@ def test_usage(pvname, initial_value):
     assert "scan_id" in RE.md
     assert RE.md["scan_id"] == initial_value + 1
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC

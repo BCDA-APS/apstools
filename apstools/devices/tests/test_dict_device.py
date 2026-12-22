@@ -49,6 +49,7 @@ def test_dict_device(input_dict: Mapping[str, Any] | FixtureFunctionDefinition, 
         else:
             assert v["value"] == expected
 
+
 # -----------------------------------------------------------------------------
 # :author:    BCDA
 # :copyright: (c) 2017-2026, UChicago Argonne, LLC
