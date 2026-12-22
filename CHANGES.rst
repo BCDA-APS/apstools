@@ -35,6 +35,8 @@ describe future plans.
    Maintenance
    -----------
 
+   * Update pixi.lock for Tiled and bluesky-tiled-plugins.
+
 1.8.3
 *****
 
