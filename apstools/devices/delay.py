@@ -111,3 +111,13 @@ class DG645Delay(Device):
     burst_T0 = Cpt(EpicsSignalWithIO, "BurstConfigB", kind=Kind.config)
     burst_delay = Cpt(EpicsSignalWithIO, "BurstDelayA", kind=Kind.config)
     burst_period = Cpt(EpicsSignalWithIO, "BurstPeriodA", kind=Kind.config)
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

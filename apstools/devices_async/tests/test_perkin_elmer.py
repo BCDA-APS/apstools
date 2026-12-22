@@ -144,3 +144,13 @@ def test_trigger_logic_properties(trigger_logic, monkeypatch, parms, context):
         monkeypatch.setattr(perkin_elmer, "trigger_info_from_driver", fake_trigger_info)
         trigger_logic.driver.num_images.value = parms["num_images"]
         assert asyncio.run(trigger_logic.default_trigger_info()) == parms["num_images"]
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

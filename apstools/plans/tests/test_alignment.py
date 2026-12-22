@@ -886,3 +886,13 @@ def test_lineup2_signal_permutations(parms, RE: RunEngine, m1, swait, noisy):
             assert not math.isclose(parms["center"], centroid, abs_tol=parms["tol"])
     except ZeroDivisionError:
         assert math.isclose(m1.position, starting_position, abs_tol=parms["tol"])
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

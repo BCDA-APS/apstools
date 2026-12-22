@@ -77,3 +77,13 @@ def test_cycles(iso8601, cycle_name):
     dt = datetime.datetime.fromisoformat(iso8601)
     ts = datetime.datetime.timestamp(dt)
     assert aps_cycle.cycle_db.get_cycle_name(ts) == cycle_name
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

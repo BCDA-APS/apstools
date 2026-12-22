@@ -285,3 +285,13 @@ def test_cam_mixin_v34_operation():
     assert image is not None
     assert len(image.shape) == 4
     assert image.shape == (1, NUM_FRAMES, 1024, 1024)
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

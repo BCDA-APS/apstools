@@ -197,3 +197,13 @@ def test_share_bluesky_metadata_with_dm(metadata, assertions, context):
 
         for key, expected in assertions.items():
             assert captured[key] == expected
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

@@ -132,3 +132,13 @@ def test_geometry_property(class_, prefix, tolerance):
     assert math.isclose(slit1.geometry[1], sg.height, abs_tol=tolerance)
     assert math.isclose(slit1.geometry[2], sg.x, abs_tol=tolerance)
     assert math.isclose(slit1.geometry[3], sg.y, abs_tol=tolerance)
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

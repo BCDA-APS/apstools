@@ -82,3 +82,13 @@ def test_custom_hints(override, result):
     assert isinstance(dets[0], list)
     assert len(dets[0]) == len(result)  # number of detectors
     assert dets[0][0] == result[0], f"{dets=}"
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

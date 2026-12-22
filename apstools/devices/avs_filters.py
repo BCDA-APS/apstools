@@ -72,3 +72,13 @@ class AVSfilters(Device):
     rbv_crl1_config = Cpt(EpicsSignalRO, "filterConfig_RBV", kind="hinted")
     inMask_config = Cpt(EpicsSignalRO, "inMask_RBV", kind="config")
     outMask_config = Cpt(EpicsSignalRO, "outMask_RBV", kind="config")
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

@@ -269,3 +269,13 @@ def test_listdevice_show_pv(sig, has_cname, has_dname, has_PV, devices):
         assert "PV" in line, f"{line=}"
     else:
         assert "PV" not in line, f"{line=}"
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

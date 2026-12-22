@@ -714,3 +714,13 @@ def test_path_provider_update(parms, context):
         assert path_info.directory_path == PurePath(parms["file_path"])
         assert path_info.filename == parms["file_name"]
         assert path_info.directory_uri == "file://localhost/client/"
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

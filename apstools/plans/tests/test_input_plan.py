@@ -38,3 +38,13 @@ def test(msg, default, agree, bypass):
         with pytest.raises(ValueError) as exinfo:
             RE(my_plan(msg, default, agree, bypass))
         assert str(exinfo.value).startswith("Invalid file object")
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

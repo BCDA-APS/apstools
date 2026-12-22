@@ -30,3 +30,13 @@ def test_structure():
             assert isinstance(ch_obj, v[1]), f"{k=} {chan=} {v[1]=}"
             for sig in v[2]:
                 assert sig in ch_obj.component_names, f"{k=} {chan=} {sig=}"
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

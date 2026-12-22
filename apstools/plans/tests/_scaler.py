@@ -73,3 +73,13 @@ class ScalerCH(ophyd.scaler.ScalerCH):
 
     # use our custom channel support class
     channels = DDCpt(_sc_chans("chan", range(1, MAX_CHANNELS + 1)))
+
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------
