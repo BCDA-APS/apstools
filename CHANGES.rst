@@ -38,7 +38,7 @@ describe future plans.
 1.8.2
 *****
 
-Release expected by 2027-01-09.
+Released 2026-12-21.
 
 Fixes
 -----
