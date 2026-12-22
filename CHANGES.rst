@@ -21,15 +21,29 @@ Project `milestones <https://github.com/BCDA-APS/apstools/milestones>`_
 describe future plans.
 
 ..
-   1.8.3
+   1.8.4
    *****
 
-   Release expected by 2026-12-23.
+   Release expected by 2027-01-20.
+
+   Enhancements
+   ------------
 
    Fixes
    -----
 
-   * Release script now updates release date.
+   Maintenance
+   -----------
+
+1.8.3
+*****
+
+Released 2026-12-21.
+
+Fixes
+-----
+
+* Release script now updates release date.
 
 1.8.2
 *****
