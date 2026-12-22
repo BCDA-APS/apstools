@@ -114,3 +114,12 @@ class MeasCompTc32(Device):
     binary_inputs = DDC(_channels(Tc32BinaryInput, BI_CHANNEL_LIST))
     binary_outputs = DDC(_channels(Tc32BinaryOutput, BO_CHANNEL_LIST))
     thermocouples = DDC(_channels(Tc32ThermocoupleChannel, TC_CHANNEL_LIST))
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

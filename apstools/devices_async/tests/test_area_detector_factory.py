@@ -325,3 +325,12 @@ def test_writer_validation(parms, context):
         writers = writers_factory(**parms["specs"])
         if context is not None and parms["specs"].get("hdf", {}).get("args"):
             assert len(writers) == 1
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

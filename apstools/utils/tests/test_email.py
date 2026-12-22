@@ -133,3 +133,12 @@ def test_send(sender, addresses, subject, message, assertions, context):
             assert captured[key] == expected
 
         mock_smtp_instance.quit.assert_called_once()
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

@@ -726,3 +726,12 @@ def dm_get_experiment_datadir_active_daq(experiment_name: str, data_directory: s
                 if daq_info.get("status") in active_statuses:
                     return daq_info
     return None
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

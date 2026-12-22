@@ -40,3 +40,12 @@ def test_usage(pvname, initial_value):
     RE(bp.count([signal]))
     assert "scan_id" in RE.md
     assert RE.md["scan_id"] == initial_value + 1
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

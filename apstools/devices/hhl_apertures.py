@@ -144,3 +144,12 @@ class HHLApertureWBA(HHLApertureACS):
     hor_indexed = Cpt(EpicsSignalRO, "HOR:indexed", kind="config", string=True)
     diag_zeroed = Cpt(EpicsSignalRO, "VERT:zeroed", kind="config", string=True)
     diag_indexed = Cpt(EpicsSignalRO, "VERT:indexed", kind="config", string=True)
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

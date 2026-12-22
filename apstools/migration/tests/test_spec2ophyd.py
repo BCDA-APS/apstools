@@ -146,3 +146,12 @@ def test_issue499(capsys):
     assert sc.collection[23].mac_parms == [0, 1]
     assert sc.collection[24].mac_parms == [1, 0]
     assert sc.collection[25].mac_parms == [1, 1]
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

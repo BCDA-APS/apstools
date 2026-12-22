@@ -274,3 +274,12 @@ class Transfocator2xZZ(Transfocator2xZ_):
         super().__init__(prefix, *args, **kwargs)
 
     z2 = FCpt(EpicsMotor, "{_z2_motor}", labels={"motors"})
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

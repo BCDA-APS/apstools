@@ -144,3 +144,12 @@ def test_specwriter_numpy_array(tempdir, catalog):
     doc["plan_args"]["qx_setup"]["relative_energy"] = arr
     cmd = _rebuild_scan_command(doc)  # FIXME: <-----
     assert len(cmd.strip().splitlines()) == 1, f"{cmd=}"
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

@@ -30,3 +30,12 @@ def test_pilatus_detector_uses_upstream_driver_and_trigger_logic():
     assert isinstance(detector._trigger_logic, PilatusTriggerLogic)
     assert detector.name == "pilatus"
     assert detector.driver.trigger_mode.name.endswith("trigger_mode")
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

@@ -239,3 +239,12 @@ def test_cmd_final_dry_run_generates_next_section_when_missing(parms, context, m
         output = capsys.readouterr().out
         # When no next section exists, the dry-run should indicate it will auto-generate the next version
         assert parms["expected_message"] in output
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

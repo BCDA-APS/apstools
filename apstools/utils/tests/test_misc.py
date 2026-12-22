@@ -76,3 +76,12 @@ def test_dynamic_import(parms, context):
     with context:
         obj = dynamic_import(parms["specified"])
         assert obj == parms["expected"], f"{parms['specified']!r}  {obj=}  {parms['expected']=}"
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

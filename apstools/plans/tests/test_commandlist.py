@@ -142,3 +142,12 @@ def test_known_exceptions(error, expected, item):
     with pytest.raises(error) as exc:
         get_command_list(item)
     assert str(exc.value).startswith(expected)
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

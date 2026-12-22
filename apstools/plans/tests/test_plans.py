@@ -148,3 +148,12 @@ def test_run_command_file_Excel(capsys):
     for r, e in zip(received[1:], expected[1:]):  # FIXME: first row?
         assert r.find("\n") == -1
         assert r == e
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

@@ -446,3 +446,12 @@ class LabJackT8(LabJackBase):
     analog_inputs = DCpt(make_analog_inputs(8), kind=KIND_CONFIG_OR_NORMAL)
     digital_ios = DCpt(make_digital_ios(20), kind=KIND_CONFIG_OR_NORMAL)
     waveform_digitizer = Cpt(WaveformDigitizer, "")
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

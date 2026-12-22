@@ -841,3 +841,12 @@ def test_ensure_AD_plugin_primed_skips_when_disabled(parms, context):
         plugin = _MockPlugin(stage_sigs=parms["stage_sigs"])
         # No IOC: without the guard this would raise AttributeError.
         ensure_AD_plugin_primed(plugin, allow=parms["allow"])
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

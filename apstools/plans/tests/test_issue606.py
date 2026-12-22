@@ -89,3 +89,12 @@ def test_results_stream(capsys):
     # these keys are not written by TuneResults.set_stats()
     for k in "center tune_ok initial_position final_position".split():
         assert ds[f"{prefix}{k}"].data[0] == 0
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

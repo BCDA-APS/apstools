@@ -89,3 +89,12 @@ def test_bluesky(target, expected, random_start):
     dt = time.time() - t0
     assert T_MIN <= dt <= T_MAX, f"{T_MIN=:.3f} {dt=:.3f} {T_MAX=:.3f}"
     assert signal.get() == expected
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

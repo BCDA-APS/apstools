@@ -38,3 +38,12 @@ WEEK = 7 * DAY
 def ts2iso(ts: float, sep: str = " ") -> str:
     """Convert Python timestamp (float) to IS8601 time in current time zone."""
     return datetime.datetime.fromtimestamp(ts).isoformat(sep=sep)
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

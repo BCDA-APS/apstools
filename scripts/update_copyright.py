@@ -33,12 +33,17 @@ COPYRIGHT_RE = re.compile(
     r"(?P<suffix>\s*,\s*UChicago Argonne, LLC)",
 )
 COPYRIGHT_VALUE_PATTERN = re.compile(
-    r"(?m)^\s*#\s*:copyright:\s*\(c\)\s*"
+    r"(?m)^\s*#?\s*:copyright:\s*\(c\)\s*"
     r"(?P<value>\d{4}-\d{4},\s*UChicago Argonne, LLC)\s*$"
 )
 PYPROJECT_COPYRIGHT_PATTERN = re.compile(
     r'(?ms)(^\[tool\.copyright\]\s*$.*?^copyright\s*=\s*")'
     r'(?P<value>[^\"]+)(?P<suffix>")'
+)
+COPYRIGHT_TEMPLATE_PATTERN = re.compile(
+    r"(?P<prefix>:copyright:\s*\(c\)\s*)"
+    r"(?P<start>\d{4})-(?P<end>\d{4})"
+    r"(?P<suffix>\s*,\s*UChicago Argonne, LLC)"
 )
 COPYRIGHT_LINE_PATTERN = re.compile(
     r"(?P<prefix>(?:#\s*:copyright:|Copyright)\s*\(c\)\s*)"
@@ -57,6 +62,16 @@ def update_file(path: pathlib.Path) -> bool:
         desired = value_match.group("value")
         updated = PYPROJECT_COPYRIGHT_PATTERN.sub(
             lambda match: f"{match.group(1)}{desired}{match.group('suffix')}",
+            original,
+            count=1,
+        )
+    elif path.name == ".copyright.txt":
+        updated = COPYRIGHT_TEMPLATE_PATTERN.sub(
+            lambda match: (
+                match.group(0)
+                if match.group("end") == CURRENT_YEAR
+                else f"{match.group('prefix')}{match.group('start')}-{CURRENT_YEAR}{match.group('suffix')}"
+            ),
             original,
             count=1,
         )

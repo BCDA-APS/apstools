@@ -69,3 +69,12 @@ def test_calcout_reset():
     v1 = acalcout.calculated_value.get()
     time.sleep(0.2)
     assert v1 == acalcout.calculated_value.get()
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

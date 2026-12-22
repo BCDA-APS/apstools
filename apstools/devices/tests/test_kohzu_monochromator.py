@@ -84,3 +84,12 @@ def test_dcm():
 
     dcm.energy.move(10.2)  # send it to the same place
     assert round(dcm.energy.position, 1) == 10.2
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------

@@ -197,3 +197,12 @@ def test_no_unexpected_key_in_datum_kwarg():
     ds = run.primary.read()
     assert ds is not None
     assert camera.image.name in ds
+
+# -----------------------------------------------------------------------------
+# :author:    BCDA
+# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+#
+# Distributed under the terms of the Argonne National Laboratory Open Source License.
+#
+# The full license is in the file LICENSE.txt, distributed with this software.
+# -----------------------------------------------------------------------------
