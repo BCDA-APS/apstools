@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c56e8719"></script>
+    <script src="../../_static/documentation_options.js?v=5d1cdf9c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
@@ -612,6 +612,12 @@ during preparation.</p>
 </div>
 </div>
 </section>
+<section id="detector-configuration">
+<h2>Detector Configuration<a class="headerlink" href="#detector-configuration" title="Link to this heading">#</a></h2>
+<p>Here’s a screen view of the configuration we want (<code class="docutils literal notranslate"><span class="pre">HDF</span></code> plugin on the left,
+<code class="docutils literal notranslate"><span class="pre">cam</span></code> plugin on the right):</p>
+<p><img alt="Area Detector configuration for writing HDF5 files in Single mode" src="../../_images/ad_hdf5_single_mode.png" /></p>
+</section>
 <section id="bluesky">
 <h2>bluesky<a class="headerlink" href="#bluesky" title="Link to this heading">#</a></h2>
 <p>Use a notebook-lifetime Tiled server and grant it access to the client-visible
@@ -646,16 +652,16 @@ data logic should produce three separate HDF5 files.</p>
 
 <span class="n">NUM_FRAMES</span> <span class="o">=</span> <span class="mi">3</span>
 
-<span class="n">files_before</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">CLIENT_FILE_ROOT</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">FILE_NAME</span><span class="si">}</span><span class="s2">_*.h5"</span><span class="p">))</span>
-<span class="k">await</span> <span class="n">adsimdet</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">TriggerInfo</span><span class="p">(</span><span class="n">number_of_events</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">exposure_timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
-<span class="n">uids</span> <span class="o">=</span> <span class="n">RE</span><span class="p">(</span><span class="n">bp</span><span class="o">.</span><span class="n">count</span><span class="p">([</span><span class="n">adsimdet</span><span class="p">],</span> <span class="n">num</span><span class="o">=</span><span class="n">NUM_FRAMES</span><span class="p">))</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">uids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">uids</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="k">await</span> <span class="n">adsimdet</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">TriggerInfo</span><span class="p">(</span><span class="n">number_of_events</span><span class="o">=</span><span class="n">NUM_FRAMES</span><span class="p">,</span> <span class="n">exposure_timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
+
+<span class="p">(</span><span class="n">uid</span><span class="p">,)</span> <span class="o">=</span> <span class="n">RE</span><span class="p">(</span><span class="n">bp</span><span class="o">.</span><span class="n">count</span><span class="p">([</span><span class="n">adsimdet</span><span class="p">],</span> <span class="n">num</span><span class="o">=</span><span class="n">NUM_FRAMES</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">uid</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4b892512-fc61-48f0-b1c5-9b567478559b
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>c41c067d-c110-4631-8acb-92a45f86f7e6
 </pre></div>
 </div>
 </div>
@@ -668,13 +674,36 @@ data logic should produce three separate HDF5 files.</p>
 <p>Inspect the external HDF5 resource and verify that the client can see it.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">uids</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">uid</span><span class="p">]</span>
 <span class="n">run</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;BlueskyRun v3.0 streams: {'primary'} scan_id=1 uid='4b892512' 2026-12-14 20:35&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;BlueskyRun v3.0 streams: {'primary'} scan_id=1 uid='c41c067d' 2026-12-21 17:48&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>Show each of the data files written during the acquisition.</p>
+<p>The stream assets provide prompt access to the external files associated
+with the completed run.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sources</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">primary</span><span class="p">[</span><span class="n">adsimdet</span><span class="o">.</span><span class="n">hdf</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">data_sources</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">sources</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>  <span class="c1"># one detector</span>
+<span class="n">assets</span> <span class="o">=</span> <span class="n">sources</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">assets</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">assets</span><span class="p">)</span> <span class="o">==</span> <span class="n">NUM_FRAMES</span>
+<span class="k">for</span> <span class="n">asset</span> <span class="ow">in</span> <span class="n">assets</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">asset</span><span class="o">.</span><span class="n">data_uri</span><span class="p">)</span>  <span class="c1"># e.g. file:///path/to/file.h5</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>file://localhost/local/ioc/iocad/tmp/example_single/adsim_single_041.h5
+file://localhost/local/ioc/iocad/tmp/example_single/adsim_single_042.h5
+file://localhost/local/ioc/iocad/tmp/example_single/adsim_single_043.h5
 </pre></div>
 </div>
 </div>
@@ -691,7 +720,7 @@ data logic should produce three separate HDF5 files.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<script type="application/vnd.jupyter.widget-view+json">{"model_id": "cd40dc0150124014a5d6beedf8861ffd", "version_major": 2, "version_minor": 0}</script><div class="output text_html"><div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "9cc80d50eba7403dac36f55bd4ddc4a6", "version_major": 2, "version_minor": 0}</script><div class="output text_html"><div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
 <defs>
 <symbol id="icon-database" viewBox="0 0 32 32">
 <path d="M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z"></path>
@@ -709,67 +738,37 @@ data logic should produce three separate HDF5 files.</p>
 <style>/* CSS stylesheet for displaying xarray objects in notebooks */
 
 :root {
-  /* VS Code: tint the rows with a bit of the text color, which works for light
-     and dark themes. Invalid, and so ignored below, outside of VS Code. */
-  --xr-vscode-row-even: color-mix(
-    in srgb,
-    var(--vscode-editor-foreground) 3%,
-    var(--vscode-editor-background)
-  );
-  --xr-vscode-row-odd: color-mix(
-    in srgb,
-    var(--vscode-editor-foreground) 7%,
-    var(--vscode-editor-background)
-  );
   --xr-font-color0: var(
-    --vscode-editor-foreground,
-    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+    --jp-content-font-color0,
+    var(--pst-color-text-base rgba(0, 0, 0, 1))
   );
   --xr-font-color2: var(
-    --vscode-descriptionForeground,
-    var(
-      --jp-content-font-color2,
-      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
-    )
+    --jp-content-font-color2,
+    var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
   );
   --xr-font-color3: var(
-    --vscode-disabledForeground,
-    var(
-      --jp-content-font-color3,
-      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
-    )
+    --jp-content-font-color3,
+    var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
   );
   --xr-border-color: var(
-    --vscode-panel-border,
-    var(
-      --jp-border-color2,
-      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
-    )
+    --jp-border-color2,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
   );
   --xr-disabled-color: var(
-    --vscode-disabledForeground,
-    var(
-      --jp-layout-color3,
-      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
-    )
+    --jp-layout-color3,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
   );
   --xr-background-color: var(
-    --vscode-editor-background,
-    var(--jp-layout-color0, var(--pst-color-on-background, white))
+    --jp-layout-color0,
+    var(--pst-color-on-background, white)
   );
   --xr-background-color-row-even: var(
-    --xr-vscode-row-even,
-    var(
-      --jp-layout-color1,
-      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
-    )
+    --jp-layout-color1,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
   );
   --xr-background-color-row-odd: var(
-    --xr-vscode-row-odd,
-    var(
-      --jp-layout-color2,
-      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
-    )
+    --jp-layout-color2,
+    hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
   );
 }
 
@@ -778,57 +777,36 @@ html[data-theme="dark"],
 body[data-theme="dark"],
 body.vscode-dark {
   --xr-font-color0: var(
-    --vscode-editor-foreground,
-    var(
-      --jp-content-font-color0,
-      var(--pst-color-text-base, rgba(255, 255, 255, 1))
-    )
+    --jp-content-font-color0,
+    var(--pst-color-text-base, rgba(255, 255, 255, 1))
   );
   --xr-font-color2: var(
-    --vscode-descriptionForeground,
-    var(
-      --jp-content-font-color2,
-      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
-    )
+    --jp-content-font-color2,
+    var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
   );
   --xr-font-color3: var(
-    --vscode-disabledForeground,
-    var(
-      --jp-content-font-color3,
-      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
-    )
+    --jp-content-font-color3,
+    var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
   );
   --xr-border-color: var(
-    --vscode-panel-border,
-    var(
-      --jp-border-color2,
-      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
-    )
+    --jp-border-color2,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
   );
   --xr-disabled-color: var(
-    --vscode-disabledForeground,
-    var(
-      --jp-layout-color3,
-      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
-    )
+    --jp-layout-color3,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
   );
   --xr-background-color: var(
-    --vscode-editor-background,
-    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+    --jp-layout-color0,
+    var(--pst-color-on-background, #111111)
   );
   --xr-background-color-row-even: var(
-    --xr-vscode-row-even,
-    var(
-      --jp-layout-color1,
-      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
-    )
+    --jp-layout-color1,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
   );
   --xr-background-color-row-odd: var(
-    --xr-vscode-row-odd,
-    var(
-      --jp-layout-color2,
-      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
-    )
+    --jp-layout-color2,
+    hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
   );
 }
 
@@ -981,20 +959,6 @@ body.vscode-dark {
   grid-column: 2 / -1;
 }
 
-/* leave the icon columns for the toggles of all attributes and data */
-.xr-section-inline-details.xr-has-toggle-all {
-  grid-column: 2 / 5;
-}
-
-.xr-all-attrs-in + label,
-.xr-all-data-in + label {
-  padding: 4px 1px 0;
-}
-
-.xr-section-summary-in:not(:checked) ~ input + label {
-  visibility: hidden;
-}
-
 .xr-section-details {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -1137,15 +1101,6 @@ body.vscode-dark {
   display: contents;
 }
 
-/* row color, also used by hovered attribute names in the expanded attributes */
-.xr-var-item {
-  --xr-row-color: var(--xr-background-color-row-even);
-}
-
-.xr-var-list > li:nth-child(odd) {
-  --xr-row-color: var(--xr-background-color-row-odd);
-}
-
 .xr-var-item > div,
 .xr-var-item label,
 .xr-var-item > .xr-var-name span {
@@ -1214,8 +1169,8 @@ body.vscode-dark {
 .xr-index-data {
   display: none;
   border-top: 2px dotted var(--xr-background-color);
-  padding-bottom: 6px !important;
-  padding-top: 4px !important;
+  padding-bottom: 20px !important;
+  padding-top: 10px !important;
 }
 
 .xr-var-attrs-in + label,
@@ -1230,37 +1185,6 @@ body.vscode-dark {
   display: block;
 }
 
-/* the toggles of a section invert the shown attributes and data of all items */
-.xr-all-attrs-in:checked
-  ~ .xr-section-details
-  .xr-var-attrs-in:enabled:not(:checked)
-  ~ .xr-var-attrs,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-var-data-in:not(:checked)
-  ~ .xr-var-data,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-index-data-in:not(:checked)
-  ~ .xr-index-data {
-  display: block;
-}
-
-.xr-all-attrs-in:checked
-  ~ .xr-section-details
-  .xr-var-attrs-in:checked
-  ~ .xr-var-attrs,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-var-data-in:checked
-  ~ .xr-var-data,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-index-data-in:checked
-  ~ .xr-index-data {
-  display: none;
-}
-
 .xr-var-data > table {
   float: right;
 }
@@ -1269,11 +1193,6 @@ body.vscode-dark {
 .xr-index-data > pre,
 .xr-var-data > table > tbody > tr {
   background-color: transparent !important;
-}
-
-.xr-var-data > pre,
-.xr-index-data > pre {
-  margin: 0 !important;
 }
 
 .xr-var-name span,
@@ -1298,18 +1217,6 @@ dl.xr-attrs {
   grid-template-columns: 125px auto;
 }
 
-/* indent the attributes and data of a variable below its name, keeping the
-   attribute values aligned with the dimensions */
-.xr-var-attrs > dl.xr-attrs {
-  padding-left: 40px !important;
-  grid-template-columns: 110px auto;
-}
-
-.xr-var-data,
-.xr-index-data {
-  padding-left: 40px !important;
-}
-
 .xr-attrs dt,
 .xr-attrs dd {
   padding: 0;
@@ -1322,12 +1229,11 @@ dl.xr-attrs {
 .xr-attrs dt {
   font-weight: normal;
   grid-column: 1;
-  color: var(--xr-font-color2);
 }
 
 .xr-attrs dt:hover span {
   display: inline-block;
-  background: var(--xr-row-color, var(--xr-background-color));
+  background: var(--xr-background-color);
   padding-right: 10px;
 }
 
@@ -1351,110 +1257,65 @@ dl.xr-attrs {
 
 .xr-var-attrs-in:checked + label > .xr-icon-file-text2,
 .xr-var-data-in:checked + label > .xr-icon-database,
-.xr-index-data-in:checked + label > .xr-icon-database,
-.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
-.xr-all-data-in:checked + label > .xr-icon-database,
-.xr-all-attrs-in:checked
-  ~ .xr-section-details
-  .xr-var-attrs-in:enabled:not(:checked)
-  + label
-  > .xr-icon-file-text2,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-var-data-in:not(:checked)
-  + label
-  > .xr-icon-database,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-index-data-in:not(:checked)
-  + label
-  > .xr-icon-database {
+.xr-index-data-in:checked + label > .xr-icon-database {
   color: var(--xr-font-color0);
   filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
   stroke-width: 0.8px;
 }
-
-/* partial state of the toggles of a section, if single items are inverted */
-.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
-  > .xr-all-attrs-in:checked
-  + label
-  > .xr-icon-file-text2,
-.xr-section-item:has(.xr-var-data-in:checked)
-  > .xr-all-data-in:checked
-  + label
-  > .xr-icon-database,
-.xr-section-item:has(.xr-index-data-in:checked)
-  > .xr-all-data-in:checked
-  + label
-  > .xr-icon-database {
-  filter: none;
-  stroke-width: 0;
-}
-
-.xr-all-attrs-in:checked
-  ~ .xr-section-details
-  .xr-var-attrs-in:checked
-  + label
-  > .xr-icon-file-text2,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-var-data-in:checked
-  + label
-  > .xr-icon-database,
-.xr-all-data-in:checked
-  ~ .xr-section-details
-  .xr-index-data-in:checked
-  + label
-  > .xr-icon-database {
-  color: inherit;
-  filter: none;
-  stroke-width: 0;
-}
-</style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 3MB
-Dimensions:       (time: 3, adsimdet-hdf_dim1: 1, adsimdet-hdf_dim2: 1024,
-                   adsimdet-hdf_dim3: 1024)
-Coordinates:
-  * time          (time) float64 24B 1.797e+09 1.797e+09 1.797e+09
-Dimensions without coordinates: adsimdet-hdf_dim1, adsimdet-hdf_dim2,
-                                adsimdet-hdf_dim3
+</style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 25MB
+Dimensions:       (dim0: 3, adsimdet-hdf_dim1: 1024, adsimdet-hdf_dim2: 1024)
+Dimensions without coordinates: dim0, adsimdet-hdf_dim1, adsimdet-hdf_dim2
 Data variables:
-    adsimdet-hdf  (time, adsimdet-hdf_dim1, adsimdet-hdf_dim2, adsimdet-hdf_dim3) uint8 3MB ...</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-bf225670-e0d5-4755-bff0-05fb3dfd9d5e' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-bf225670-e0d5-4755-bff0-05fb3dfd9d5e' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 3</li><li><span>adsimdet-hdf_dim1</span>: 1</li><li><span>adsimdet-hdf_dim2</span>: 1024</li><li><span>adsimdet-hdf_dim3</span>: 1024</li></ul></div></li><li class='xr-section-item'><input id='section-2162fa58-64da-45df-8b9d-3846460c3f4f' class='xr-section-summary-in' type='checkbox' checked /><label for='section-2162fa58-64da-45df-8b9d-3846460c3f4f' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-362c8eae-09ef-41d7-9018-a6d3b8c119f3' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-362c8eae-09ef-41d7-9018-a6d3b8c119f3' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-02c498b4-1853-4a6a-a6a9-3c15ee28f79a' class='xr-all-data-in' type='checkbox'><label for='data-all-02c498b4-1853-4a6a-a6a9-3c15ee28f79a' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>1.797e+09 1.797e+09 1.797e+09</div><input id='attrs-a8e1435e-c9f4-43fe-87e3-3029c938cbfc' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-a8e1435e-c9f4-43fe-87e3-3029c938cbfc' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e291d55e-a388-4497-855a-d849203abefc' class='xr-var-data-in' type='checkbox'><label for='data-e291d55e-a388-4497-855a-d849203abefc' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([1.797302e+09, 1.797302e+09, 1.797302e+09])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-918d4aee-7224-4564-9858-c249c7308a77' class='xr-section-summary-in' type='checkbox' checked /><label for='section-918d4aee-7224-4564-9858-c249c7308a77' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-8d6c8ef4-e3f0-416d-be17-56b752444c30' class='xr-all-attrs-in' type='checkbox' disabled><label for='attrs-all-8d6c8ef4-e3f0-416d-be17-56b752444c30' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-a32c971d-a57b-44da-ad97-689aba43943a' class='xr-all-data-in' type='checkbox'><label for='data-all-a32c971d-a57b-44da-ad97-689aba43943a' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>adsimdet-hdf</span></div><div class='xr-var-dims'>(time, adsimdet-hdf_dim1, adsimdet-hdf_dim2, adsimdet-hdf_dim3)</div><div class='xr-var-dtype'>uint8</div><div class='xr-var-preview xr-preview'>0 1 2 3 4 5 ... 251 252 253 254 255</div><input id='attrs-9a827b5b-2b8d-449d-a64e-3c0d9bf46e49' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-9a827b5b-2b8d-449d-a64e-3c0d9bf46e49' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-cfa818ec-d592-4412-8776-930a219d0fea' class='xr-var-data-in' type='checkbox'><label for='data-cfa818ec-d592-4412-8776-930a219d0fea' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[[[  0,   1,   2, ..., 253, 254, 255],
-         [  1,   2,   3, ..., 254, 255,   0],
-         [  2,   3,   4, ..., 255,   0,   1],
-         ...,
-         [253, 254, 255, ..., 250, 251, 252],
-         [254, 255,   0, ..., 251, 252, 253],
-         [255,   0,   1, ..., 252, 253, 254]]],
+    adsimdet-hdf  (dim0, adsimdet-hdf_dim1, adsimdet-hdf_dim2) float64 25MB 5...
+    time          (dim0) float64 24B 1.798e+09 1.798e+09 1.798e+09</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-bb2ae2d8-80b0-4e05-8de5-b8172ed7dae0' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-bb2ae2d8-80b0-4e05-8de5-b8172ed7dae0' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span>dim0</span>: 3</li><li><span>adsimdet-hdf_dim1</span>: 1024</li><li><span>adsimdet-hdf_dim2</span>: 1024</li></ul></div></li><li class='xr-section-item'><input id='section-cd7f200c-dcf8-415a-98ac-990717b04d23' class='xr-section-summary-in' type='checkbox' checked /><label for='section-cd7f200c-dcf8-415a-98ac-990717b04d23' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(2)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>adsimdet-hdf</span></div><div class='xr-var-dims'>(dim0, adsimdet-hdf_dim1, adsimdet-hdf_dim2)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>5.272 6.326 6.22 ... 63.26 63.85</div><input id='attrs-6aa3a72c-fafd-4e94-9454-c66ffe865f9d' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-6aa3a72c-fafd-4e94-9454-c66ffe865f9d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d8326beb-d5e7-4e59-9460-9ee0445b8ce7' class='xr-var-data-in' type='checkbox'><label for='data-d8326beb-d5e7-4e59-9460-9ee0445b8ce7' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[[ 5.2719662 ,  6.32571214,  6.22004915, ...,  5.79742817,
+          5.17438966,  5.34065947],
+        [ 5.01937072,  5.01915738,  5.13860439, ...,  6.13343231,
+          6.17818929,  6.97605414],
+        [ 4.93155073,  7.35915506,  6.03698276, ...,  6.99983313,
+          7.32533091,  6.77650873],
+        ...,
+        [ 6.01902839,  5.26909917,  7.36513812, ..., 58.895169  ,
+         58.8864906 , 59.70862374],
+        [ 6.60857112,  6.36840948,  6.18562919, ..., 57.8696087 ,
+         57.63002687, 57.69129141],
+        [ 5.76050378,  5.03925737,  7.2279249 , ..., 57.8758624 ,
+         56.22280636, 56.89741596]],
 
+       [[ 5.10994961,  5.63955819,  6.61462471, ...,  6.43373976,
+          6.89243681,  6.61404991],
+        [ 6.59991506,  6.69202216,  5.14775596, ...,  5.06731   ,
+          5.89397111,  6.28297345],
+        [ 6.39540252,  6.08319263,  5.25795207, ...,  6.6104365 ,
+          7.03459078,  6.43518111],
+...
+        [ 4.90557398,  7.09923541,  6.31461777, ..., 65.09448702,
+         64.39904846, 64.89953048],
+        [ 6.74820128,  7.33468107,  7.19181286, ..., 65.01132807,
+         64.61776585, 63.53739358],
+        [ 6.38009027,  6.9948528 ,  5.95477111, ..., 63.63543011,
+         64.75017968, 64.36978338]],
 
-       [[[  0,   1,   2, ..., 253, 254, 255],
-         [  1,   2,   3, ..., 254, 255,   0],
-         [  2,   3,   4, ..., 255,   0,   1],
-         ...,
-         [253, 254, 255, ..., 250, 251, 252],
-         [254, 255,   0, ..., 251, 252, 253],
-         [255,   0,   1, ..., 252, 253, 254]]],
-
-
-       [[[  1,   2,   3, ..., 254, 255,   0],
-         [  2,   3,   4, ..., 255,   0,   1],
-         [  3,   4,   5, ...,   0,   1,   2],
-         ...,
-         [254, 255,   0, ..., 251, 252, 253],
-         [255,   0,   1, ..., 252, 253, 254],
-         [  0,   1,   2, ..., 253, 254, 255]]]],
-      shape=(3, 1, 1024, 1024), dtype=uint8)</pre></div></li></ul></div></li></ul></div></div></div></div>
+       [[ 5.57229355,  6.71061628,  6.63959261, ...,  6.1116391 ,
+          4.8211864 ,  4.82532225],
+        [ 5.694993  ,  5.0556288 ,  5.33355803, ...,  6.77142223,
+          6.65182828,  5.31717195],
+        [ 6.44834063,  6.88251481,  5.30981782, ...,  4.88714601,
+          7.13282203,  7.08887916],
+        ...,
+        [ 5.42930169,  5.84372651,  6.91195727, ..., 66.47707938,
+         66.29784882, 65.42115755],
+        [ 5.52245763,  6.47868242,  7.1015643 , ..., 65.00354874,
+         65.07314521, 65.75120438],
+        [ 5.46202679,  5.79191744,  5.87036648, ..., 65.78203742,
+         63.26322397, 63.85476408]]], shape=(3, 1024, 1024))</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>time</span></div><div class='xr-var-dims'>(dim0)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>1.798e+09 1.798e+09 1.798e+09</div><input id='attrs-b8119f85-606c-4366-8832-34d9e81878c4' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-b8119f85-606c-4366-8832-34d9e81878c4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-58b0051c-47c0-4923-93b5-68ec0f1d5eae' class='xr-var-data-in' type='checkbox'><label for='data-58b0051c-47c0-4923-93b5-68ec0f1d5eae' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([1.79789691e+09, 1.79789691e+09, 1.79789691e+09])</pre></div></li></ul></div></li></ul></div></div></div></div>
 </div>
-</section>
-<section id="get-the-image-frame-from-the-run">
-<h3>Get the image frame from the run<a class="headerlink" href="#get-the-image-frame-from-the-run" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">images</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"adsimdet-hdf"</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">images</span><span class="p">)</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">images</span><span class="o">.</span><span class="n">dims</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">frame</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">images</span><span class="p">[(</span><span class="mi">0</span><span class="p">,)</span> <span class="o">*</span> <span class="p">(</span><span class="n">images</span><span class="o">.</span><span class="n">ndim</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">frame</span><span class="o">.</span><span class="n">dims</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
@@ -1462,10 +1323,10 @@ Data variables:
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>type(images)=&lt;class 'xarray.core.dataarray.DataArray'&gt;
-images.dims=('time', 'adsimdet-hdf_dim1', 'adsimdet-hdf_dim2', 'adsimdet-hdf_dim3')
+images.dims=('dim0', 'adsimdet-hdf_dim1', 'adsimdet-hdf_dim2')
 len(images)=3
 type(frame)=&lt;class 'xarray.core.dataarray.DataArray'&gt;
-frame.dims=('adsimdet-hdf_dim2', 'adsimdet-hdf_dim3')
+frame.dims=('adsimdet-hdf_dim1', 'adsimdet-hdf_dim2')
 </pre></div>
 </div>
 </div>
@@ -1481,47 +1342,13 @@ frame.dims=('adsimdet-hdf_dim2', 'adsimdet-hdf_dim3')
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.QuadMesh at 0x7f9c5430be00&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;matplotlib.collections.QuadMesh at 0x7f95dc064c20&gt;
 </pre></div>
 </div>
-<img alt="../../_images/47015faf5df248f15a05f21b3e2dc9bd2e5e23279f88d6ecd8477f27ac93d38c.png" src="../../_images/47015faf5df248f15a05f21b3e2dc9bd2e5e23279f88d6ecd8477f27ac93d38c.png" />
+<img alt="../../_images/dbb9651bb89f42362e5b9e09c2db19b059645c3564d2632adf8447fe35b0f1c1.png" src="../../_images/dbb9651bb89f42362e5b9e09c2db19b059645c3564d2632adf8447fe35b0f1c1.png" />
 </div>
 </div>
 </section>
-</section>
-<section id="describe-the-image-data-and-the-hdf5-file">
-<h2>Describe the image data and the HDF5 file.<a class="headerlink" href="#describe-the-image-data-and-the-hdf5-file" title="Link to this heading">#</a></h2>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlparse</span>
-
-<span class="n">run</span> <span class="o">=</span> <span class="n">cat</span><span class="p">[</span><span class="n">uids</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
-<span class="n">data_keys</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"data_keys"</span><span class="p">]</span>
-<span class="n">hdf_key</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data_keys</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"-hdf"</span><span class="p">))</span>
-<span class="n">source_uri</span> <span class="o">=</span> <span class="n">data_keys</span><span class="p">[</span><span class="n">hdf_key</span><span class="p">][</span><span class="s2">"source"</span><span class="p">]</span>
-<span class="n">client_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">urlparse</span><span class="p">(</span><span class="n">source_uri</span><span class="p">)</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
-<span class="n">relative_file</span> <span class="o">=</span> <span class="n">client_file</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">CLIENT_FILE_ROOT</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">source_uri</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">relative_file</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">client_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">relative_file</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">FILE_NAME</span><span class="si">}</span><span class="s2">_"</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">relative_file</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s2">".h5"</span>
-<span class="k">assert</span> <span class="n">client_file</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
-<span class="k">assert</span> <span class="n">run</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"data_keys"</span><span class="p">][</span><span class="n">hdf_key</span><span class="p">][</span><span class="s2">"shape"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
-<span class="n">files_after</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">CLIENT_FILE_ROOT</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">FILE_NAME</span><span class="si">}</span><span class="s2">_*.h5"</span><span class="p">))</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">files_after</span> <span class="o">-</span> <span class="n">files_before</span><span class="p">)</span> <span class="o">==</span> <span class="n">NUM_FRAMES</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>source_uri='file://localhost/local/ioc/iocad/tmp/example_single/adsim_single_001.h5'
-relative_file=PosixPath('adsim_single_001.h5')
-client_file.exists()=True
-</pre></div>
-</div>
-</div>
-</div>
 </section>
 </section>
 
@@ -1574,15 +1401,14 @@ client_file.exists()=True
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#epics-ioc">EPICS IOC</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detector">detector</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detector-configuration">Detector Configuration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bluesky">bluesky</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tiled">Tiled</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-run-from-the-catalog">Get the run from the catalog</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-data-from-the-run">Get the data from the run</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#get-the-image-frame-from-the-run">Get the image frame from the run</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-the-image">Visualize the image</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describe-the-image-data-and-the-hdf5-file">Describe the image data and the HDF5 file.</a></li>
 </ul>
   </nav></div>
 

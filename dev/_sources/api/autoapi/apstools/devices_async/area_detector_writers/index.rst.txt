@@ -220,7 +220,7 @@ Module Contents
 
 
 
-.. py:class:: SingleFileHDFDataProvider(uri_factory, resources, writer, first_file_number, initial_file_name)
+.. py:class:: SingleFileHDFDataProvider(uri_factory, resources, writer, first_file_number, initial_collections_written=0)
 
    .. container:: import-path
 
@@ -237,6 +237,11 @@ Module Contents
 
 
    .. py:attribute:: first_file_number
+
+
+   .. py:attribute:: initial_collections_written
+      :value: 0
+
 
 
    .. py:attribute:: last_emitted

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../../_static/documentation_options.js?v=c56e8719"></script>
+    <script src="../../../../../_static/documentation_options.js?v=5d1cdf9c"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../../_static/design-tabs.js?v=fcb327ea"></script>
@@ -799,7 +799,7 @@ upstream HDF5, JPEG, and TIFF behavior.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">apstools.devices_async.area_detector_writers.</span></span><span class="sig-name descname"><span class="pre">SingleFileHDFDataProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri_factory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resources</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first_file_number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_file_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">apstools.devices_async.area_detector_writers.</span></span><span class="sig-name descname"><span class="pre">SingleFileHDFDataProvider</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri_factory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resources</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first_file_number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_collections_written</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider" title="Link to this definition">#</a></dt>
 <dd><div class="import-path docutils container">
 <p>Import: <code class="docutils literal notranslate"><span class="pre">apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider</span></code></p>
 </div>
@@ -813,6 +813,11 @@ upstream HDF5, JPEG, and TIFF behavior.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.first_file_number">
 <span class="sig-name descname"><span class="pre">first_file_number</span></span><a class="headerlink" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.first_file_number" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.initial_collections_written">
+<span class="sig-name descname"><span class="pre">initial_collections_written</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.initial_collections_written" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1020,6 +1025,7 @@ upstream HDF5, JPEG, and TIFF behavior.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider"><code class="docutils literal notranslate"><span class="pre">SingleFileHDFDataProvider</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.collections_written_signal"><code class="docutils literal notranslate"><span class="pre">SingleFileHDFDataProvider.collections_written_signal</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.first_file_number"><code class="docutils literal notranslate"><span class="pre">SingleFileHDFDataProvider.first_file_number</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.initial_collections_written"><code class="docutils literal notranslate"><span class="pre">SingleFileHDFDataProvider.initial_collections_written</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.last_emitted"><code class="docutils literal notranslate"><span class="pre">SingleFileHDFDataProvider.last_emitted</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.make_datakeys"><code class="docutils literal notranslate"><span class="pre">SingleFileHDFDataProvider.make_datakeys()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apstools.devices_async.area_detector_writers.SingleFileHDFDataProvider.make_stream_docs"><code class="docutils literal notranslate"><span class="pre">SingleFileHDFDataProvider.make_stream_docs()</span></code></a></li>
