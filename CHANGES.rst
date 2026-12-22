@@ -24,7 +24,7 @@ describe future plans.
    1.8.3
    *****
 
-   Release expected by 2027-01-20.
+   Release expected by 2026-12-23.
 
    Enhancements
    ------------
