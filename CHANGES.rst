@@ -21,15 +21,29 @@ Project `milestones <https://github.com/BCDA-APS/apstools/milestones>`_
 describe future plans.
 
 ..
-   1.8.4
+   1.8.5
    *****
 
-   Release expected by 2027-01-20.
+   Release expected by 2027-01-21.
+
+   Enhancements
+   ------------
+
+   Fixes
+   -----
 
    Maintenance
    -----------
 
-   * Update pixi.lock for Tiled and bluesky-tiled-plugins.
+1.8.4
+*****
+
+Released 2026-12-22.
+
+Maintenance
+-----------
+
+* Update pixi.lock for Tiled and bluesky-tiled-plugins.
 
 1.8.3
 *****
