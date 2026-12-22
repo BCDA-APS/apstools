@@ -125,7 +125,6 @@ class SingleFileHDFDataProvider(StreamableDataProvider):
         resources,
         writer,
         first_file_number,
-        initial_file_name,
         initial_collections_written=0,
     ):
         """Initialize the per-frame resource provider."""
@@ -134,8 +133,6 @@ class SingleFileHDFDataProvider(StreamableDataProvider):
         self.writer = writer
         self.first_file_number = first_file_number
         self.initial_collections_written = initial_collections_written
-        self._collections_written_value = 0
-        self._last_file = initial_file_name
         self.collections_written_signal = writer.parent.driver.array_counter
         self.last_emitted = 0
 
@@ -231,14 +228,12 @@ class SingleFileHDFDataLogic(ADHDFDataLogic):
             except TypeError:
                 return file_template % (file_path_uri, path_info.filename)
 
-        initial_file_name = await self.writer.full_file_name.get_value(cached=False)
         initial_collections_written = await self.writer.parent.driver.array_counter.get_value(cached=False)
         return SingleFileHDFDataProvider(
             uri_factory=uri_factory,
             resources=[main_dataset],
             writer=self.writer,
             first_file_number=file_number,
-            initial_file_name=initial_file_name,
             initial_collections_written=initial_collections_written,
         )
 
