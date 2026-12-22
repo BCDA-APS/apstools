@@ -1343,7 +1343,7 @@ reference (pull request or issue):
     * `#360 <https://github.com/BCDA-APS/apstools/pull/360>`_
        prefer logging to print
 
-:1.3.0:  release expected by 2020-07-15
+:1.3.0:  Released 2020-07-14
 
     * add NeXus writer callback
     * add ``apsbss`` : APS experiment metadata support
