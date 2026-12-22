@@ -1,0 +1,491 @@
+area_detector_factory
+=====================
+
+.. py:module:: apstools.devices_async.area_detector_factory
+
+.. autoapi-nested-parse::
+
+   Import: ``apstools.devices_async.area_detector_factory``
+
+   Local support for area detectors in ophyd-async.
+
+
+
+
+
+
+
+
+Module Contents
+---------------
+
+.. py:class:: NDAttributeIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDAttributeIO``
+
+
+   Bases: :py:obj:`NDPluginBaseIO`
+
+
+   AreaDetector attribute plugin interface.
+
+
+   .. py:attribute:: reset
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix('Reset')]
+
+
+.. py:class:: NDBadPixelIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDBadPixelIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector bad-pixel plugin interface.
+
+
+   .. py:attribute:: file_name
+      :type:  Annotated[ophyd_async.core.SignalRW[str], PvSuffix('FileName')]
+
+
+.. py:class:: NDCodecIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDCodecIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector codec plugin interface.
+
+
+   .. py:attribute:: blosc_compressor
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('BloscCompressor')]
+
+
+   .. py:attribute:: blosc_level
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('BloscCLevel')]
+
+
+   .. py:attribute:: blosc_num_threads
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('BloscNumThreads')]
+
+
+   .. py:attribute:: blosc_shuffle
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('BloscShuffle')]
+
+
+   .. py:attribute:: codec_error
+      :type:  Annotated[ophyd_async.core.SignalR[str], PvSuffix('CodecError')]
+
+
+   .. py:attribute:: codec_status
+      :type:  Annotated[ophyd_async.core.SignalR[int], PvSuffix('CodecStatus')]
+
+
+   .. py:attribute:: compression_factor
+      :type:  Annotated[ophyd_async.core.SignalR[float], PvSuffix('CompFactor_RBV')]
+
+
+   .. py:attribute:: compressor
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('Compressor')]
+
+
+   .. py:attribute:: jpeg_quality
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('JPEGQuality')]
+
+
+   .. py:attribute:: mode
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('Mode')]
+
+
+.. py:class:: NDColorConvIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDColorConvIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector color conversion plugin interface.
+
+
+   .. py:attribute:: color_mode_out
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('ColorModeOut')]
+
+
+   .. py:attribute:: false_color
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('FalseColor')]
+
+
+.. py:class:: NDFFTIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDFFTIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector FFT plugin interface.
+
+
+   .. py:attribute:: absolute_value
+      :type:  Annotated[ophyd_async.core.SignalR[collections.abc.Sequence[float]], PvSuffix('FFTAbsValue')]
+
+
+   .. py:attribute:: direction
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('FFTDirection')]
+
+
+   .. py:attribute:: frequency_axis
+      :type:  Annotated[ophyd_async.core.SignalR[collections.abc.Sequence[float]], PvSuffix('FFTFreqAxis')]
+
+
+   .. py:attribute:: imaginary
+      :type:  Annotated[ophyd_async.core.SignalR[collections.abc.Sequence[float]], PvSuffix('FFTImaginary')]
+
+
+   .. py:attribute:: name_
+      :type:  Annotated[ophyd_async.core.SignalRW[str], PvSuffix('Name')]
+
+
+   .. py:attribute:: num_average
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('FFTNumAverage')]
+
+
+   .. py:attribute:: num_averaged
+      :type:  Annotated[ophyd_async.core.SignalR[int], PvSuffix('FFTNumAveraged')]
+
+
+   .. py:attribute:: real
+      :type:  Annotated[ophyd_async.core.SignalR[collections.abc.Sequence[float]], PvSuffix('FFTReal')]
+
+
+   .. py:attribute:: reset_average
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix('FFTResetAverage')]
+
+
+   .. py:attribute:: suppress_dc
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('FFTSuppressDC')]
+
+
+   .. py:attribute:: time_axis
+      :type:  Annotated[ophyd_async.core.SignalR[collections.abc.Sequence[float]], PvSuffix('FFTTimeAxis')]
+
+
+   .. py:attribute:: time_per_point
+      :type:  Annotated[ophyd_async.core.SignalRW[float], PvSuffix.rbv('FFTTimePerPoint')]
+
+
+   .. py:attribute:: time_series
+      :type:  Annotated[ophyd_async.core.SignalR[collections.abc.Sequence[float]], PvSuffix('FFTTimeSeries')]
+
+
+.. py:class:: NDGatherIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDGatherIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector gather plugin interface.
+
+
+.. py:class:: NDOverlayIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDOverlayIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector overlay plugin interface.
+
+
+   .. py:attribute:: max_size_x
+      :type:  Annotated[ophyd_async.core.SignalR[int], PvSuffix('MaxSizeX_RBV')]
+
+
+   .. py:attribute:: max_size_y
+      :type:  Annotated[ophyd_async.core.SignalR[int], PvSuffix('MaxSizeY_RBV')]
+
+
+.. py:class:: NDPluginBaseIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDPluginBaseIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector plugin interface with callback execution control.
+
+
+   .. py:attribute:: blocking_callbacks
+      :type:  Annotated[ophyd_async.core.SignalRW[bool], PvSuffix.rbv('BlockingCallbacks')]
+
+
+.. py:data:: NDProcessIO
+   :value: None
+
+
+.. py:class:: NDScatterIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDScatterIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector scatter plugin interface.
+
+
+   .. py:attribute:: scatter_method
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('ScatterMethod')]
+
+
+.. py:class:: NDTransformIO
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.NDTransformIO``
+
+
+   Bases: :py:obj:`ophyd_async.epics.adcore.NDPluginBaseIO`
+
+
+   AreaDetector transform plugin interface.
+
+
+   .. py:attribute:: transform_type
+      :type:  Annotated[ophyd_async.core.SignalRW[int], PvSuffix.rbv('Type')]
+
+
+.. py:class:: PluginSpec
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.PluginSpec``
+
+
+   Bases: :py:obj:`TypedDict`
+
+
+   Declarative configuration for an AreaDetector plugin.
+
+
+   .. py:attribute:: suffix
+      :type:  str
+
+
+   .. py:attribute:: type
+      :type:  str | PluginSpec.type | None
+
+
+.. py:data:: RECOGNIZED_PLUGINS
+   :type:  dict[str, PluginSpec]
+
+.. py:data:: WRITER_DEFAULTS
+
+.. py:function:: ad_creator_async(prefix: str = '', name: str = '', driver_suffix: str = 'cam1:', directory_path: pathlib.PurePath | None = None, directory_uri: str | None = None, filename_provider: ophyd_async.core.FilenameProvider | None = None, create_dir_depth: int = 0, file_template: str = '%s%s.h5', driver: ophyd_async.epics.adcore.ADBaseIO | str | None = None, acquire_logic: ophyd_async.core.DetectorAcquireLogic | None = None, config_sigs: collections.abc.Sequence[ophyd_async.core.SignalR] | None = None, trigger_logic: ophyd_async.core.DetectorTriggerLogic | None = None, plugin_list: collections.abc.Sequence[str | dict[str, dict]] | None = None, writer_specs: dict[str, dict] | None = None, labels: set[str] = None) -> ophyd_async.epics.adcore.AreaDetector
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.ad_creator_async``
+
+
+   Create an ophyd-async area detector object.
+
+   Parameters
+   ----------
+   prefix:
+       Detector PV prefix.
+   name:
+       Bluesky device name.
+   driver_suffix:
+       Driver suffix used by the default ADSimDetector path or a string
+       driver class.
+   directory_path:
+       IOC-visible directory for HDF5 output. When supplied, the factory
+       creates the default HDF5 path provider internally.
+   directory_uri:
+       Client-visible URI root corresponding to ``directory_path``.
+   filename_provider:
+       Upstream filename provider used by the default HDF5 path provider.
+       If omitted, a static ``image`` filename is used.
+   create_dir_depth:
+       AreaDetector directory creation depth for the default HDF5 writer.
+   file_template:
+       AreaDetector HDF5 ``FileTemplate`` value for the default writer.
+   driver:
+       An instantiated driver, a dotted/colon import path, or ``None``.
+       ``None`` selects the ADSimDetector convenience defaults.
+   acquire_logic:
+       Required for custom drivers; defaults to ``ADAcquireLogic`` for ADSim.
+   trigger_logic:
+       Required for custom drivers; defaults to
+       ``SimDetectorTriggerLogic`` for ADSim.
+   config_sigs:
+       Additional configuration signals.
+   plugin_list:
+       Plugin names or override dictionaries.
+   writer_specs:
+       Named writer configurations.
+   labels:
+       Ophyd-style device labels.
+
+   Examples
+   --------
+   Default ADSimDetector setup::
+
+       det = ad_creator_async("ad:", name="det")
+
+   Custom driver specified using entry-point-style notation::
+
+       det = ad_creator_async(
+           "eiger:",
+           driver="my_instrument.detectors:ADEiger2",
+           acquire_logic=my_acquire_logic,
+           trigger_logic=my_trigger_logic,
+       )
+
+
+.. py:function:: import_object(path: str)
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.import_object``
+
+
+   Resolve ``module.object`` or ``module:object`` notation.
+
+
+.. py:function:: plugins_factory(prefix: str, plugin_list: collections.abc.Sequence[str | dict[str, dict]]) -> dict[str, ophyd_async.epics.adcore.NDPluginBaseIO]
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.plugins_factory``
+
+
+   Construct plugins from names or named configuration overrides.
+
+   Parameters
+   ----------
+   prefix:
+       Detector PV prefix prepended to default plugin suffixes.
+   plugin_list:
+       Plugin names or one-key dictionaries containing per-plugin overrides.
+
+   Examples
+   --------
+   ``plugins_factory("ad:", ["image", "pva"])`` uses the built-in
+   plugin definitions. A YAML-friendly override is::
+
+       plugins_factory(
+           "ad:",
+           [{"roi1": {"type": "ophyd_async.epics.adcore.NDROIIO"}}],
+       )
+
+
+   A string selects the defaults in ``RECOGNIZED_PLUGINS``. A dictionary has
+   one plugin name as its key and overrides its defaults, for example::
+
+       [{"roi1": {"suffix": "ROI5:", "type": adcore.NDROIIO}}, "stats1"]
+
+   A plugin configuration may also provide ``args`` and ``kwargs`` for the
+   plugin constructor. By default, the constructor receives the configured
+   PV prefix as its first positional argument.
+
+
+.. py:function:: writers_factory(**writer_specs: dict[str, dict]) -> list[ophyd_async.epics.adcore.ADWriterFactory]
+
+   .. container:: import-path
+
+      Import: ``apstools.devices_async.area_detector_factory.writers_factory``
+
+
+   Construct writer factories from named specifications.
+
+   Parameters
+   ----------
+   writer_specs:
+       Named writer configurations. Built-in names are ``hdf``, ``jpeg``,
+       and ``tiff``. Each configuration must provide a path provider in
+       ``args``; factory defaults fill in the remaining writer settings.
+
+   Examples
+   --------
+   A deployment supplies its IOC path and client URI while using defaults::
+
+       writers_factory(
+           hdf={
+               "args": [{
+                   "type": "ophyd_async.core.StaticPathProvider",
+                   "args": [{
+                       "type": "ophyd_async.core.StaticFilenameProvider",
+                       "args": ["image"],
+                   }],
+                   "kwargs": {
+                       "directory_path": "/ioc/data",
+                       "directory_uri": "file://localhost/client/data/",
+                   },
+               }],
+           },
+       )
+
+       # A custom sequence format is optional:
+       # "kwargs": {"file_template": "%s%s_%3.3d.h5"}
+
+   Each specification may provide a writer factory in ``type``; built-in
+   writer names use the matching factory by default. Positional constructor
+   arguments go in ``args`` and keyword arguments go in ``kwargs``. The
+   caller must always provide the path provider for each writer. Nested
+   ``type`` specifications are constructed recursively, which allows path
+   and filename providers to be configured in the same structure.
+
+   For example::
+
+       writers_factory(
+           hdf={
+               "type": adcore.ADWriterFactory.hdf,
+               "args": [{
+                   "type": core.StaticPathProvider,
+                   "args": [{
+                       "type": core.StaticFilenameProvider,
+                       "args": ["adsim_test"],
+                   }],
+                   "kwargs": {
+                       "directory_path": "/tmp/learning/",
+                       "directory_uri": "file://localhost/local/ioc/iocad/tmp/learning/",
+                       "create_dir_depth": -5,
+                   },
+               }],
+               "kwargs": {
+                   "writer_suffix": "HDF1:",
+                   "writer_name": "hdf",
+                   "datakey_suffix": "-hdf",
+               },
+           },
+       )
+
+
