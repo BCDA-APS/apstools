@@ -137,7 +137,7 @@ _COMMENT_BLOCK_RE = re.compile(
     re.MULTILINE,
 )
 _UPCOMING_VERSION_RE = re.compile(r"^   (\d+\.\d+\.\d+)\n   \*+", re.MULTILINE)
-_EXPECTED_DATE_RE = re.compile(r"   Release expected by \d{4}-\d{2}-\d{2}\.")
+_EXPECTED_DATE_RE = re.compile(r"Release expected by \d{4}-\d{2}-\d{2}\.")
 
 
 def read_changes():
