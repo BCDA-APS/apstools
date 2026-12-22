@@ -21,23 +21,37 @@ Project `milestones <https://github.com/BCDA-APS/apstools/milestones>`_
 describe future plans.
 
 ..
-   1.8.2
+   1.8.3
    *****
 
-   Release expected by 2027-01-09.
+   Release expected by 2027-01-20.
+
+   Enhancements
+   ------------
 
    Fixes
    -----
 
-   * Fix single-mode HDF5 assets with nonzero ``ArrayCounter_RBV``. (:issue:`1246`)
-
    Maintenance
    -----------
 
-   * Add unit tests for ad_creator_async(). (:issue:`1240`)
-   * Improve documentation of ad_creator_async(). (:issue:`1238`)
-   * Suspend support for Py3.15 until tiled supports it. (:issue:`1239`)
-   * Update pixi.lock for Tiled 0.2.24 (& related changes due to CVE). (:issue:`1239`)
+1.8.2
+*****
+
+Release expected by 2027-01-09.
+
+Fixes
+-----
+
+* Fix single-mode HDF5 assets with nonzero ``ArrayCounter_RBV``. (:issue:`1246`)
+
+Maintenance
+-----------
+
+* Add unit tests for ad_creator_async(). (:issue:`1240`)
+* Improve documentation of ad_creator_async(). (:issue:`1238`)
+* Suspend support for Py3.15 until tiled supports it. (:issue:`1239`)
+* Update pixi.lock for Tiled 0.2.24 (& related changes due to CVE). (:issue:`1239`)
 
 1.8.1
 *****
