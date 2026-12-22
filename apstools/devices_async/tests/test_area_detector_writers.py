@@ -317,9 +317,7 @@ def test_single_file_logic_captures_array_counter_baseline(parms, context, monke
 
         docs = asyncio.run(collect_docs())
         resources = [doc for name, doc in docs if name == "stream_resource"]
-        assert [doc["uri"] for doc in resources] == [
-            f"{CLIENT_URI_ROOT}tmp/example/adsim_single_008.h5"
-        ]
+        assert [doc["uri"] for doc in resources] == [f"{CLIENT_URI_ROOT}tmp/example/adsim_single_008.h5"]
 
 
 @pytest.mark.parametrize(
