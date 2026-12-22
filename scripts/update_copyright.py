@@ -124,8 +124,8 @@ def update_header(path: pathlib.Path, header: list[str], author: str) -> tuple[b
         return False, "unchanged"
 
     header_text = "\n".join(header) + "\n"
-    separator = "" if not text else "" if text.endswith("\n\n") else "\n"
-    path.write_text(text + separator + header_text, encoding="utf-8")
+    separator = "\n\n\n" if text else ""
+    path.write_text(text.rstrip("\n") + separator + header_text, encoding="utf-8")
     return True, "appended"
 
 
