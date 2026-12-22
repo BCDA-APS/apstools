@@ -26,14 +26,10 @@ describe future plans.
 
    Release expected by 2026-12-23.
 
-   Enhancements
-   ------------
-
    Fixes
    -----
 
-   Maintenance
-   -----------
+   * Release script now updates release date.
 
 1.8.2
 *****
