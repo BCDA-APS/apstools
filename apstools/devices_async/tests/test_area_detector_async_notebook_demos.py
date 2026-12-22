@@ -237,98 +237,98 @@ def ad_setup(detector, timeout=15, skip_unknown=False, **config):
             does_not_raise(),
             id="de_1_adsim_hdf5_custom_names---5-frames",
         ),
-        # pytest.param(
-        #     {
-        #         "num_count": 1,
-        #         "specifications": {
-        #             "plugin_list": ["image"],
-        #             "writer_specs": {
-        #                 "hdf": {
-        #                     "args": [
-        #                         {
-        #                             "type": "apstools.devices_async.ADPathProvider",
-        #                             "kwargs": {
-        #                                 "filename_provider": {
-        #                                     "type": "apstools.devices_async.ADFilenameProvider",
-        #                                     "kwargs": {"filename": "adsimoa"},
-        #                                 },
-        #                                 "directory_path": IOC_ROOT_PATH,
-        #                                 "directory_uri": (CLIENT_URI),
-        #                                 "create_dir_depth": -5,
-        #                             },
-        #                         }
-        #                     ],
-        #                     "kwargs": {
-        #                         "file_template": "%s%s_%3.3d.h5",
-        #                         "single_file": True,
-        #                     },
-        #                 }
-        #             },
-        #         },
-        #         "settings": [
-        #             {
-        #                 "driver.image_mode": "Single",
-        #                 "driver.num_images": 1,
-        #                 "hdf.compression": "LZ4",
-        #                 "hdf.file_path": str(IOC_ROOT_PATH),
-        #                 "hdf.file_name": f"adsim_test_{uuid4().hex}",
-        #                 "hdf.file_template": "%s%s_%3.3d.h5",
-        #             },
-        #         ],
-        #         "expected": {
-        #             "shape": [1, 1, 1024, 1024],
-        #             "#files": 1,
-        #         },
-        #     },
-        #     does_not_raise(),
-        #     id="de_2_adsim_hdf5_single_mode---1-frame",
-        # ),
-        # pytest.param(
-        #     {
-        #         "num_count": 3,
-        #         "specifications": {
-        #             "plugin_list": ["image"],
-        #             "writer_specs": {
-        #                 "hdf": {
-        #                     "args": [
-        #                         {
-        #                             "type": "apstools.devices_async.ADPathProvider",
-        #                             "kwargs": {
-        #                                 "filename_provider": {
-        #                                     "type": "apstools.devices_async.ADFilenameProvider",
-        #                                     "kwargs": {"filename": "adsimoa"},
-        #                                 },
-        #                                 "directory_path": IOC_ROOT_PATH,
-        #                                 "directory_uri": (CLIENT_URI),
-        #                                 "create_dir_depth": -5,
-        #                             },
-        #                         }
-        #                     ],
-        #                     "kwargs": {
-        #                         "file_template": "%s%s_%3.3d.h5",
-        #                         "single_file": True,
-        #                     },
-        #                 }
-        #             },
-        #         },
-        #         "settings": [
-        #             {
-        #                 "driver.image_mode": "Single",
-        #                 "driver.num_images": 1,
-        #                 "hdf.compression": "LZ4",
-        #                 "hdf.file_path": str(IOC_ROOT_PATH),
-        #                 "hdf.file_name": f"adsim_test_{uuid4().hex}",
-        #                 "hdf.file_template": "%s%s_%3.3d.h5",
-        #             },
-        #         ],
-        #         "expected": {
-        #             "shape": [3, 1, 1024, 1024],
-        #             "#files": 3,
-        #         },
-        #     },
-        #     does_not_raise(),
-        #     id="de_2_adsim_hdf5_single_mode---3-frames",
-        # ),
+        pytest.param(
+            {
+                "num_count": 1,
+                "specifications": {
+                    "plugin_list": ["image"],
+                    "writer_specs": {
+                        "hdf": {
+                            "args": [
+                                {
+                                    "type": "apstools.devices_async.ADPathProvider",
+                                    "kwargs": {
+                                        "filename_provider": {
+                                            "type": "apstools.devices_async.ADFilenameProvider",
+                                            "kwargs": {"filename": "adsimoa"},
+                                        },
+                                        "directory_path": IOC_ROOT_PATH,
+                                        "directory_uri": (CLIENT_URI),
+                                        "create_dir_depth": -5,
+                                    },
+                                }
+                            ],
+                            "kwargs": {
+                                "file_template": "%s%s_%3.3d.h5",
+                                "single_file": True,
+                            },
+                        }
+                    },
+                },
+                "settings": [
+                    {
+                        "driver.image_mode": "Single",
+                        "driver.num_images": 1,
+                        "hdf.compression": "LZ4",
+                        "hdf.file_path": str(IOC_ROOT_PATH),
+                        "hdf.file_name": f"adsim_test_{uuid4().hex}",
+                        "hdf.file_template": "%s%s_%3.3d.h5",
+                    },
+                ],
+                "expected": {
+                    "shape": [1, 1, 1024, 1024],
+                    "#files": 1,
+                },
+            },
+            does_not_raise(),
+            id="de_2_adsim_hdf5_single_mode---1-frame",
+        ),
+        pytest.param(
+            {
+                "num_count": 3,
+                "specifications": {
+                    "plugin_list": ["image"],
+                    "writer_specs": {
+                        "hdf": {
+                            "args": [
+                                {
+                                    "type": "apstools.devices_async.ADPathProvider",
+                                    "kwargs": {
+                                        "filename_provider": {
+                                            "type": "apstools.devices_async.ADFilenameProvider",
+                                            "kwargs": {"filename": "adsimoa"},
+                                        },
+                                        "directory_path": IOC_ROOT_PATH,
+                                        "directory_uri": (CLIENT_URI),
+                                        "create_dir_depth": -5,
+                                    },
+                                }
+                            ],
+                            "kwargs": {
+                                "file_template": "%s%s_%3.3d.h5",
+                                "single_file": True,
+                            },
+                        }
+                    },
+                },
+                "settings": [
+                    {
+                        "driver.image_mode": "Single",
+                        "driver.num_images": 1,
+                        "hdf.compression": "LZ4",
+                        "hdf.file_path": str(IOC_ROOT_PATH),
+                        "hdf.file_name": f"adsim_test_{uuid4().hex}",
+                        "hdf.file_template": "%s%s_%3.3d.h5",
+                    },
+                ],
+                "expected": {
+                    "shape": [3, 1, 1024, 1024],
+                    "#files": 3,
+                },
+            },
+            does_not_raise(),
+            id="de_2_adsim_hdf5_single_mode---3-frames",
+        ),
     ],
 )
 @pytest.mark.asyncio
