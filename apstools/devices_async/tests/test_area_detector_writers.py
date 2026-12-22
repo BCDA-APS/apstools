@@ -233,6 +233,97 @@ def test_prepare_unbounded_configures_custom_writer(monkeypatch):
     "parms, context",
     [
         pytest.param(
+            {"initial_counter": 0, "final_counter": 1},
+            does_not_raise(),
+            id="counter starts at zero",
+        ),
+        pytest.param(
+            {"initial_counter": 7, "final_counter": 8},
+            does_not_raise(),
+            id="counter starts above zero",
+        ),
+    ],
+)
+def test_single_file_logic_captures_array_counter_baseline(parms, context, monkeypatch):
+    """Capture the array counter when preparing the data provider."""
+    with context:
+        path_info = PathInfo(
+            directory_path=PurePath("/tmp/example"),
+            filename="adsim_single",
+            directory_uri=f"{CLIENT_URI_ROOT}tmp/example/",
+        )
+
+        class FakePath:
+            configured_directory_path = PurePath("/tmp/example")
+
+            def __call__(self, datakey_name):
+                return path_info
+
+        array_counter = FakeSignal(parms["initial_counter"], name="array_counter")
+        signals = {
+            name: FakeSignal()
+            for name in (
+                "chunk_size_auto",
+                "num_extra_dims",
+                "lazy_open",
+                "swmr_mode",
+                "xml_file_name",
+                "compression",
+                "enable_callbacks",
+                "auto_save",
+                "blocking_callbacks",
+                "create_directory",
+                "file_path",
+                "file_name",
+                "file_template",
+                "auto_increment",
+                "file_write_mode",
+                "file_path_exists",
+                "file_number",
+                "num_capture",
+            )
+        }
+        signals["file_template"].value = "%s%s_%3.3d.h5"
+        signals["file_number"].value = 8
+        signals["file_path_exists"].value = True
+        writer = SimpleNamespace(
+            **signals,
+            parent=SimpleNamespace(driver=SimpleNamespace(array_counter=array_counter)),
+        )
+
+        async def fake_get_ndarray_resource_info(**kwargs):
+            return StreamResourceInfo(
+                data_key="adsimdet-hdf",
+                shape=(1024, 1024),
+                chunk_shape=(1, 1024, 1024),
+                dtype_numpy="|u1",
+                parameters={"dataset": "/entry/data/data"},
+            )
+
+        monkeypatch.setattr(area_detector_writers, "get_ndarray_resource_info", fake_get_ndarray_resource_info)
+
+        logic = SingleFileHDFDataLogic(
+            array_description=object(),
+            path_provider=FakePath(),
+            writer=writer,
+            driver=writer.parent.driver,
+        )
+        provider = asyncio.run(logic.prepare_unbounded("adsimdet-hdf"))
+
+        assert provider.initial_collections_written == parms["initial_counter"]
+
+        async def collect_docs():
+            return [doc async for doc in provider.make_stream_docs(parms["final_counter"], 1)]
+
+        docs = asyncio.run(collect_docs())
+        resources = [doc for name, doc in docs if name == "stream_resource"]
+        assert [doc["uri"] for doc in resources] == [f"{CLIENT_URI_ROOT}tmp/example/adsim_single_008.h5"]
+
+
+@pytest.mark.parametrize(
+    "parms, context",
+    [
+        pytest.param(
             {"single_file": False, "expected_logic": ConfigurableHDFDataLogic},
             does_not_raise(),
             id="stream HDF5 logic",
@@ -331,8 +422,21 @@ def test_prepare_file_paths_path_variants(parms, context):
         assert writer.file_path.set_values == [expected_path]
 
 
-def test_single_file_provider_emits_one_resource_per_frame():
-    """Emit separate resources and datums for separate frame numbers."""
+@pytest.mark.parametrize(
+    "parms",
+    [
+        pytest.param(
+            {"initial_collections_written": 0, "collections_written": 2},
+            id="counter starts at zero",
+        ),
+        pytest.param(
+            {"initial_collections_written": 3, "collections_written": 5},
+            id="counter starts above zero",
+        ),
+    ],
+)
+def test_single_file_provider_emits_one_resource_per_frame(parms):
+    """Emit resources only for frames written during this acquisition."""
     writer = SimpleNamespace(
         name="writer",
         full_file_name=FakeSignal("/tmp/old.h5", name="full_file_name"),
@@ -350,11 +454,11 @@ def test_single_file_provider_emits_one_resource_per_frame():
         resources=[resource],
         writer=writer,
         first_file_number=8,
-        initial_file_name="/tmp/old.h5",
+        initial_collections_written=parms["initial_collections_written"],
     )
 
     async def collect_docs():
-        return [doc async for doc in provider.make_stream_docs(2, 1)]
+        return [doc async for doc in provider.make_stream_docs(parms["collections_written"], 1)]
 
     docs = asyncio.run(collect_docs())
     resources = [doc for name, doc in docs if name == "stream_resource"]
@@ -390,7 +494,6 @@ def test_single_file_provider_datakeys_and_frame_validation(parms, context):
             resources=[resource],
             writer=writer,
             first_file_number=4,
-            initial_file_name="old.h5",
         )
 
         async def make_datakeys():

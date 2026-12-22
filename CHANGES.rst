@@ -32,6 +32,8 @@ describe future plans.
    Fixes
    -----
 
+   * Fix single-mode HDF5 assets with nonzero ``ArrayCounter_RBV``. (:issue:`1246`)
+
    Maintenance
    -----------
 
