@@ -35,6 +35,8 @@ describe future plans.
    Maintenance
    -----------
 
+   * Update copyright ending year automatically in the pre-commit hook. (:issue:`1253`)
+
 1.8.4
 *****
 
@@ -232,8 +234,6 @@ Maintenance
   to ``main``, tagged releases deploy on manual trigger only; remove
   ``define_versions.sh`` and the gh-pages zip download/rebuild cycle.
   (:issue:`1157`)
-* Add ``scripts/update_copyright.py`` pre-commit hook to keep copyright
-  ending year current automatically. (:issue:`1172`)
 * Add tests verifying ``EmailNotifications`` sends correctly via SMTP. (:issue:`1112`)
 * Add unit tests for ``SignalStatsCallback``. (:issue:`1072`)
 * Bump minimum Python version to 3.10 (Python 3.9 is EOL). (:issue:`1150`)

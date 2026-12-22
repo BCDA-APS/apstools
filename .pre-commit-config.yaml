@@ -22,12 +22,12 @@ repos:
 
   - repo: local
     hooks:
-      - id: update-copyright
-        name: Update copyright year
+      - id: update-copyright-year
+        name: Update copyright end year
         entry: python scripts/update_copyright.py
         language: python
-        files: \.(py|txt|toml)$
-        pass_filenames: true
+        pass_filenames: false
+        always_run: true
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.15.12
