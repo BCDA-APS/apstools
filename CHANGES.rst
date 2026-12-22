@@ -26,12 +26,6 @@ describe future plans.
 
    Release expected by 2027-01-20.
 
-   Enhancements
-   ------------
-
-   Fixes
-   -----
-
    Maintenance
    -----------
 
