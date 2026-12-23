@@ -5,7 +5,12 @@
         "url": "https://bcda-aps.github.io/apstools/dev/"
     },
     {
-        "name": "1.8.4 (latest)",
+        "name": "1.8.5 (latest)",
+        "version": "1.8.5",
+        "url": "https://bcda-aps.github.io/apstools/1.8.5/"
+    },
+    {
+        "name": "1.8.4",
         "version": "1.8.4",
         "url": "https://bcda-aps.github.io/apstools/1.8.4/"
     },
