@@ -35,6 +35,7 @@ describe future plans.
    Maintenance
    -----------
 
+   * Reorganize the package into a ``src/`` layout. (:issue:`1255`)
    * Update copyright ending year automatically in the pre-commit hook. (:issue:`1253`)
 
 1.8.4

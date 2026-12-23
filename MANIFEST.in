@@ -1,11 +1,10 @@
 include LICENSE.txt
-include apstools/devices/*.db
-include apstools/devices/*.ui
-include apstools/devices/*.yml
-include apstools/migration/config
+include src/apstools/devices/*.db
+include src/apstools/devices/*.ui
+include src/apstools/devices/*.yml
+include src/apstools/migration/config*
 exclude .*
 prune .*/
-prune *.egg-info/
 prune docs/
 prune ideas/
 recursive-exclude */tests *

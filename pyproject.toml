@@ -305,10 +305,14 @@ docstring-code-format = false
 docstring-code-line-length = "dynamic"
 
 [tool.setuptools]
-py-modules = ["apstools"]
+
+[tool.setuptools.package-data]
+"apstools.devices" = ["*.db", "*.ui", "*.yml"]
+"apstools.migration" = ["config*"]
 
 [tool.setuptools.packages.find]
+where = ["src"]
 include = ["apstools*"]  # package names should match these glob patterns (["*"] by default)
 
 [tool.setuptools_scm]
-write_to = "apstools/_version.py"
+write_to = "src/apstools/_version.py"

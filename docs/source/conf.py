@@ -11,13 +11,12 @@ import pathlib
 import sys
 import tomllib
 
-sys.path.insert(0, str(pathlib.Path().absolute().parent.parent))
+root_path = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root_path / "src"))
 import apstools  # noqa
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
-
-root_path = pathlib.Path(__file__).parent.parent.parent
 
 with open(root_path / "pyproject.toml", "rb") as fp:
     toml = tomllib.load(fp)
@@ -89,7 +88,7 @@ today_fmt = "%Y-%m-%d %H:%M"
 # -- autoapi configuration ---------------------------------------------------
 # https://sphinx-autoapi.readthedocs.io/en/latest/reference/config.html
 
-autoapi_dirs = ["../../apstools"]
+autoapi_dirs = ["../../src/apstools"]
 autoapi_root = "api/autoapi"  # nested inside the existing api/ section
 autoapi_add_toctree_entry = False  # added manually to api/index.rst
 autoapi_ignore = [
