@@ -21,10 +21,10 @@ Project `milestones <https://github.com/BCDA-APS/apstools/milestones>`_
 describe future plans.
 
 ..
-   1.8.5
+   1.8.6
    *****
 
-   Release expected by 2027-01-21.
+   Release expected by 2027-01-22.
 
    Enhancements
    ------------
@@ -35,8 +35,22 @@ describe future plans.
    Maintenance
    -----------
 
-   * Reorganize the package into a ``src/`` layout. (:issue:`1255`)
-   * Update copyright ending year automatically in the pre-commit hook. (:issue:`1253`)
+1.8.5
+*****
+
+Released 2026-12-23.
+
+Enhancements
+------------
+
+Fixes
+-----
+
+Maintenance
+-----------
+
+* Reorganize the package into a ``src/`` layout. (:issue:`1255`)
+* Update copyright ending year automatically in the pre-commit hook. (:issue:`1253`)
 
 1.8.4
 *****
