@@ -133,7 +133,7 @@ def source_files() -> list[pathlib.Path]:
     """Return relevant tracked Python files without traversing generated trees."""
     return [
         path
-        for root in (REPO_ROOT / "apstools", REPO_ROOT / "tests", REPO_ROOT / "scripts")
+        for root in (REPO_ROOT / "src" / "apstools", REPO_ROOT / "tests", REPO_ROOT / "scripts")
         if root.exists()
         for path in root.rglob("*.py")
         if path.name != "_version.py"
