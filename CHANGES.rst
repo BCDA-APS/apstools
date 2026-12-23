@@ -40,12 +40,6 @@ describe future plans.
 
 Released 2026-12-23.
 
-Enhancements
-------------
-
-Fixes
------
-
 Maintenance
 -----------
 
@@ -100,9 +94,6 @@ Fixes
 
 * Remove hidden ``proc1`` from ad_creator_async default handler. (:issue:`1228`)
 
-Maintenance
------------
-
 1.8.0
 ******
 
@@ -113,19 +104,10 @@ Enhancements
 
 * Add ophyd-async Area Detector factory support. (:issue:`1205`)
 
-Fixes
------
-
-Maintenance
------------
-
 1.7.15
 ******
 
 Released 2026-11-10.
-
-Enhancements
-------------
 
 Fixes
 -----
@@ -142,9 +124,6 @@ Maintenance
 ******
 
 Released 2026-11-08.
-
-Enhancements
-------------
 
 Fixes
 -----
