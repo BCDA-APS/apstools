@@ -34,7 +34,7 @@ def test_pilatus_detector_uses_upstream_driver_and_trigger_logic():
 
 # -----------------------------------------------------------------------------
 # :author:    BCDA
-# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+# :copyright: (c) 2017-2027, UChicago Argonne, LLC
 #
 # Distributed under the terms of the Argonne National Laboratory Open Source License.
 #

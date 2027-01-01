@@ -401,7 +401,7 @@ def test_compute_incomplete_data(parms, context, signal_stats):
 
 # -----------------------------------------------------------------------------
 # :author:    BCDA
-# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+# :copyright: (c) 2017-2027, UChicago Argonne, LLC
 #
 # Distributed under the terms of the Argonne National Laboratory Open Source License.
 #

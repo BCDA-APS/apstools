@@ -62,7 +62,7 @@ def test_running(attr, expected, comparison):
 
 # -----------------------------------------------------------------------------
 # :author:    BCDA
-# :copyright: (c) 2017-2026, UChicago Argonne, LLC
+# :copyright: (c) 2017-2027, UChicago Argonne, LLC
 #
 # Distributed under the terms of the Argonne National Laboratory Open Source License.
 #
